@@ -1,0 +1,2254 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Raad Tattoo — Blackwork, Tribal e Freehand em Porto Velho–RO. Veja 79 modelos no simulador, aplicados em fotos de modelos, e peça o orçamento no WhatsApp." />
+    <link rel="icon" href="data:," />
+    <title>Raad Tattoo — Blackwork, Tribal e Freehand em Porto Velho–RO</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="preload" as="image" href="assets/raad-hero-pose1.webp" fetchpriority="high" />
+
+    <style>
+      :root {
+        --ink: #0a0a0a;
+        --ink-2: #111110;
+        --ink-3: #181817;
+        --paper: #f4efe6;
+        --paper-dim: rgba(244, 239, 230, 0.62);
+        --paper-faint: rgba(244, 239, 230, 0.38);
+        --line: rgba(244, 239, 230, 0.16);
+        --red: #c8402f;
+        --red-dark: #a93427;
+        --red-soft: #e0705f;
+        --wa: #25d366;
+        --display: "Anton", "Arial Narrow", sans-serif;
+        --sans: "Inter", "Segoe UI", sans-serif;
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html { scroll-behavior: smooth; }
+      body {
+        background: var(--ink);
+        color: var(--paper);
+        font-family: var(--sans);
+        font-weight: 400;
+        line-height: 1.6;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      ::selection { background: var(--red); color: var(--paper); }
+      img { display: block; max-width: 100%; }
+      a { color: inherit; }
+      button { font-family: inherit; cursor: pointer; color: inherit; background: none; border: none; }
+      :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+
+      h1, h2, .anton { font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: 0.01em; }
+
+      /* ---------- Reveal on scroll ---------- */
+      .reveal { opacity: 0; transform: translateY(34px); transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 0.8, 0.3, 1); }
+      .reveal.in { opacity: 1; transform: none; }
+      .px { overflow: hidden; }
+      .px img { will-change: transform; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .reveal { opacity: 1; transform: none; transition: none; }
+        .px img { transform: none !important; }
+      }
+
+      /* ---------- Splash (tela de abertura) ---------- */
+      .splash {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        background: var(--ink);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1.7rem;
+        padding: 1.5rem;
+        transition: opacity 0.6s ease, visibility 0.6s ease;
+        animation: splashKill 0.6s ease 2.6s forwards;
+      }
+      .splash.done { opacity: 0; visibility: hidden; pointer-events: none; }
+      .splash-logo {
+        width: min(60vw, 300px);
+        height: auto;
+        animation: splashIn 0.9s cubic-bezier(0.22, 0.8, 0.3, 1) both;
+      }
+      .splash-bar {
+        width: min(38vw, 168px);
+        height: 2px;
+        background: rgba(244, 239, 230, 0.14);
+        overflow: hidden;
+      }
+      .splash-fill {
+        display: block;
+        width: 40%;
+        height: 100%;
+        background: var(--red);
+        animation: splashLoad 1.05s ease-in-out infinite;
+      }
+      @keyframes splashIn {
+        from { opacity: 0; transform: scale(0.93); }
+        to { opacity: 1; transform: scale(1); }
+      }
+      @keyframes splashLoad {
+        0% { transform: translateX(-110%); }
+        100% { transform: translateX(280%); }
+      }
+      @keyframes splashKill {
+        to { opacity: 0; visibility: hidden; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .splash { transition: none; }
+        .splash-logo, .splash-fill { animation: none; }
+      }
+
+      /* ---------- Hero (primeira tela) ---------- */
+      .hero {
+        position: relative;
+        min-height: 100svh;
+        display: flex;
+        align-items: flex-end;
+        overflow: hidden;
+        background: var(--ink);
+      }
+      .hero-photo {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 72% 18%;
+      }
+      .hero-shade {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(10, 10, 10, 0.97) 0%, rgba(10, 10, 10, 0.84) 32%, rgba(10, 10, 10, 0.48) 56%, rgba(10, 10, 10, 0.1) 78%, rgba(10, 10, 10, 0.38) 100%);
+      }
+      .hero-inner {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        max-width: 76rem;
+        margin: 0 auto;
+        padding: 7rem clamp(1.1rem, 4vw, 3rem) clamp(2.4rem, 6vh, 3.8rem);
+      }
+      .hero h1 { font-size: clamp(1.4rem, 5.8vw, 2.95rem); line-height: 0.98; }
+      .hero h1 .red { color: var(--red); }
+      .hero-where {
+        margin-top: 1.05rem;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+        color: var(--paper);
+      }
+      .hero-lead {
+        margin-top: 0.55rem;
+        max-width: 30rem;
+        font-size: clamp(1rem, 3.4vw, 1.15rem);
+        color: var(--paper-dim);
+      }
+      .hero-actions { display: flex; flex-direction: column; gap: 0.7rem; margin-top: 1.7rem; }
+      @media (min-width: 560px) { .hero-actions { flex-direction: row; align-items: center; } }
+      .hero .btn-ghost {
+        border-color: rgba(244, 239, 230, 0.45);
+        color: var(--paper);
+        background: rgba(10, 10, 10, 0.28);
+      }
+      @media (min-width: 900px) { .hero-photo { object-position: 68% 22%; } }
+      /* Mobile: respiro pros botões do hero — nada sobrepõe "Montar minha ideia" */
+      @media (max-width: 559px) {
+        .hero-inner { padding-bottom: 7rem; }
+      }
+
+      /* ---------- Simulator ---------- */
+      .site-head {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        max-width: 76rem;
+        width: 100%;
+        margin: 0 auto;
+        padding: 1rem clamp(1.1rem, 4vw, 3rem) 0;
+      }
+      .brand {
+        font-family: var(--display);
+        font-size: 1.15rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65rem;
+        text-decoration: none;
+      }
+      .brand-mono { height: 42px; width: auto; }
+      .brand .dot { color: var(--red); }
+      .site-head .city {
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--paper);
+        text-align: right;
+        text-shadow: 0 1px 10px rgba(10, 10, 10, 0.65);
+      }
+      @media (max-width: 560px) {
+        .site-head { padding-top: 0.85rem; gap: 0.6rem; }
+        .brand { font-size: 0.98rem; letter-spacing: 0.08em; gap: 0.5rem; }
+        .brand-mono { height: 34px; }
+        .site-head .city { font-size: 0.58rem; letter-spacing: 0.18em; }
+      }
+
+      /* Cabeçalho: botão Simulador */
+      .head-right { display: flex; align-items: center; gap: 1rem; }
+      .head-sim-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0.55rem 1.15rem;
+        background: var(--red);
+        border: 1px solid var(--red);
+        color: var(--paper);
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        text-decoration: none;
+        transition: background 0.25s ease, transform 0.25s ease;
+      }
+      .head-sim-btn:hover, .head-sim-btn:focus-visible { background: var(--red-dark); transform: translateY(-1px); }
+      @media (max-width: 560px) {
+        .head-right { gap: 0.6rem; }
+        .head-sim-btn { padding: 0.5rem 0.8rem; font-size: 0.68rem; letter-spacing: 0.14em; }
+      }
+
+      /* Segunda tela: trabalhos do Raad */
+      .works-sec { padding-top: clamp(3.5rem, 9vh, 6rem); }
+      .works-sec .works { margin-top: 0; }
+
+      /* Botões e sliders (usados no site todo) */
+      .btn-red {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
+        min-height: 56px;
+        padding: 0.9rem 2rem;
+        background: var(--red);
+        color: var(--paper);
+        font-size: 0.86rem;
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        text-decoration: none;
+        border: 1px solid var(--red);
+        transition: background 0.25s ease, transform 0.25s ease;
+      }
+      .btn-red:hover, .btn-red:focus-visible { background: var(--red-dark); transform: translateY(-2px); }
+      .btn-ghost {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 56px;
+        padding: 0.9rem 1.6rem;
+        border: 1px solid var(--line);
+        color: var(--paper-dim);
+        font-size: 0.86rem;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        text-decoration: none;
+        transition: border-color 0.25s ease, color 0.25s ease;
+      }
+      .btn-ghost:hover, .btn-ghost:focus-visible { border-color: var(--paper-faint); color: var(--paper); }
+      input[type="range"] {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 100%;
+        height: 46px;
+        background: transparent;
+        cursor: pointer;
+      }
+      input[type="range"]::-webkit-slider-runnable-track { height: 3px; background: var(--line); }
+      input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 26px; height: 26px;
+        border-radius: 50%;
+        background: var(--paper);
+        border: 3px solid var(--ink);
+        box-shadow: 0 0 0 1px var(--paper-faint);
+        margin-top: -11.5px;
+        transition: transform 0.15s ease;
+      }
+      input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.15); }
+      input[type="range"]::-moz-range-track { height: 3px; background: var(--line); }
+      input[type="range"]::-moz-range-thumb {
+        width: 20px; height: 20px; border-radius: 50%;
+        background: var(--paper); border: 3px solid var(--ink);
+        box-shadow: 0 0 0 1px var(--paper-faint);
+      }
+      .ctl-label {
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--paper-faint);
+        margin-bottom: 0.6rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 1rem;
+      }
+      .ctl-label .val { color: var(--paper); letter-spacing: 0.08em; font-size: 0.8rem; }
+      .seg { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+      .seg button {
+        min-height: 46px;
+        padding: 0.6rem 1.05rem;
+        border: 1px solid var(--line);
+        font-size: 0.92rem;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        color: var(--paper-dim);
+        transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease, transform 0.15s ease;
+      }
+      .seg button:hover { border-color: var(--paper-faint); color: var(--paper); }
+      .seg button:active { transform: scale(0.97); }
+      .seg button[aria-pressed="true"] {
+        background: var(--paper);
+        border-color: var(--paper);
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      /* ---------- Simulador em tela cheia ---------- */
+      body.sim-open { overflow: hidden; }
+      .simfull {
+        position: fixed;
+        inset: 0;
+        z-index: 120;
+        background: var(--ink);
+        display: flex;
+        flex-direction: column;
+        height: 100dvh;
+      }
+      .simfull[hidden] { display: none; }
+      .simfull-head {
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.7rem clamp(1rem, 4vw, 2rem);
+        padding-top: max(0.7rem, env(safe-area-inset-top, 0px));
+        border-bottom: 1px solid var(--line);
+        background: rgba(10, 10, 10, 0.92);
+      }
+      .simfull-head .city {
+        font-size: 0.66rem;
+        font-weight: 600;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: var(--paper-faint);
+      }
+      @media (max-width: 560px) { .simfull-head .city { display: none; } }
+      .sim-close {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-height: 44px;
+        padding: 0.5rem 1rem;
+        border: 1px solid var(--line);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--paper);
+        transition: border-color 0.25s ease, background 0.25s ease;
+      }
+      .sim-close:hover { border-color: var(--red); background: rgba(200, 64, 47, 0.14); }
+      .sim-close svg { width: 14px; height: 14px; }
+      .simfull-body {
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      @media (min-width: 900px) { .simfull-body { flex-direction: row; } }
+      .sf-main {
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        padding: 0.8rem clamp(0.8rem, 3vw, 1.6rem) 0.4rem;
+      }
+
+      /* Passo 1 — catálogo de desenhos */
+      .sf-catalog { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 0.2rem 0.2rem 1rem; }
+      .sf-catalog[hidden] { display: none; }
+      .sf-filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+      .sf-filters button {
+        min-height: 44px;
+        padding: 0.55rem 1rem;
+        border: 1px solid var(--line);
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--paper-dim);
+        transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+      }
+      .sf-filters button:hover { border-color: var(--paper-faint); color: var(--paper); }
+      .sf-filters button[aria-pressed="true"] { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+      .sf-count { margin-top: 0.8rem; font-size: 0.85rem; color: var(--paper-faint); }
+      .sf-count strong { color: var(--paper); font-weight: 600; }
+
+      /* Pergaminhos (catálogo de desenhos) */
+      .pg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin-top: 1rem; }
+      @media (max-width: 400px) { .pg-grid { grid-template-columns: repeat(2, 1fr); } }
+      .catalog-grid { grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); gap: 0.7rem; }
+      @media (min-width: 900px) { .catalog-grid { grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); } }
+      .pg-cell { display: flex; flex-direction: column; gap: 0.3rem; }
+      .pg-card {
+        position: relative;
+        border: 1px solid #a68d54;
+        background-color: #e7d6ac;
+        background-image:
+          url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.23 0 0 0 0 0.16 0 0 0 0.05 0 0 0 0.06 0'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>"),
+          radial-gradient(ellipse 70% 50% at 18% 8%, rgba(146, 110, 52, 0.22), transparent 55%),
+          radial-gradient(ellipse 60% 45% at 88% 94%, rgba(120, 84, 30, 0.2), transparent 55%),
+          radial-gradient(ellipse 40% 30% at 78% 22%, rgba(120, 84, 30, 0.12), transparent 60%),
+          linear-gradient(155deg, #f0e3c0 0%, #e7d5a9 52%, #dbc48d 100%);
+        box-shadow: inset 0 0 22px rgba(120, 84, 30, 0.28), inset 0 0 3px rgba(90, 62, 20, 0.5), 0 2px 8px rgba(0, 0, 0, 0.35);
+        padding: 0.55rem 0.5rem 0.5rem;
+        min-height: 118px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        transition: box-shadow 0.25s ease, transform 0.15s ease;
+      }
+      .pg-card:active { transform: scale(0.97); }
+      .pg-card svg { width: 100%; max-width: 84px; height: auto; display: block; }
+      .pg-card img { width: 100%; max-width: 96px; max-height: 118px; object-fit: contain; display: block; }
+      .pg-meta .pg-ref { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--paper-faint); white-space: nowrap; }
+      .pg-card .pg-name {
+        font-size: 0.62rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #2c2313;
+        text-align: center;
+        line-height: 1.3;
+      }
+      .pg-card[aria-pressed="true"] {
+        box-shadow: inset 0 0 0 2px var(--red), inset 0 0 22px rgba(120, 84, 30, 0.28), 0 2px 8px rgba(0, 0, 0, 0.35);
+      }
+      .pg-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.1rem 0.4rem; padding: 0 0.1rem; }
+      .pg-meta .pg-style { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--paper-faint); }
+      .pg-meta .pg-raad { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red-soft); white-space: nowrap; }
+
+      /* Passo 2 — aplicação no modelo */
+      .sf-viewwrap { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+      .sf-viewwrap[hidden] { display: none; }
+      .sf-stage {
+        position: relative;
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        background:
+          radial-gradient(ellipse 80% 60% at 50% 0%, rgba(244, 239, 230, 0.06), transparent 60%),
+          var(--ink-2);
+      }
+      .sf-viewbox { position: absolute; }
+      .sf-viewbox img.base {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: fill;
+        user-select: none;
+        -webkit-user-drag: none;
+      }
+      .sf-tattoo {
+        position: absolute;
+        z-index: 2;
+        transform: translate(-50%, -50%);
+        mix-blend-mode: multiply;
+        filter: url(#skin-warp) blur(0.7px) contrast(1.05) saturate(0.92);
+        cursor: grab;
+        touch-action: none;
+        transition: width 0.25s ease, left 0.3s ease, top 0.3s ease, opacity 0.25s ease;
+      }
+      .sf-tattoo.dragging { transition: none; cursor: grabbing; }
+      .sf-tattoo svg { width: 100%; height: auto; display: block; }
+      .sf-tattoo img { width: 100%; height: auto; display: block; }
+      .sf-tag {
+        position: absolute;
+        left: 0.9rem;
+        bottom: 0.9rem;
+        z-index: 3;
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: var(--paper);
+        background: rgba(10, 10, 10, 0.72);
+        padding: 0.45rem 0.7rem;
+        backdrop-filter: blur(4px);
+        pointer-events: none;
+        max-width: calc(100% - 1.8rem);
+      }
+      .sf-hint {
+        flex: 0 0 auto;
+        padding: 0.55rem 0.2rem 0.5rem;
+        font-size: 0.85rem;
+        color: var(--paper-faint);
+      }
+
+      /* Painel lateral */
+      .sf-panel {
+        flex: 0 0 auto;
+        max-height: 48%;
+        overflow-y: auto;
+        border-top: 1px solid var(--line);
+        background: var(--ink-2);
+        padding: 1rem clamp(1rem, 4vw, 1.6rem) calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 1rem);
+        display: flex;
+        flex-direction: column;
+        gap: 1.1rem;
+      }
+      @media (min-width: 900px) {
+        .sf-panel {
+          flex: 0 0 400px;
+          max-height: none;
+          border-top: none;
+          border-left: 1px solid var(--line);
+        }
+      }
+      .sf-steps { list-style: none; display: flex; gap: 0.4rem; flex-wrap: wrap; }
+      .sf-steps li { flex: 1 1 0; min-width: 4.6rem; }
+      .sf-steps button {
+        width: 100%;
+        min-height: 44px;
+        padding: 0.45rem 0.3rem;
+        border: 1px solid var(--line);
+        font-size: 0.64rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--paper-faint);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.15rem;
+        transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+      }
+      .sf-steps button .n { font-family: var(--display); font-size: 1rem; letter-spacing: 0.05em; }
+      .sf-steps button[aria-current="step"] { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+      .sf-steps button.done { color: var(--paper); border-color: var(--paper-faint); }
+      .sf-steps button:disabled { opacity: 0.35; cursor: not-allowed; }
+      .sf-pane h3 {
+        font-family: var(--display);
+        font-weight: 400;
+        text-transform: uppercase;
+        font-size: 1.45rem;
+        letter-spacing: 0.03em;
+        line-height: 1.1;
+      }
+      .sf-pane .pane-sub { margin-top: 0.35rem; font-size: 0.92rem; color: var(--paper-dim); }
+      .sf-pane[hidden] { display: none; }
+
+      /* Miniaturas das aplicações */
+      .sf-apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 0.55rem; margin-top: 1rem; }
+      .sf-app {
+        border: 1px solid var(--line);
+        background: var(--ink-3);
+        padding: 0;
+        text-align: left;
+        transition: border-color 0.25s ease, transform 0.15s ease;
+      }
+      .sf-app:active { transform: scale(0.97); }
+      .sf-app .athumb { position: relative; display: block; aspect-ratio: 4 / 4.6; overflow: hidden; background: var(--ink-2); }
+      .sf-app .athumb > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .sf-app .athumb .amini {
+        position: absolute;
+        transform: translate(-50%, -50%);
+        mix-blend-mode: multiply;
+        filter: blur(0.4px) contrast(1.05) saturate(0.92);
+        pointer-events: none;
+      }
+      .sf-app .athumb .amini svg { width: 100%; height: auto; display: block; }
+      .sf-app .athumb .amini img { width: 100%; height: auto; display: block; }
+      .sf-app .alabel {
+        display: block;
+        padding: 0.4rem 0.45rem 0.45rem;
+        font-size: 0.6rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--paper-dim);
+        line-height: 1.35;
+      }
+      .sf-app[aria-pressed="true"] { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
+      .sf-app[aria-pressed="true"] .alabel { color: var(--paper); }
+
+      /* Resultado */
+      .sf-result-actions { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 0.4rem; }
+      .sf-result-actions .btn-red, .sf-result-actions .btn-ghost { width: 100%; }
+      .sim-summary { font-size: 0.92rem; color: var(--paper-dim); border-top: 1px solid var(--line); padding-top: 1rem; }
+      .sim-summary strong { color: var(--paper); font-weight: 600; }
+      .sf-real-link { font-size: 0.85rem; color: var(--red-soft); text-decoration: none; font-weight: 600; }
+      .sf-real-link:hover { text-decoration: underline; }
+      .sf-ctl-group { display: flex; flex-direction: column; gap: 0.4rem; }
+      .sf-nav { display: flex; gap: 0.6rem; margin-top: auto; padding-top: 0.4rem; }
+      .sf-nav .btn-ghost, .sf-nav .btn-red { flex: 1 1 0; min-height: 52px; padding-left: 0.8rem; padding-right: 0.8rem; }
+      .sf-nav button:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
+      @media (prefers-reduced-motion: reduce) {
+        .sf-tattoo { transition: none; }
+      }
+
+      /* Contador de visitas (rodapé) */
+      footer .f-count {
+        margin-top: 0.55rem;
+        font-size: 0.72rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--paper-faint);
+      }
+      footer .f-count strong { color: var(--paper); font-weight: 600; }
+
+      /* Grade de trabalhos reais (seção) */
+      .works-grid { margin-top: 2.2rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem; }
+      @media (min-width: 760px) { .works-grid { grid-template-columns: repeat(3, 1fr); gap: 1.1rem; } }
+      @media (min-width: 1080px) { .works-grid { grid-template-columns: repeat(4, 1fr); } }
+      .wg-card {
+        display: flex;
+        flex-direction: column;
+        border: 1px solid var(--line);
+        background: var(--ink-3);
+        text-decoration: none;
+        transition: border-color 0.25s ease, transform 0.25s ease;
+      }
+      .wg-card:hover, .wg-card:focus-visible { border-color: var(--paper-faint); transform: translateY(-3px); }
+      .wg-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+      .wg-body { display: flex; flex-direction: column; gap: 0.15rem; padding: 0.8rem 0.9rem 0.95rem; }
+      .wg-title { font-weight: 600; font-size: 0.98rem; color: var(--paper); line-height: 1.35; }
+      .wg-meta { color: var(--paper-faint); font-size: 0.84rem; }
+      .wg-link {
+        margin-top: 0.4rem;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--red-soft);
+      }
+
+      /* ---------- Sections ---------- */
+      .section {
+        padding: clamp(4.5rem, 12vh, 8rem) clamp(1.1rem, 4vw, 3rem);
+      }
+      .section-inner { max-width: 76rem; margin: 0 auto; }
+      .sec-title {
+        font-size: clamp(2.1rem, 7.5vw, 4.2rem);
+        line-height: 1.02;
+      }
+      .sec-title .red { color: var(--red); }
+      .sec-lead {
+        margin-top: 1.1rem;
+        max-width: 34rem;
+        font-size: clamp(1rem, 3.4vw, 1.15rem);
+        color: var(--paper-dim);
+      }
+
+      /* O artista */
+      .artista-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2.4rem;
+        align-items: center;
+      }
+      @media (min-width: 860px) {
+        .artista-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 4rem; }
+      }
+      .artista-text {
+        margin-top: 1.4rem;
+        font-size: clamp(1.08rem, 3.8vw, 1.32rem);
+        line-height: 1.75;
+        color: var(--paper-dim);
+        max-width: 36rem;
+      }
+      .artista-text strong { color: var(--paper); font-weight: 600; }
+      .artista-photo img {
+        width: 100%;
+        height: clamp(300px, 56vh, 520px);
+        object-fit: cover;
+        object-position: center 30%;
+      }
+
+      /* Estilo e identidade — editorial assimétrico */
+      .estilo-sec { background: var(--ink-2); }
+      .ed-block { margin-top: clamp(3rem, 8vh, 5rem); }
+      .ed-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0.6rem 1.6rem;
+        border-top: 1px solid var(--line);
+        padding-top: 1.6rem;
+      }
+      .ed-head h3 {
+        font-family: var(--display);
+        font-weight: 400;
+        text-transform: uppercase;
+        font-size: clamp(2rem, 7vw, 3.4rem);
+        line-height: 1;
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+      }
+      .ed-head .flag {
+        font-family: var(--sans);
+        font-size: 0.62rem;
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        background: var(--red);
+        color: var(--paper);
+        padding: 0.3rem 0.55rem;
+      }
+      .ed-head p { color: var(--paper-dim); font-size: 1rem; max-width: 26rem; }
+      .ed-imgs {
+        margin-top: 1.8rem;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.9rem;
+      }
+      .ed-imgs figure { background: var(--ink-3); }
+      .ed-imgs img { width: 100%; height: 100%; object-fit: cover; }
+      .ed-imgs .f1 img { aspect-ratio: 3 / 3.4; }
+      .ed-imgs .f2 img, .ed-imgs .f3 img { aspect-ratio: 3 / 3.8; }
+      @media (min-width: 760px) {
+        .ed-imgs { grid-template-columns: repeat(12, 1fr); gap: 1.1rem; }
+        .ed-imgs .f1 { grid-column: 1 / 8; }
+        .ed-imgs .f1 img { aspect-ratio: 3 / 3.1; }
+        .ed-imgs .f2 { grid-column: 8 / 13; margin-top: 4.5rem; }
+        .ed-imgs .f3 { grid-column: 4 / 10; margin-top: 0.4rem; }
+        .ed-imgs .f3 img { aspect-ratio: 3 / 2.6; }
+        .ed-block.flip .f1 { grid-column: 6 / 13; }
+        .ed-block.flip .f2 { grid-column: 1 / 6; grid-row: 1; margin-top: 4.5rem; }
+        .ed-block.flip .f3 { grid-column: 4 / 10; }
+      }
+      .estilo-note {
+        margin-top: clamp(2.6rem, 7vh, 4rem);
+        font-size: 0.92rem;
+        color: var(--paper-faint);
+        max-width: 38rem;
+      }
+      .estilo-sec .ig { margin-top: 1.6rem; }
+
+      /* Trabalhos reais — vitrine por estilo */
+      .works { margin-top: clamp(3rem, 8vh, 5rem); }
+      .works-title {
+        font-family: var(--display);
+        font-weight: 400;
+        text-transform: uppercase;
+        font-size: clamp(1.8rem, 6vw, 3rem);
+        line-height: 1.05;
+      }
+      .works-title .red { color: var(--red); }
+      .works-lead { margin-top: 0.8rem; color: var(--paper-dim); max-width: 34rem; }
+      .works-group { margin-top: 2.2rem; }
+      .works-group h4 {
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--paper-faint);
+        padding-bottom: 0.7rem;
+        border-bottom: 1px solid var(--line);
+      }
+      .work {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 0.15rem 1rem;
+        align-items: baseline;
+        padding: 0.95rem 0;
+        border-bottom: 1px solid rgba(244, 239, 230, 0.07);
+        text-decoration: none;
+        transition: padding-left 0.25s ease;
+      }
+      .work:hover, .work:focus-visible { padding-left: 0.4rem; }
+      .work .w-title { font-weight: 600; font-size: 1.02rem; color: var(--paper); }
+      .work .w-region { grid-column: 1; color: var(--paper-faint); font-size: 0.88rem; }
+      .work .w-link {
+        grid-row: 1 / 3;
+        grid-column: 2;
+        align-self: center;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--red-soft);
+        white-space: nowrap;
+      }
+
+      /* Biossegurança e cuidados */
+      .care-grid {
+        margin-top: clamp(2.2rem, 6vh, 3.4rem);
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2.4rem;
+      }
+      @media (min-width: 760px) { .care-grid { grid-template-columns: 1fr 1fr; gap: 3.2rem; } }
+      .care h3 {
+        font-family: var(--display);
+        font-weight: 400;
+        text-transform: uppercase;
+        font-size: 1.35rem;
+        letter-spacing: 0.04em;
+        padding-bottom: 0.9rem;
+        border-bottom: 1px solid var(--line);
+      }
+      .care ul { list-style: none; margin-top: 0.6rem; }
+      .care li {
+        padding: 0.62rem 0 0.62rem 1.5rem;
+        position: relative;
+        color: var(--paper-dim);
+        font-size: 1rem;
+        border-bottom: 1px solid rgba(244, 239, 230, 0.07);
+      }
+      .care li::before {
+        content: "";
+        position: absolute;
+        left: 0.1rem;
+        top: 1.18rem;
+        width: 7px; height: 7px;
+        background: var(--red);
+        transform: rotate(45deg);
+      }
+
+      /* Como funciona — passos editoriais */
+      .how { background: var(--ink-2); }
+      .how-list { list-style: none; margin-top: clamp(2.4rem, 6vh, 3.6rem); }
+      .how-list li {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 0.4rem 1.4rem;
+        align-items: baseline;
+        padding: 1.5rem 0;
+        border-top: 1px solid var(--line);
+      }
+      .how-list li:last-child { border-bottom: 1px solid var(--line); }
+      .how-list .num {
+        font-family: var(--display);
+        font-size: clamp(2.6rem, 9vw, 4.6rem);
+        line-height: 0.9;
+        color: var(--red);
+        min-width: 2.2ch;
+      }
+      .how-list h3 {
+        font-family: var(--display);
+        font-weight: 400;
+        text-transform: uppercase;
+        font-size: clamp(1.25rem, 4.6vw, 1.8rem);
+        letter-spacing: 0.03em;
+      }
+      .how-list p { grid-column: 2; color: var(--paper-dim); font-size: 1rem; max-width: 32rem; }
+      @media (min-width: 760px) {
+        .how-list li { grid-template-columns: 10rem 16rem 1fr; gap: 0 2rem; }
+        .how-list p { grid-column: 3; }
+      }
+
+      /* Tela final + formulário */
+      .final {
+        background:
+          radial-gradient(ellipse 70% 60% at 50% 115%, rgba(200, 64, 47, 0.16), transparent 65%),
+          var(--ink);
+      }
+      .final h2 { font-size: clamp(2.5rem, 10vw, 5.4rem); line-height: 1.02; }
+      .final h2 .red { color: var(--red); }
+      .final .lead {
+        margin-top: 1.2rem;
+        max-width: 32rem;
+        color: var(--paper-dim);
+        font-size: clamp(1rem, 3.4vw, 1.15rem);
+      }
+      .budget-form {
+        margin-top: clamp(2.4rem, 6vh, 3.6rem);
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.1rem;
+        max-width: 46rem;
+      }
+      @media (min-width: 700px) {
+        .budget-form { grid-template-columns: 1fr 1fr; }
+        .budget-form .full { grid-column: 1 / -1; }
+      }
+      .field label {
+        display: block;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: var(--paper-faint);
+        margin-bottom: 0.45rem;
+      }
+      .field input, .field select, .field textarea {
+        width: 100%;
+        min-height: 52px;
+        padding: 0.8rem 0.9rem;
+        background: var(--ink-2);
+        border: 1px solid var(--line);
+        color: var(--paper);
+        font-family: var(--sans);
+        font-size: 1rem;
+        border-radius: 0;
+        transition: border-color 0.25s ease;
+      }
+      .field textarea { min-height: 110px; resize: vertical; }
+      .field select { appearance: none; -webkit-appearance: none; }
+      .field input:focus, .field select:focus, .field textarea:focus {
+        outline: none;
+        border-color: var(--paper-faint);
+      }
+      .field input::placeholder, .field textarea::placeholder { color: var(--paper-faint); }
+      .form-submit { margin-top: 0.4rem; }
+      .form-submit .btn-red { width: 100%; min-height: 62px; font-size: 0.95rem; }
+      @media (min-width: 700px) { .form-submit .btn-red { width: auto; padding-left: 3rem; padding-right: 3rem; } }
+      .form-note {
+        margin-top: 1rem;
+        font-size: 0.92rem;
+        color: var(--paper-dim);
+        max-width: 34rem;
+      }
+      .final-close { margin-top: clamp(3rem, 9vh, 5rem); border-top: 1px solid var(--line); padding-top: 2.2rem; }
+      .final-close .ig-link {
+        font-family: var(--display);
+        font-size: clamp(1.5rem, 6vw, 2.4rem);
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        text-decoration: none;
+        border-bottom: 2px solid var(--red);
+        padding-bottom: 0.15rem;
+        transition: color 0.25s ease;
+      }
+      .final-close .ig-link:hover { color: var(--red); }
+      .final-close .where {
+        margin-top: 1.1rem;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--paper-faint);
+      }
+      .final-close .signature {
+        margin-top: 1.8rem;
+        font-family: var(--display);
+        font-size: clamp(2.2rem, 9vw, 4rem);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        line-height: 1;
+      }
+      .final-close .signature .dot { color: var(--red); }
+
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 2.2rem 1.2rem 2.6rem;
+        text-align: center;
+        background: #060606;
+      }
+      footer .f-logo { width: min(46vw, 176px); height: auto; margin: 0 auto 1.3rem; }
+      footer .f-line { font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--paper-faint); }
+
+      /* WhatsApp flutuante */
+      .wa-float {
+        position: fixed;
+        right: 1rem;
+        bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 1rem);
+        z-index: 70;
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        background: var(--wa);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+        transition: transform 0.25s ease;
+      }
+      .wa-float:hover, .wa-float:focus-visible { transform: translateY(-3px); }
+      .wa-float svg { width: 30px; height: 30px; fill: #0b3d20; }
+    </style>
+  </head>
+  <body>
+    <div class="splash" id="splash" aria-hidden="true">
+      <img class="splash-logo" src="assets/logo-raad-ink.png" alt="" />
+      <span class="splash-bar"><span class="splash-fill"></span></span>
+    </div>
+    <script>
+      (function () {
+        var splash = document.getElementById("splash");
+        if (!splash) return;
+        var done = false;
+        function hide() {
+          if (done) return;
+          done = true;
+          splash.classList.add("done");
+          window.setTimeout(function () {
+            if (splash.parentNode) splash.parentNode.removeChild(splash);
+          }, 700);
+        }
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { hide(); return; }
+        window.addEventListener("load", function () { window.setTimeout(hide, 450); });
+        window.setTimeout(hide, 1800);
+      })();
+    </script>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="skin-warp" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.011 0.017" numOctaves="2" seed="7" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+    </svg>
+    <main>
+      <!-- 0 · HERO -->
+      <section class="hero" id="inicio">
+        <img class="hero-photo" src="assets/raad-hero-pose1.webp" alt="Raad tatuando um cliente — close do rosto em movimento, em estúdio escuro" fetchpriority="high" />
+        <div class="hero-shade" aria-hidden="true"></div>
+        <header class="site-head">
+          <a class="brand" href="#inicio" aria-label="Raad.ink — início">
+            <img class="brand-mono" src="assets/logo-raad-monogram.png" alt="" />
+            <span>Raad<span class="dot">.ink</span></span>
+          </a>
+          <div class="head-right">
+            <span class="city">Porto Velho — RO</span>
+            <a class="head-sim-btn" href="#simulador" data-open-sim>Simulador</a>
+          </div>
+        </header>
+        <div class="hero-inner">
+          <h1>Blackwork<br />Tribal<br />Freehand<span class="red">.</span></h1>
+          <p class="hero-where">Porto Velho — RO</p>
+          <p class="hero-lead">Atendimento particular, um cliente por vez, com hora marcada.</p>
+          <div class="hero-actions">
+            <a class="btn-red" href="https://wa.me/5569993718170?text=Oi%2C%20Raad!%20Vim%20pelo%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener noreferrer">Agendar no WhatsApp</a>
+            <a class="btn-ghost" href="#trabalhos">Ver os trabalhos</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2 · TRABALHOS -->
+      <section class="section works-sec" id="trabalhos">
+        <div class="section-inner">
+          <div class="works">
+            <h3 class="works-title">Trabalhos <span class="red">do Raad</span></h3>
+            <p class="works-lead">Peças reais dele, publicadas no Instagram. Toque em um trabalho pra ver a foto no post original.</p>
+
+            <div class="works-grid">
+              <a class="wg-card" href="https://www.instagram.com/p/DgTECytkeBo/" target="_blank" rel="noopener noreferrer">
+                <img src="assets/real-dragao.jpg" alt="Foto real da tatuagem de dragão em preto e cinza nas costas" loading="lazy" />
+                <span class="wg-body">
+                  <span class="wg-title">Dragão preto e cinza</span>
+                  <span class="wg-meta">Costas · Blackwork</span>
+                  <span class="wg-link">Ver no Instagram</span>
+                </span>
+              </a>
+              <a class="wg-card" href="https://www.instagram.com/p/Dg1c8zCIGW0/" target="_blank" rel="noopener noreferrer">
+                <img src="assets/real-manga-scar.jpg" alt="Foto real da manga inspirada em Scar, de Fullmetal Alchemist" loading="lazy" />
+                <span class="wg-body">
+                  <span class="wg-title">Manga inspirada em Scar (Fullmetal Alchemist)</span>
+                  <span class="wg-meta">Braço e antebraço · Blackwork</span>
+                  <span class="wg-link">Ver no Instagram</span>
+                </span>
+              </a>
+              <a class="wg-card" href="https://www.instagram.com/p/DgwAsoMkZ4w/" target="_blank" rel="noopener noreferrer">
+                <img src="assets/real-dinossauro.jpg" alt="Foto real da tatuagem de esqueleto de dinossauro em oroboros no ombro" loading="lazy" />
+                <span class="wg-body">
+                  <span class="wg-title">Esqueleto de dinossauro em oroboros</span>
+                  <span class="wg-meta">Ombro · Blackwork</span>
+                  <span class="wg-link">Ver no Instagram</span>
+                </span>
+              </a>
+              <a class="wg-card" href="https://www.instagram.com/p/DgfKyLyEdEK/" target="_blank" rel="noopener noreferrer">
+                <img src="assets/real-estrela-caveira.jpg" alt="Foto real da tatuagem de estrela com caveira nas costas e no ombro" loading="lazy" />
+                <span class="wg-body">
+                  <span class="wg-title">Estrela com caveira</span>
+                  <span class="wg-meta">Costas e ombro · Blackwork</span>
+                  <span class="wg-link">Ver no Instagram</span>
+                </span>
+              </a>
+              <a class="wg-card" href="https://www.instagram.com/p/Dgp4SdhkQCv/" target="_blank" rel="noopener noreferrer">
+                <img src="assets/real-aranha.jpg" alt="Foto real da tatuagem de aranha com caveira na mão e no punho" loading="lazy" />
+                <span class="wg-body">
+                  <span class="wg-title">Aranha com caveira (reconstrução)</span>
+                  <span class="wg-meta">Mão e punho · Blackwork</span>
+                  <span class="wg-link">Ver no Instagram</span>
+                </span>
+              </a>
+              <a class="wg-card" href="https://www.instagram.com/p/DgjsVIIkYma/" target="_blank" rel="noopener noreferrer">
+                <img src="assets/real-retrato-anime.jpg" alt="Foto real do retrato de anime em preto e cinza no antebraço" loading="lazy" />
+                <span class="wg-body">
+                  <span class="wg-title">Retrato de anime em preto e cinza</span>
+                  <span class="wg-meta">Antebraço · Blackwork (preto e cinza)</span>
+                  <span class="wg-link">Ver no Instagram</span>
+                </span>
+              </a>
+              <a class="wg-card" href="https://www.instagram.com/p/DgseycXkUXJ/" target="_blank" rel="noopener noreferrer">
+                <img src="assets/real-rostos-imperatriz.jpg" alt="Foto real dos rostos em line art com a carta A Imperatriz no braço" loading="lazy" />
+                <span class="wg-body">
+                  <span class="wg-title">Rostos em line art + carta A Imperatriz</span>
+                  <span class="wg-meta">Braço · Blackwork / fine line</span>
+                  <span class="wg-link">Ver no Instagram</span>
+                </span>
+              </a>
+              <a class="wg-card" href="https://www.instagram.com/p/DhT-60dICgZ/" target="_blank" rel="noopener noreferrer">
+                <img src="assets/real-cerejeira.jpg" alt="Foto real da tatuagem de árvore cerejeira na costela" loading="lazy" />
+                <span class="wg-body">
+                  <span class="wg-title">Árvore cerejeira</span>
+                  <span class="wg-meta">Costela / torso · Blackwork com detalhes em vermelho</span>
+                  <span class="wg-link">Ver no Instagram</span>
+                </span>
+              </a>
+              <a class="wg-card" href="https://www.instagram.com/p/DgC9tSyEeRq/" target="_blank" rel="noopener noreferrer">
+                <img src="assets/real-cabra-lua.jpg" alt="Foto real da tatuagem de cabra com lua e estrelas na perna" loading="lazy" />
+                <span class="wg-body">
+                  <span class="wg-title">Cabra com lua e estrelas</span>
+                  <span class="wg-meta">Perna · Blackwork</span>
+                  <span class="wg-link">Ver no Instagram</span>
+                </span>
+              </a>
+              <a class="wg-card" href="https://www.instagram.com/p/Dfv0D22RXPO/" target="_blank" rel="noopener noreferrer">
+                <img src="assets/real-bode.jpg" alt="Foto real da tatuagem de bode de chifres na perna" loading="lazy" />
+                <span class="wg-body">
+                  <span class="wg-title">Bode de chifres</span>
+                  <span class="wg-meta">Perna · Blackwork</span>
+                  <span class="wg-link">Ver no Instagram</span>
+                </span>
+              </a>
+              <a class="wg-card" href="https://www.instagram.com/p/Dfmru92oMsf/" target="_blank" rel="noopener noreferrer">
+                <img src="assets/real-floral-olho.jpg" alt="Foto real da tatuagem floral com olho na coxa" loading="lazy" />
+                <span class="wg-body">
+                  <span class="wg-title">Floral com olho</span>
+                  <span class="wg-meta">Coxa · Blackwork</span>
+                  <span class="wg-link">Ver no Instagram</span>
+                </span>
+              </a>
+              <a class="wg-card" href="https://www.instagram.com/p/Dghw0s1FXXW/" target="_blank" rel="noopener noreferrer">
+                <img src="assets/real-tribal-joelho.jpg" alt="Foto real da tatuagem tribal no joelho" loading="lazy" />
+                <span class="wg-body">
+                  <span class="wg-title">Tribal no joelho</span>
+                  <span class="wg-meta">Joelho / perna · Tribal</span>
+                  <span class="wg-link">Ver no Instagram</span>
+                </span>
+              </a>
+              <a class="wg-card" href="https://www.instagram.com/p/DgO52LLEUA9/" target="_blank" rel="noopener noreferrer">
+                <img src="assets/real-freehand-chamas.jpg" alt="Foto real do freehand fluido nos dois antebraços" loading="lazy" />
+                <span class="wg-body">
+                  <span class="wg-title">Freehand fluido (dois antebraços)</span>
+                  <span class="wg-meta">Antebraços · Freehand</span>
+                  <span class="wg-link">Ver no Instagram</span>
+                </span>
+              </a>
+              <a class="wg-card" href="https://www.instagram.com/p/DgRdoZnRxOV/" target="_blank" rel="noopener noreferrer">
+                <img src="assets/real-linework-abdomen.jpg" alt="Foto real do linework abstrato com estrelas no abdômen" loading="lazy" />
+                <span class="wg-body">
+                  <span class="wg-title">Linework abstrato com estrelas</span>
+                  <span class="wg-meta">Abdômen · Freehand / fine line</span>
+                  <span class="wg-link">Ver no Instagram</span>
+                </span>
+              </a>
+            </div>
+
+          <div class="ig">
+            <a class="btn-ghost" href="https://www.instagram.com/raad.ms" target="_blank" rel="noopener noreferrer">Ver mais no Instagram</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- SIMULADOR EM TELA CHEIA -->
+      <div class="simfull" id="simFull" role="dialog" aria-modal="true" aria-label="Simulador de tatuagem do Raad" hidden>
+        <div class="simfull-head">
+          <span class="brand" aria-hidden="true">
+            <img class="brand-mono" src="assets/logo-raad-monogram.png" alt="" />
+            <span>Raad<span class="dot">.ink</span></span>
+          </span>
+          <span class="city">Simulador · Porto Velho — RO</span>
+          <button type="button" class="sim-close" id="simClose" aria-label="Fechar o simulador">
+            Fechar
+            <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+          </button>
+        </div>
+
+        <div class="simfull-body">
+          <div class="sf-main">
+            <div class="sf-catalog" id="sfCatalog">
+              <div class="sf-filters" id="sfFilters" role="group" aria-label="Filtrar desenhos por estilo">
+                <button type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+                <button type="button" data-filtro="raad" aria-pressed="false">Do Raad</button>
+                <button type="button" data-filtro="Blackwork" aria-pressed="false">Blackwork</button>
+                <button type="button" data-filtro="Tribal" aria-pressed="false">Tribal</button>
+                <button type="button" data-filtro="Freehand" aria-pressed="false">Freehand</button>
+                <button type="button" data-filtro="Tradicional" aria-pressed="false">Tradicional</button>
+              </div>
+              <p class="sf-count" id="sfCount"></p>
+              <div class="pg-grid catalog-grid" id="pgGrid" role="group" aria-label="Modelos de tatuagem"></div>
+            </div>
+
+            <div class="sf-viewwrap" id="sfViewWrap" hidden>
+              <div class="sf-stage" id="sfStage">
+                <div class="sf-viewbox" id="sfViewBox">
+                  <img class="base" id="sfViewImg" alt="" draggable="false" />
+                  <div class="sf-tattoo" id="sfTattoo" role="img" aria-label="Prévia da tatuagem aplicada no modelo. Arraste para reposicionar." hidden></div>
+                </div>
+                <span class="sf-tag" id="sfTag"></span>
+              </div>
+              <p class="sf-hint" id="sfHint"></p>
+            </div>
+          </div>
+
+          <aside class="sf-panel" id="sfPanel">
+            <ol class="sf-steps" id="sfSteps">
+              <li><button type="button" data-step="1" aria-current="step"><span class="n">01</span>Desenho</button></li>
+              <li><button type="button" data-step="2" disabled><span class="n">02</span>Aplicação</button></li>
+            </ol>
+
+            <div class="sf-pane" data-pane="1">
+              <h3>Escolha o desenho</h3>
+              <p class="pane-sub">79 modelos em preto e branco: blackwork, tribal, freehand e flash tradicional. Os marcados como “Do Raad” são desenhos dos trabalhos reais dele; os demais são desenhos de tatuagem de verdade, vindos de acervos livres (domínio público e licenças abertas) — flash clássico de museus e motivos tribais tradicionais, marcados como “Referência”. Toque num desenho pra ver como ele fica aplicado no corpo.</p>
+            </div>
+
+            <div class="sf-pane" data-pane="2" hidden>
+              <h3 id="sfDesignName">Desenho</h3>
+              <p class="pane-sub" id="sfDesignSub"></p>
+              <div class="sf-apps" id="sfApps" role="group" aria-label="Aplicações desse desenho no corpo"></div>
+
+              <div class="sf-ctl-group" id="sfCtls" style="margin-top:1rem">
+                <div>
+                  <p class="ctl-label">Tamanho <span class="val" id="sfSizeVal">± 15 cm</span></p>
+                  <input type="range" id="sfSize" min="6" max="30" step="1" value="15" aria-label="Tamanho da tatuagem em centímetros" />
+                </div>
+                <div>
+                  <p class="ctl-label">Rotação <span class="val" id="sfRotVal">0°</span></p>
+                  <input type="range" id="sfRot" min="-90" max="90" step="1" value="0" aria-label="Rotação da tatuagem em graus" />
+                </div>
+                <div>
+                  <p class="ctl-label">Intensidade da tinta <span class="val" id="sfOpVal">90%</span></p>
+                  <input type="range" id="sfOp" min="30" max="100" step="1" value="90" aria-label="Intensidade da tinta em porcentagem" />
+                </div>
+              </div>
+
+              <p class="sim-summary" id="sfSummary"></p>
+              <p id="sfRealWrap" hidden><a class="sf-real-link" id="sfRealLink" href="#" target="_blank" rel="noopener noreferrer">Ver a foto real desse trabalho no Instagram</a></p>
+              <div class="sf-result-actions">
+                <button type="button" class="btn-ghost" id="sfDownload">Baixar minha simulação</button>
+                <a class="btn-red" id="sfCta" href="#" target="_blank" rel="noopener noreferrer">Pedir orçamento no WhatsApp</a>
+                <a class="btn-ghost" href="#orcamento" id="sfBudgetLink">Formulário de orçamento</a>
+              </div>
+            </div>
+
+            <div class="sf-nav">
+              <button type="button" class="btn-ghost" id="sfBack" disabled>Voltar</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- 2 · O ARTISTA -->
+      <section class="section" id="artista">
+        <div class="section-inner artista-grid">
+          <div>
+            <h2 class="sec-title reveal">O <span class="red">artista</span></h2>
+            <p class="artista-text reveal">
+              <strong>Raad</strong> é tatuador em <strong>Porto Velho–RO</strong>. O diferencial dele é o
+              <strong>freehand</strong>: o desenho é criado à mão livre, direto no corpo, pensado pra
+              anatomia de cada pessoa. A peça nasce na sua pele — e só existe nela.
+            </p>
+            <p class="artista-text reveal">
+              O atendimento é <strong>particular: um cliente por vez, com hora marcada</strong>.
+              Sem pressa e sem fila — o tempo da sessão é todo do seu desenho.
+            </p>
+          </div>
+          <figure class="artista-photo px reveal">
+            <img data-px src="assets/real-dinossauro.jpg" alt="Tatuagem de esqueleto de dinossauro em oroboros no ombro, trabalho real do Raad" loading="lazy" />
+          </figure>
+        </div>
+      </section>
+
+      <!-- 3 · ESTILO E IDENTIDADE -->
+      <section class="section estilo-sec" id="estilo">
+        <div class="section-inner">
+          <h2 class="sec-title reveal">Estilo e <span class="red">identidade</span></h2>
+          <p class="sec-lead reveal">Três linguagens, uma assinatura: preto, presença e desenho pensado pro corpo.</p>
+
+          <div class="ed-block reveal">
+            <div class="ed-head">
+              <h3>Blackwork</h3>
+              <p>Preto sólido, contraste alto e desenho que se lê de longe. Floral sombrio, insetos, geometria pontilhada.</p>
+            </div>
+            <div class="ed-imgs">
+              <figure class="f1 px"><img data-px src="assets/real-dragao.jpg" alt="Tatuagem de dragão em preto e cinza nas costas, trabalho real do Raad" loading="lazy" /></figure>
+              <figure class="f2 px"><img data-px src="assets/real-floral-olho.jpg" alt="Tatuagem floral com olho em blackwork na coxa, trabalho real do Raad" loading="lazy" /></figure>
+              <figure class="f3 px"><img data-px src="assets/real-bode.jpg" alt="Tatuagem de bode de chifres em blackwork na perna, trabalho real do Raad" loading="lazy" /></figure>
+            </div>
+          </div>
+
+          <div class="ed-block flip reveal">
+            <div class="ed-head">
+              <h3>Tribal</h3>
+              <p>Formas pontiagudas e simétricas que acompanham o músculo e o movimento do corpo.</p>
+            </div>
+            <div class="ed-imgs">
+              <figure class="f1 px"><img data-px src="assets/real-tribal-joelho.jpg" alt="Tatuagem tribal no joelho, trabalho real do Raad" loading="lazy" /></figure>
+              <figure class="f2 px"><img data-px src="assets/real-manga-scar.jpg" alt="Manga em preto e cinza inspirada em Scar, de Fullmetal Alchemist, trabalho real do Raad" loading="lazy" /></figure>
+              <figure class="f3 px"><img data-px src="assets/real-estrela-caveira.jpg" alt="Tatuagem de estrela com caveira nas costas e no ombro, trabalho real do Raad" loading="lazy" /></figure>
+            </div>
+          </div>
+
+          <div class="ed-block reveal">
+            <div class="ed-head">
+              <h3>Freehand <span class="flag">Diferencial</span></h3>
+              <p>Ele desenha direto na sua pele, sem decalque pronto. A peça nasce no seu corpo — e só existe nele.</p>
+            </div>
+            <div class="ed-imgs">
+              <figure class="f1 px"><img data-px src="assets/real-freehand-chamas.jpg" alt="Freehand fluido desenhado à mão livre nos dois antebraços, trabalho real do Raad" loading="lazy" /></figure>
+              <figure class="f2 px"><img data-px src="assets/real-linework-abdomen.jpg" alt="Linework abstrato com estrelas no abdômen, trabalho real do Raad" loading="lazy" /></figure>
+              <figure class="f3 px"><img data-px src="assets/real-rostos-imperatriz.jpg" alt="Rostos em line art com a carta A Imperatriz no braço, trabalho real do Raad" loading="lazy" /></figure>
+            </div>
+          </div>
+
+          <p class="estilo-note reveal">Todas as fotos acima são trabalhos reais do Raad, publicados no Instagram dele — nada de foto de banco de imagens.</p>
+
+        </div>
+      </section>
+
+      <!-- 4 · BIOSSEGURANÇA E CUIDADOS -->
+      <section class="section" id="biosseguranca">
+        <div class="section-inner">
+          <h2 class="sec-title reveal">Biossegurança <span class="red">e cuidados</span></h2>
+          <p class="sec-lead reveal">Tatuagem boa também é tatuagem segura — do preparo da sessão até o fim da cicatrização.</p>
+          <div class="care-grid">
+            <div class="care reveal">
+              <h3>Na sessão</h3>
+              <ul>
+                <li>Materiais descartáveis, de uso único.</li>
+                <li>Higienização do ambiente e da pele antes de começar.</li>
+                <li>Tudo preparado com calma: um cliente por vez, sem pressa.</li>
+                <li>Na véspera: durma bem, coma antes de sair e evite álcool.</li>
+                <li>Venha com roupa confortável, que libere a área da tatuagem.</li>
+              </ul>
+            </div>
+            <div class="care reveal">
+              <h3>Depois da sessão</h3>
+              <ul>
+                <li>Mantenha a região limpa, lavando com cuidado, sem esfregar.</li>
+                <li>Hidrate a pele conforme a orientação passada na sessão.</li>
+                <li>Evite sol, piscina e mar durante toda a cicatrização.</li>
+                <li>Não coce nem arranque as casquinhas.</li>
+                <li>Qualquer dúvida no processo, chama no WhatsApp.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5 · COMO FUNCIONA -->
+      <section class="section how" id="como-funciona">
+        <div class="section-inner">
+          <h2 class="sec-title reveal">Como <span class="red">funciona</span></h2>
+          <ol class="how-list">
+            <li class="reveal">
+              <span class="num">01</span>
+              <h3>Sua ideia</h3>
+              <p>Escolha um dos 79 modelos do simulador — blackwork, tribal, freehand e flash tradicional de acervos livres, incluindo trabalhos reais do Raad.</p>
+            </li>
+            <li class="reveal">
+              <span class="num">02</span>
+              <h3>Simule no corpo</h3>
+              <p>Veja o desenho aplicado em fotos de modelos, nas partes do corpo onde ele combina, e ajuste tamanho e posição.</p>
+            </li>
+            <li class="reveal">
+              <span class="num">03</span>
+              <h3>Chame no WhatsApp</h3>
+              <p>Envie suas referências e conte o que você imaginou pra peça.</p>
+            </li>
+            <li class="reveal">
+              <span class="num">04</span>
+              <h3>Orientação e orçamento</h3>
+              <p>Você recebe a orientação sobre a arte e o orçamento personalizado, sem compromisso.</p>
+            </li>
+            <li class="reveal">
+              <span class="num">05</span>
+              <h3>Agende sua sessão</h3>
+              <p>Data e hora marcadas, atendimento particular — um cliente por vez.</p>
+            </li>
+            <li class="reveal">
+              <span class="num">06</span>
+              <h3>Realize sua tatuagem</h3>
+              <p>A arte sai do papel — ou nasce direto na pele, no freehand — e vira sua.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 6 · TELA FINAL + ORÇAMENTO -->
+      <section class="section final" id="orcamento">
+        <div class="section-inner">
+          <h2 class="reveal">Sua ideia.<br />Sua história.<br /><span class="red">Uma arte exclusiva.</span></h2>
+          <p class="lead reveal">Preencha o pedido abaixo: ele chega pronto no WhatsApp do Raad, com tudo o que ele precisa pra te passar o orçamento.</p>
+
+          <form class="budget-form reveal" id="budgetForm">
+            <div class="field">
+              <label for="f-nome">Seu nome</label>
+              <input type="text" id="f-nome" name="nome" autocomplete="name" placeholder="Como ele te chama?" required />
+            </div>
+            <div class="field">
+              <label for="f-whats">Seu WhatsApp</label>
+              <input type="tel" id="f-whats" name="whatsapp" autocomplete="tel" inputmode="tel" placeholder="(69) 9____-____" required />
+            </div>
+            <div class="field full">
+              <label for="f-ideia">Descrição da ideia</label>
+              <textarea id="f-ideia" name="ideia" placeholder="O que você quer tatuar? Descreva o desenho, o significado, referências…" required></textarea>
+            </div>
+            <div class="field">
+              <label for="f-regiao">Região do corpo</label>
+              <select id="f-regiao" name="regiao" required>
+                <option value="Antebraço">Antebraço</option>
+                <option value="Braço">Braço</option>
+                <option value="Ombro">Ombro</option>
+                <option value="Costas">Costas</option>
+                <option value="Peitoral">Peitoral</option>
+                <option value="Coxa">Coxa</option>
+                <option value="Panturrilha">Panturrilha</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-tamanho">Tamanho aproximado</label>
+              <input type="text" id="f-tamanho" name="tamanho" placeholder="Ex.: ± 15 cm" />
+            </div>
+            <div class="field">
+              <label for="f-estilo">Estilo desejado</label>
+              <select id="f-estilo" name="estilo" required>
+                <option value="Blackwork">Blackwork</option>
+                <option value="Tribal">Tribal</option>
+                <option value="Freehand">Freehand</option>
+                <option value="Autoral">Autoral</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-obs">Observações</label>
+              <input type="text" id="f-obs" name="obs" placeholder="Opcional — cobertura, prazo, dúvida…" />
+            </div>
+            <div class="form-submit full">
+              <button type="submit" class="btn-red">Enviar pedido no WhatsApp</button>
+              <p class="form-note">Usou o simulador? Baixe a imagem da simulação e anexe na conversa do WhatsApp pra ele ver a sua ideia aplicada.</p>
+            </div>
+          </form>
+
+          <div class="final-close reveal">
+            <a class="ig-link" href="https://www.instagram.com/raad.ms" target="_blank" rel="noopener noreferrer">@raad.ms</a>
+            <p class="where">Porto Velho–RO · Atendimento particular, com hora marcada</p>
+            <p class="signature">Raad <span class="dot">·</span> Tattoo</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <img class="f-logo" src="assets/logo-raad-ink.png" alt="Raad.ink — Tattoo Studio" />
+      <p class="f-line">Porto Velho–RO · Atendimento particular, com hora marcada</p>
+      <p class="f-count" id="visitWrap" hidden>Visitas · <strong id="visitCount"></strong></p>
+    </footer>
+
+    <a class="wa-float" href="https://wa.me/5569993718170?text=Oi%2C%20Raad!%20Vim%20pelo%20site%20e%20quero%20pedir%20um%20or%C3%A7amento%20de%20tatuagem." target="_blank" rel="noopener noreferrer" aria-label="Falar com o Raad no WhatsApp">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.4.7 4.6 2 6.5L4 29l7.7-2c1.3.7 2.8 1 4.3 1 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.4 0-2.7-.4-3.9-1.1l-.3-.2-2.9 1.1 1.2-2.8-.2-.3c-.8-1.3-1.2-2.8-1.2-4.3 0-4.9 4-8.9 8.9-8.9s8.9 4 8.9 8.9-3.6 8.9-8.6 8.9zm4.9-6.6c-.3-.1-1.6-.8-1.8-.9-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1.1-.4-2.1-1.3-.8-.7-1.3-1.6-1.5-1.8-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.6-1.4-.8-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.9.6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.6-.6 1.8-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg>
+    </a>
+
+    <script>
+      (function () {
+        "use strict";
+        var INK = "#141311";
+        var WA = "https://wa.me/5569993718170";
+
+        /* ---------- Simulador: catálogo de desenhos + aplicação em modelos reais ---------- */
+        function svgWrap(inner) {
+          return '<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' + inner + "</svg>";
+        }
+        function artHTML(d, lazy) {
+          if (d.svg) return d.svg;
+          return '<img src="' + d.img + '" alt="" draggable="false"' + (lazy ? ' loading="lazy"' : "") + " />";
+        }
+        function rotGroup(inner, angles, cx, cy) {
+          return angles.map(function (a) {
+            return '<g transform="rotate(' + a + " " + cx + " " + cy + ')">' + inner + "</g>";
+          }).join("");
+        }
+        function blossom(cx, cy, r) {
+          var s = "";
+          for (var i = 0; i < 5; i++) {
+            var a = (i * 72 - 90) * Math.PI / 180;
+            s += '<circle cx="' + (cx + Math.cos(a) * r * 0.95).toFixed(1) + '" cy="' + (cy + Math.sin(a) * r * 0.95).toFixed(1) + '" r="' + r + '" fill="' + INK + '"/>';
+          }
+          return s + '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r * 0.48) + '" fill="#fff"/>';
+        }
+        function F(n) { return Math.round(n * 10) / 10; }
+        function anglesN(n) { var a = []; for (var i = 0; i < n; i++) a.push(Math.round(i * 360 / n)); return a; }
+        function star4(cx, cy, r) {
+          return '<path d="M' + cx + ' ' + F(cy - r) + ' Q' + F(cx + r * 0.16) + ' ' + F(cy - r * 0.16) + ' ' + F(cx + r) + ' ' + cy +
+                 ' Q' + F(cx + r * 0.16) + ' ' + F(cy + r * 0.16) + ' ' + cx + ' ' + F(cy + r) +
+                 ' Q' + F(cx - r * 0.16) + ' ' + F(cy + r * 0.16) + ' ' + F(cx - r) + ' ' + cy +
+                 ' Q' + F(cx - r * 0.16) + ' ' + F(cy - r * 0.16) + ' ' + cx + ' ' + F(cy - r) + ' Z" fill="' + INK + '"/>';
+        }
+        function crescent(cx, cy, r, off) {
+          var r2 = r * 0.84;
+          return '<path fill-rule="evenodd" fill="' + INK + '" d="M' + F(cx - r) + ' ' + cy + ' a' + r + ' ' + r + ' 0 1 0 ' + F(2 * r) + ' 0 a' + r + ' ' + r + ' 0 1 0 ' + F(-2 * r) + ' 0 Z M' +
+                 F(cx + off - r2) + ' ' + F(cy - r * 0.16) + ' a' + F(r2) + ' ' + F(r2) + ' 0 1 0 ' + F(2 * r2) + ' 0 a' + F(r2) + ' ' + F(r2) + ' 0 1 0 ' + F(-2 * r2) + ' 0 Z"/>';
+        }
+        function petalPath(rad, w) {
+          return "M100 100 C " + F(100 - w) + " " + F(100 - rad * 0.55) + ", " + F(100 - w * 0.42) + " " + F(100 - rad * 0.82) + ", 100 " + F(100 - rad) +
+                 " C " + F(100 + w * 0.42) + " " + F(100 - rad * 0.82) + ", " + F(100 + w) + " " + F(100 - rad * 0.55) + ", 100 100 Z";
+        }
+        function mirrorX(inner) {
+          return inner + '<g transform="translate(200 0) scale(-1 1)">' + inner + "</g>";
+        }
+
+
+        var DESENHOS = [
+          {
+            id: "dragao", nome: "Dragão", estilo: "Blackwork", post: "https://www.instagram.com/p/DgTECytkeBo/",
+            svg: svgWrap(
+              '<path d="M100 178C58 178 34 148 34 112 34 74 62 48 96 48 124 48 146 66 150 90" stroke="' + INK + '" stroke-width="19" fill="none" stroke-linecap="round"/>' +
+              '<path d="M100 163C68 163 50 141 50 114M54 92C60 70 76 61 96 62" stroke="#fff" stroke-width="3" fill="none" opacity="0.75"/>' +
+              '<path d="M138 66C112 44 82 40 58 54 78 58 90 68 94 82 108 68 122 64 138 66Z" fill="' + INK + '"/>' +
+              '<path d="M150 90 178 72 173 91 188 96 171 107C175 119 167 129 155 127L146 108Z" fill="' + INK + '"/>' +
+              '<circle cx="161" cy="98" r="3.2" fill="#fff"/>' +
+              '<path d="M148 84 136 60 156 74Z" fill="' + INK + '"/>' +
+              '<path d="M30 98 18 78 42 76Z" fill="' + INK + '"/>' +
+              '<path d="M46 60 40 38 63 45Z" fill="' + INK + '"/>' +
+              '<path d="M93 38 100 16 113 33Z" fill="' + INK + '"/>'
+            )
+          },
+          {
+            id: "aranha", nome: "Aranha com caveira", estilo: "Blackwork", post: "https://www.instagram.com/p/Dgp4SdhkQCv/",
+            svg: svgWrap(
+              '<g stroke="' + INK + '" stroke-width="7" fill="none" stroke-linecap="round">' +
+              '<path d="M78 92C56 78 40 78 26 88"/><path d="M74 108C50 104 34 110 24 124"/>' +
+              '<path d="M76 124C54 128 42 140 36 154"/><path d="M84 138C68 148 60 160 56 172"/>' +
+              '<path d="M122 92C144 78 160 78 174 88"/><path d="M126 108C150 104 166 110 176 124"/>' +
+              '<path d="M124 124C146 128 158 140 164 154"/><path d="M116 138C132 148 140 160 144 172"/></g>' +
+              '<circle cx="100" cy="82" r="15" fill="' + INK + '"/>' +
+              '<circle cx="94" cy="79" r="2.6" fill="#fff"/><circle cx="106" cy="79" r="2.6" fill="#fff"/>' +
+              '<circle cx="100" cy="118" r="30" fill="' + INK + '"/>' +
+              '<ellipse cx="88" cy="112" rx="6" ry="8" fill="#fff"/><ellipse cx="112" cy="112" rx="6" ry="8" fill="#fff"/>' +
+              '<path d="M100 121l-4 8h8z" fill="#fff"/>' +
+              '<path d="M91 133v8M100 134v8M109 133v8" stroke="#fff" stroke-width="2.6"/>'
+            )
+          },
+          {
+            id: "bode", nome: "Bode de chifres", estilo: "Blackwork", post: "https://www.instagram.com/p/Dfv0D22RXPO/",
+            svg: svgWrap(
+              '<path d="M80 58C52 56 32 40 28 12 44 30 60 38 82 40Z" fill="' + INK + '"/>' +
+              '<path d="M120 58C148 56 168 40 172 12 156 30 140 38 118 40Z" fill="' + INK + '"/>' +
+              '<path d="M70 82C52 74 34 78 24 90 38 98 56 96 68 90Z" fill="' + INK + '"/>' +
+              '<path d="M130 82C148 74 166 78 176 90 162 98 144 96 132 90Z" fill="' + INK + '"/>' +
+              '<path d="M74 58C74 42 86 32 100 32 114 32 126 42 126 58L122 116C120 136 111 148 100 148 89 148 80 136 78 116Z" fill="' + INK + '"/>' +
+              '<path d="M90 148 100 176 110 148Z" fill="' + INK + '"/>' +
+              '<path d="M83 82 95 86M117 82 105 86" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>' +
+              '<path d="M100 52l6 8-6 8-6-8z" fill="#fff"/>' +
+              '<circle cx="94" cy="120" r="1.9" fill="#fff"/><circle cx="106" cy="120" r="1.9" fill="#fff"/>' +
+              '<path d="M93 129h14" stroke="#fff" stroke-width="3" stroke-linecap="round"/>' +
+              '<path d="M100 153v15" stroke="#fff" stroke-width="2" opacity="0.7"/>'
+            )
+          },
+          {
+            id: "floral-olho", nome: "Floral com olho", estilo: "Blackwork", post: "https://www.instagram.com/p/Dfmru92oMsf/",
+            svg: svgWrap(
+              '<g transform="translate(100 100) scale(0.62) translate(-100 -100)">' +
+              rotGroup('<path d="M100 100c-20-16-24-40-12-58 14 10 20 34 12 58z" fill="' + INK + '"/>', [0, 45, 90, 135, 180, 225, 270, 315], 100, 100) +
+              "</g>" +
+              '<path d="M62 100c14-17 24-24 38-24s24 7 38 24c-14 17-24 24-38 24s-24-7-38-24z" fill="#fff" stroke="' + INK + '" stroke-width="5"/>' +
+              '<circle cx="100" cy="100" r="14" fill="' + INK + '"/>' +
+              '<circle cx="100" cy="100" r="5.5" fill="#fff"/>' +
+              '<path d="M76 77l-7-9M100 73V62M124 77l7-9" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"/>' +
+              '<circle cx="100" cy="154" r="3.5" fill="' + INK + '"/><circle cx="77" cy="147" r="2.6" fill="' + INK + '"/><circle cx="123" cy="147" r="2.6" fill="' + INK + '"/>'
+            )
+          },
+          {
+            id: "estrela-caveira", nome: "Estrela com caveira", estilo: "Blackwork", post: "https://www.instagram.com/p/DgfKyLyEdEK/",
+            svg: svgWrap(
+              '<g fill="none" stroke="' + INK + '" stroke-width="5"><rect x="60" y="60" width="80" height="80"/><rect x="60" y="60" width="80" height="80" transform="rotate(45 100 100)"/></g>' +
+              '<path d="M100 68c15 0 24 10 24 24 0 8-3 13-6 16v10H82v-10c-3-3-6-8-6-16 0-14 9-24 24-24z" fill="' + INK + '"/>' +
+              '<ellipse cx="89" cy="94" rx="5.5" ry="7" fill="#fff"/><ellipse cx="111" cy="94" rx="5.5" ry="7" fill="#fff"/>' +
+              '<path d="M100 102l-3.5 7h7z" fill="#fff"/>' +
+              '<path d="M92 112v7M100 113v7M108 112v7" stroke="#fff" stroke-width="2.2"/>'
+            )
+          },
+          {
+            id: "oroboros", nome: "Ouroboros de esqueleto", estilo: "Blackwork", post: "https://www.instagram.com/p/DgwAsoMkZ4w/",
+            svg: svgWrap(
+              '<circle cx="100" cy="108" r="58" fill="none" stroke="' + INK + '" stroke-width="16"/>' +
+              '<circle cx="100" cy="108" r="58" fill="none" stroke="#fff" stroke-width="16" stroke-dasharray="3.5 7.9" opacity="0.85"/>' +
+              '<path d="M80 38c0-13 10-22 24-22s24 9 24 22c0 8-3 13-7 16v10H87V54c-4-3-7-8-7-16z" fill="' + INK + '"/>' +
+              '<ellipse cx="95" cy="38" rx="5" ry="6.5" fill="#fff"/><ellipse cx="115" cy="38" rx="5" ry="6.5" fill="#fff"/>' +
+              '<path d="M105 46l-3 6h6z" fill="#fff"/>' +
+              '<path d="M96 56v6M105 57v6M114 56v6" stroke="#fff" stroke-width="2"/>' +
+              '<path d="M100 168l-9 15h18z" fill="' + INK + '"/>'
+            )
+          },
+          {
+            id: "cerejeira", nome: "Cerejeira", estilo: "Blackwork", post: "https://www.instagram.com/p/DhT-60dICgZ/",
+            svg: svgWrap(
+              '<g stroke="' + INK + '" fill="none" stroke-linecap="round">' +
+              '<path d="M28 174C60 132 84 118 108 84 122 64 140 48 166 35" stroke-width="6"/>' +
+              '<path d="M84 118C96 100 116 92 136 90" stroke-width="4"/>' +
+              '<path d="M108 84C124 77 140 77 152 83" stroke-width="4"/>' +
+              '<path d="M60 132C74 124 84 110 88 95" stroke-width="4"/></g>' +
+              blossom(168, 33, 8) + blossom(148, 58, 6) + blossom(136, 90, 6.5) + blossom(154, 83, 5.5) +
+              blossom(106, 68, 5.5) + blossom(70, 122, 5) + blossom(88, 95, 5) +
+              '<ellipse cx="150" cy="128" rx="5" ry="3" fill="' + INK + '" transform="rotate(35 150 128)"/>' +
+              '<ellipse cx="118" cy="152" rx="5" ry="3" fill="' + INK + '" transform="rotate(-20 118 152)"/>' +
+              '<ellipse cx="178" cy="98" rx="4.4" ry="2.7" fill="' + INK + '" transform="rotate(60 178 98)"/>'
+            )
+          },
+          {
+            id: "chamas", nome: "Chamas em freehand", estilo: "Freehand", post: "https://www.instagram.com/p/DgO52LLEUA9/",
+            svg: svgWrap(
+              '<path d="M100 14C112 40 128 56 128 88 128 112 116 126 100 126 84 126 72 112 72 88 72 66 84 52 90 38 92 46 96 50 100 52 98 38 98 26 100 14Z" fill="' + INK + '"/>' +
+              '<path d="M58 66C68 84 76 94 76 112 76 130 66 142 54 142 42 142 34 130 34 114 34 96 44 84 50 74 51 80 54 84 58 86 56 78 56 71 58 66Z" fill="' + INK + '"/>' +
+              '<path d="M142 66C132 84 124 94 124 112 124 130 134 142 146 142 158 142 166 130 166 114 166 96 156 84 150 74 149 80 146 84 142 86 144 78 144 71 142 66Z" fill="' + INK + '"/>' +
+              '<path d="M100 62C108 76 114 85 114 98 114 110 108 118 100 118 92 118 86 110 86 98 86 86 92 76 96 68 97 74 98 78 100 80 99 72 99 66 100 62Z" fill="#fff"/>' +
+              '<path d="M36 158C66 146 134 146 164 158 134 171 66 171 36 158Z" fill="' + INK + '"/>'
+            )
+          }
+        ];
+
+        /* Aplicações prontas (foto realista) e partes do corpo dos desenhos-base */
+        var META = {
+          "dragao": { tam: 1.15, partes: ["costas", "ombro", "braco"], aplicada: "assets/aplicada-dragao.webp", aplicadaLabel: "Homem · Ombro", aplicadaParte: "ombro", real: "dragao" },
+          "aranha": { tam: 0.8, partes: ["antebraco", "braco", "ombro"], aplicada: "assets/aplicada-aranha.webp", aplicadaLabel: "Mão e punho", aplicadaParte: "antebraco", real: "aranha" },
+          "bode": { tam: 1.0, partes: ["panturrilha", "coxa", "antebraco"], aplicada: "assets/aplicada-bode.webp", aplicadaLabel: "Perna", aplicadaParte: "panturrilha", real: "bode" },
+          "floral-olho": { tam: 1.05, partes: ["coxa", "costas", "ombro"], aplicada: "assets/aplicada-floral-olho.webp", aplicadaLabel: "Mulher · Coxa", aplicadaParte: "coxa", real: "floral-olho" },
+          "estrela-caveira": { tam: 1.0, partes: ["ombro", "peitoral", "costas"], aplicada: "assets/aplicada-estrela-caveira.webp", aplicadaLabel: "Homem · Ombro", aplicadaParte: "ombro", real: "estrela-caveira" },
+          "oroboros": { tam: 0.95, partes: ["ombro", "braco", "costas"], aplicada: "assets/aplicada-dinossauro.webp", aplicadaLabel: "Ombro", aplicadaParte: "ombro", real: "dinossauro" },
+          "cerejeira": { tam: 0.9, partes: ["costas", "braco", "antebraco", "coxa"], real: "cerejeira" },
+          "chamas": { tam: 1.0, partes: ["antebraco", "braco", "costas"], aplicada: "assets/aplicada-freehand-chamas.webp", aplicadaLabel: "Antebraço", aplicadaParte: "antebraco", real: "freehand-chamas" }
+        };
+        DESENHOS.forEach(function (d) {
+          var m = META[d.id];
+          if (!m) return;
+          d.tam = m.tam; d.partes = m.partes;
+          d.aplicada = m.aplicada || null; d.aplicadaLabel = m.aplicadaLabel || null; d.aplicadaParte = m.aplicadaParte || null;
+          d.real = m.real || null; d.post = d.post || null;
+          d.raad = !!m.real;
+        });
+
+        /* ---------- Modelos de referência: desenhos de tatuagem reais, de acervos livres
+           (domínio público e licenças abertas: Met Museum CC0, Smithsonian CC0,
+           museus holandeses, Wellcome CC BY e Wikimedia Commons) ---------- */
+        var REFERENCIAS = [
+          { id: "ref-memorial", nome: "Memorial do marinheiro", estilo: "Tradicional", img: "assets/ref-memorial.webp", fonte: "Clark & Sellers · Met Museum — CC0", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-borboleta-classica", nome: "Borboleta tradicional", estilo: "Tradicional", img: "assets/ref-borboleta-classica.webp", fonte: "Clark & Sellers · Met Museum — CC0", partes: ["costas", "peitoral", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-borboleta-florida", nome: "Borboleta florida", estilo: "Tradicional", img: "assets/ref-borboleta-florida.webp", fonte: "Clark & Sellers · Met Museum — CC0", partes: ["costas", "peitoral", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-columbia", nome: "Columbia em traço", estilo: "Tradicional", img: "assets/ref-columbia.webp", fonte: "Clark & Sellers · Met Museum — CC0", partes: ["costas", "braco", "coxa", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-dancarina", nome: "Dançarina de cabaré", estilo: "Tradicional", img: "assets/ref-dancarina.webp", fonte: "Clark & Sellers · Met Museum — CC0", partes: ["costas", "braco", "coxa", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-enfermeira", nome: "Perfil de enfermeira", estilo: "Tradicional", img: "assets/ref-enfermeira.webp", fonte: "Clark & Sellers · Met Museum — CC0", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-soldado-bandeira", nome: "Soldado com bandeira", estilo: "Tradicional", img: "assets/ref-soldado-bandeira.webp", fonte: "Clark & Sellers · Met Museum — CC0", partes: ["costas", "braco", "coxa", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-madona", nome: "Madona com criança", estilo: "Tradicional", img: "assets/ref-madona.webp", fonte: "Clark & Sellers · Met Museum — CC0", partes: ["costas", "braco", "coxa", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-perfil-cabelos", nome: "Perfil de cabelos longos", estilo: "Tradicional", img: "assets/ref-perfil-cabelos.webp", fonte: "Clark & Sellers · Met Museum — CC0", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-dragao-serpente", nome: "Dragão e serpente", estilo: "Tradicional", img: "assets/ref-dragao-serpente.webp", fonte: "Clark & Sellers · Met Museum — CC0", partes: ["costas", "braco", "coxa", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-aguia-naval", nome: "Águia naval", estilo: "Tradicional", img: "assets/ref-aguia-naval.webp", fonte: "Clark & Sellers · Met Museum — CC0", partes: ["costas", "peitoral", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-veleiro-met", nome: "Veleiro clássico", estilo: "Tradicional", img: "assets/ref-veleiro-met.webp", fonte: "Clark & Sellers · Met Museum — CC0", partes: ["costas", "braco", "coxa", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-coracao-ancora", nome: "Coração, âncora e rosas", estilo: "Tradicional", img: "assets/ref-coracao-ancora.webp", fonte: "Clark & Sellers · Met Museum — CC0", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-marinheira-ancora", nome: "Marinheira na âncora", estilo: "Tradicional", img: "assets/ref-marinheira-ancora.webp", fonte: "Smithsonian American Art Museum — CC0", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-adaga-lua", nome: "Adaga, lua e estrela", estilo: "Tradicional", img: "assets/ref-adaga-lua.webp", fonte: "Smithsonian American Art Museum — CC0", partes: ["antebraco", "ombro", "panturrilha", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-borboleta-bandeira", nome: "Borboleta listrada", estilo: "Tradicional", img: "assets/ref-borboleta-bandeira.webp", fonte: "Smithsonian American Art Museum — CC0", partes: ["costas", "peitoral", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-veleiro-saam", nome: "Veleiro de três mastros", estilo: "Tradicional", img: "assets/ref-veleiro-saam.webp", fonte: "Smithsonian American Art Museum — CC0", partes: ["costas", "braco", "coxa", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-aguia-ancora", nome: "Águia na âncora", estilo: "Tradicional", img: "assets/ref-aguia-ancora.webp", fonte: "Smithsonian American Art Museum — CC0", partes: ["costas", "braco", "coxa", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-caveira-perfil", nome: "Caveira de perfil", estilo: "Tradicional", img: "assets/ref-caveira-perfil.webp", fonte: "Smithsonian American Art Museum — CC0", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-marinheirinho", nome: "Marinheirinho", estilo: "Tradicional", img: "assets/ref-marinheirinho.webp", fonte: "Smithsonian American Art Museum — CC0", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-mulher-borboleta", nome: "Mulher e borboleta", estilo: "Tradicional", img: "assets/ref-mulher-borboleta.webp", fonte: "Smithsonian American Art Museum — CC0", partes: ["costas", "braco", "coxa", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-cartas-sorte", nome: "Cartas da sorte", estilo: "Tradicional", img: "assets/ref-cartas-sorte.webp", fonte: "Smithsonian American Art Museum — CC0", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-caveira-boina", nome: "Caveira de boina", estilo: "Tradicional", img: "assets/ref-caveira-boina.webp", fonte: "Smithsonian American Art Museum — CC0", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-navio-boia", nome: "Navio e boia salva-vidas", estilo: "Tradicional", img: "assets/ref-navio-boia.webp", fonte: "Museu de Culturas do Mundo (NL) — domínio público", partes: ["costas", "braco", "coxa", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-navio-ancora-nl", nome: "Navio sobre âncora", estilo: "Tradicional", img: "assets/ref-navio-ancora-nl.webp", fonte: "Museu de Culturas do Mundo (NL) — domínio público", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-flor-ancora", nome: "Flor e âncora", estilo: "Tradicional", img: "assets/ref-flor-ancora.webp", fonte: "Museu de Culturas do Mundo (NL) — domínio público", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-navio-faixa", nome: "Navio com faixa e âncora", estilo: "Tradicional", img: "assets/ref-navio-faixa.webp", fonte: "Museu de Culturas do Mundo (NL) — domínio público", partes: ["costas", "braco", "coxa", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-coracao-maria", nome: "Coração com faixa", estilo: "Tradicional", img: "assets/ref-coracao-maria.webp", fonte: "Museu de Culturas do Mundo (NL) — domínio público", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-coracao-adaga", nome: "Coração e adaga", estilo: "Tradicional", img: "assets/ref-coracao-adaga.webp", fonte: "Museu de Culturas do Mundo (NL) — domínio público", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-aguia-navio", nome: "Águia, navio e bandeiras", estilo: "Tradicional", img: "assets/ref-aguia-navio.webp", fonte: "Museu de Culturas do Mundo (NL) — domínio público", partes: ["costas", "peitoral", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-caveira-adaga-coracao", nome: "Caveira, adaga e coração", estilo: "Tradicional", img: "assets/ref-caveira-adaga-coracao.webp", fonte: "Museu de Culturas do Mundo (NL) — domínio público", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-aperto-de-maos", nome: "Navio e aperto de mãos", estilo: "Tradicional", img: "assets/ref-aperto-de-maos.webp", fonte: "Museu de Culturas do Mundo (NL) — domínio público", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-coracao-navio", nome: "Coração com navio", estilo: "Tradicional", img: "assets/ref-coracao-navio.webp", fonte: "Museu de Culturas do Mundo (NL) — domínio público", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-navio-faixa-nl", nome: "Navio com faixa", estilo: "Tradicional", img: "assets/ref-navio-faixa-nl.webp", fonte: "Museu de Culturas do Mundo (NL) — domínio público", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-veleiro-grande", nome: "Grande veleiro", estilo: "Tradicional", img: "assets/ref-veleiro-grande.webp", fonte: "Museu de Culturas do Mundo (NL) — domínio público", partes: ["costas", "braco", "coxa", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-adaga-faixa", nome: "Adaga com faixa e flores", estilo: "Tradicional", img: "assets/ref-adaga-faixa.webp", fonte: "Museu de Culturas do Mundo (NL) — domínio público", partes: ["costas", "braco", "coxa", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-peixe-espinhoso", nome: "Peixe espinhoso", estilo: "Tradicional", img: "assets/ref-peixe-espinhoso.webp", fonte: "Museu de Culturas do Mundo (NL) — domínio público", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-navio-medalhao", nome: "Navio em medalhão", estilo: "Tradicional", img: "assets/ref-navio-medalhao.webp", fonte: "Museu de Culturas do Mundo (NL) — domínio público", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-ancora-love", nome: "Âncora e coração", estilo: "Tradicional", img: "assets/ref-ancora-love.webp", fonte: "Museu de Culturas do Mundo (NL) — domínio público", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-ancora-marinheiro", nome: "Âncora do marinheiro", estilo: "Tradicional", img: "assets/ref-ancora-marinheiro.webp", fonte: "Museu de Culturas do Mundo (NL) — domínio público", partes: ["costas", "braco", "coxa", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-marinheiro-navio", nome: "Marinheiro e navio", estilo: "Tradicional", img: "assets/ref-marinheiro-navio.webp", fonte: "Museu de Culturas do Mundo (NL) — domínio público", partes: ["costas", "braco", "coxa", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-ultimo-porto", nome: "Navio, o último porto", estilo: "Tradicional", img: "assets/ref-ultimo-porto.webp", fonte: "Museu de Culturas do Mundo (NL) — domínio público", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-dragao-alado", nome: "Dragão alado", estilo: "Blackwork", img: "assets/ref-dragao-alado.webp", fonte: "Tato Jack, 1949 · Arquivo Nacional (NL) — CC0", partes: ["costas", "braco", "coxa", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-dragao-garras", nome: "Dragão e pássaro", estilo: "Blackwork", img: "assets/ref-dragao-garras.webp", fonte: "Tato Jack, 1949 · Arquivo Nacional (NL) — CC0", partes: ["costas", "braco", "coxa", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-peixe-sol", nome: "Peixe-sol", estilo: "Blackwork", img: "assets/ref-peixe-sol.webp", fonte: "Tato Jack, 1949 · Arquivo Nacional (NL) — CC0", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-serpente-tj", nome: "Serpente enrolada", estilo: "Blackwork", img: "assets/ref-serpente-tj.webp", fonte: "Tato Jack, 1949 · Arquivo Nacional (NL) — CC0", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-passaro-galho", nome: "Pássaro no galho", estilo: "Blackwork", img: "assets/ref-passaro-galho.webp", fonte: "Tato Jack, 1949 · Arquivo Nacional (NL) — CC0", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-gueixa", nome: "Gueixa com auréola", estilo: "Blackwork", img: "assets/ref-gueixa.webp", fonte: "Tato Jack, 1949 · Arquivo Nacional (NL) — CC0", partes: ["costas", "braco", "coxa", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-aguia-serpente", nome: "Águia e serpente", estilo: "Blackwork", img: "assets/ref-aguia-serpente.webp", fonte: "Tato Jack, 1949 · Arquivo Nacional (NL) — CC0", partes: ["costas", "braco", "coxa", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-borboleta-tj", nome: "Borboleta de asas abertas", estilo: "Blackwork", img: "assets/ref-borboleta-tj.webp", fonte: "Tato Jack, 1949 · Arquivo Nacional (NL) — CC0", partes: ["antebraco", "ombro", "panturrilha", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-pirata", nome: "Pirata", estilo: "Tradicional", img: "assets/ref-pirata.webp", fonte: "Folha de Sailor Pancho — CC BY 2.0 (Wikimedia Commons)", partes: ["costas", "braco", "coxa", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-andorinhas", nome: "Andorinhas e corações", estilo: "Tradicional", img: "assets/ref-andorinhas.webp", fonte: "Folha de Sailor Pancho — CC BY 2.0 (Wikimedia Commons)", partes: ["costas", "peitoral", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-aguia-rosa", nome: "Águia e rosa", estilo: "Tradicional", img: "assets/ref-aguia-rosa.webp", fonte: "Folha de Sailor Pancho — CC BY 2.0 (Wikimedia Commons)", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-andorinha", nome: "Andorinha com faixa", estilo: "Tradicional", img: "assets/ref-andorinha.webp", fonte: "Folha de Sailor Pancho — CC BY 2.0 (Wikimedia Commons)", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-dancarina-havaiana", nome: "Dançarina de saia de palha", estilo: "Tradicional", img: "assets/ref-dancarina-havaiana.webp", fonte: "Folha de Sailor Pancho — CC BY 2.0 (Wikimedia Commons)", partes: ["costas", "braco", "coxa", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-rosa-adaga-hist", nome: "Rosa e adaga", estilo: "Tradicional", img: "assets/ref-rosa-adaga-hist.webp", fonte: "Folha de Sailor Pancho — CC BY 2.0 (Wikimedia Commons)", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-faixa-tribal-cheia", nome: "Faixa tribal larga", estilo: "Tribal", img: "assets/ref-faixa-tribal-cheia.webp", fonte: "Wikimedia Commons — domínio público", partes: ["braco", "antebraco", "panturrilha"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-bubu", nome: "Losango Bubu", estilo: "Tribal", img: "assets/ref-bubu.webp", fonte: "Wellcome Collection — CC BY 4.0", partes: ["antebraco", "ombro", "panturrilha", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-dodo", nome: "Cruz Dodo", estilo: "Tribal", img: "assets/ref-dodo.webp", fonte: "Wellcome Collection — CC BY 4.0", partes: ["antebraco", "ombro", "panturrilha", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-mulavapuli", nome: "Faixa Mulavapuli", estilo: "Tribal", img: "assets/ref-mulavapuli.webp", fonte: "Wellcome Collection — CC BY 4.0", partes: ["braco", "antebraco", "panturrilha"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-faixa-espinha", nome: "Faixa espinha de Palau", estilo: "Tribal", img: "assets/ref-faixa-espinha.webp", fonte: "Wikimedia Commons — domínio público", partes: ["braco", "antebraco", "panturrilha"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-faixa-zigzag", nome: "Faixa zigue-zague de Palau", estilo: "Tribal", img: "assets/ref-faixa-zigzag.webp", fonte: "Wikimedia Commons — domínio público", partes: ["braco", "antebraco", "panturrilha"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-faixa-triangulos", nome: "Faixa de triângulos de Palau", estilo: "Tribal", img: "assets/ref-faixa-triangulos.webp", fonte: "Wikimedia Commons — domínio público", partes: ["braco", "antebraco", "panturrilha"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-faixa-chevrons", nome: "Faixa de chevrons de Palau", estilo: "Tribal", img: "assets/ref-faixa-chevrons.webp", fonte: "Wikimedia Commons — domínio público", partes: ["braco", "antebraco", "panturrilha"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-sol-bugojno", nome: "Sol de Bugojno", estilo: "Tribal", img: "assets/ref-sol-bugojno.webp", fonte: "Wikimedia Commons — domínio público", partes: ["antebraco", "ombro", "panturrilha", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-circulo-bugojno", nome: "Círculo pontilhado", estilo: "Tribal", img: "assets/ref-circulo-bugojno.webp", fonte: "Wikimedia Commons — domínio público", partes: ["antebraco", "ombro", "panturrilha", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-alualu", nome: "Composição 'alu'alu", estilo: "Tribal", img: "assets/ref-alualu.webp", fonte: "Wikimedia Commons — domínio público", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-vaeali", nome: "Painel vae'ali", estilo: "Tribal", img: "assets/ref-vaeali.webp", fonte: "Wikimedia Commons — domínio público", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-padrao-samoa", nome: "Padrão tatau samoano", estilo: "Tribal", img: "assets/ref-padrao-samoa.webp", fonte: "Wikimedia Commons — CC0", partes: ["costas", "peitoral", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-estrela-albania", nome: "Estrela tradicional albanesa", estilo: "Tribal", img: "assets/ref-estrela-albania.webp", fonte: "Wikimedia Commons — CC0", partes: ["antebraco", "ombro", "panturrilha", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
+          { id: "ref-sol-albania", nome: "Sol tradicional albanês", estilo: "Tribal", img: "assets/ref-sol-albania.webp", fonte: "Wikimedia Commons — CC0", partes: ["antebraco", "ombro", "panturrilha", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false }
+        ];
+
+        var CATALOGO = DESENHOS.concat(REFERENCIAS);
+
+        /* Fotos-base realistas (pele limpa) e posição da arte em cada uma:
+           [x%, y%, largura-base% a 15 cm, rotação-base°] */
+        var PARTES = {
+          antebraco: "Antebraço", braco: "Braço", ombro: "Ombro", peitoral: "Peitoral",
+          costas: "Costas", coxa: "Coxa", panturrilha: "Panturrilha"
+        };
+        var BASES = {
+          homem: {
+            peitoral: { img: "assets/homem-peito.jpg", x: 50, y: 45, w: 30, r: 0 },
+            ombro: { img: "assets/homem-ombro.webp", x: 46, y: 50, w: 24, r: 0 },
+            braco: { img: "assets/homem-braco.jpg", x: 46, y: 50, w: 32, r: -6 },
+            antebraco: { img: "assets/homem-antebraco.jpg", x: 47, y: 42, w: 22, r: 0 },
+            costas: { img: "assets/base-costas-homem.webp", x: 50, y: 46, w: 36, r: 0 },
+            coxa: { img: "assets/homem-coxa.jpg", x: 79, y: 32, w: 19, r: 10 },
+            panturrilha: { img: "assets/homem-canela.webp", x: 66, y: 38, w: 16, r: 0 }
+          },
+          mulher: {
+            peitoral: { img: "assets/mulher-peito.jpg", x: 50, y: 74, w: 21, r: 0 },
+            ombro: { img: "assets/mulher-ombro.webp", x: 37, y: 40, w: 19, r: 0 },
+            braco: { img: "assets/mulher-braco.jpg", x: 71, y: 47, w: 16, r: 0 },
+            antebraco: { img: "assets/mulher-antebraco.webp", x: 35, y: 58, w: 24, r: -14 },
+            costas: { img: "assets/mulher-ombro.webp", x: 56, y: 48, w: 28, r: 0 },
+            coxa: { img: "assets/mulher-coxa.jpg", x: 54, y: 58, w: 28, r: 0 },
+            panturrilha: { img: "assets/mulher-canela.jpg", x: 35, y: 36, w: 14, r: 0 }
+          }
+        };
+
+        var SF = { step: 1, filtro: "todos", design: null, views: [], viewIdx: 0, tamanho: 15, rot: 0, opac: 90, dx: 0, dy: 0 };
+        var boxW = 0, boxH = 0;
+
+        var simFull = document.getElementById("simFull");
+        var simClose = document.getElementById("simClose");
+        var sfCatalog = document.getElementById("sfCatalog");
+        var sfFilters = document.getElementById("sfFilters");
+        var sfCount = document.getElementById("sfCount");
+        var pgGrid = document.getElementById("pgGrid");
+        var sfViewWrap = document.getElementById("sfViewWrap");
+        var sfStage = document.getElementById("sfStage");
+        var sfViewBox = document.getElementById("sfViewBox");
+        var sfViewImg = document.getElementById("sfViewImg");
+        var sfTattoo = document.getElementById("sfTattoo");
+        var sfTag = document.getElementById("sfTag");
+        var sfHint = document.getElementById("sfHint");
+        var sfSteps = document.getElementById("sfSteps");
+        var sfBack = document.getElementById("sfBack");
+        var sfDesignName = document.getElementById("sfDesignName");
+        var sfDesignSub = document.getElementById("sfDesignSub");
+        var sfApps = document.getElementById("sfApps");
+        var sfCtls = document.getElementById("sfCtls");
+        var sfSummary = document.getElementById("sfSummary");
+        var sfCta = document.getElementById("sfCta");
+        var sfRealWrap = document.getElementById("sfRealWrap");
+        var sfRealLink = document.getElementById("sfRealLink");
+        var sfSize = document.getElementById("sfSize");
+        var sfSizeVal = document.getElementById("sfSizeVal");
+        var sfRot = document.getElementById("sfRot");
+        var sfRotVal = document.getElementById("sfRotVal");
+        var sfOp = document.getElementById("sfOp");
+        var sfOpVal = document.getElementById("sfOpVal");
+
+        function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+        function currentView() { return SF.views[SF.viewIdx] || null; }
+
+        /* ---------- Catálogo ---------- */
+        function designMatches(d) {
+          if (SF.filtro === "todos") return true;
+          if (SF.filtro === "raad") return !!d.raad;
+          return d.estilo === SF.filtro;
+        }
+        function renderCatalog() {
+          var shown = 0;
+          pgGrid.innerHTML = "";
+          CATALOGO.forEach(function (d, i) {
+            if (!designMatches(d)) return;
+            shown++;
+            var cell = document.createElement("div");
+            cell.className = "pg-cell";
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "pg-card";
+            b.setAttribute("aria-pressed", (SF.design === d) ? "true" : "false");
+            b.setAttribute("aria-label", "Desenho " + d.nome + ", " + d.estilo + ". Ver aplicado no corpo.");
+            b.innerHTML = artHTML(d, true);
+            var nm = document.createElement("span");
+            nm.className = "pg-name";
+            nm.textContent = d.nome;
+            b.appendChild(nm);
+            b.addEventListener("click", function () { selectDesign(i); });
+            var meta = document.createElement("div");
+            meta.className = "pg-meta";
+            var st = document.createElement("span");
+            st.className = "pg-style";
+            st.textContent = d.estilo;
+            meta.appendChild(st);
+            if (d.raad) {
+              var rd = document.createElement("span");
+              rd.className = "pg-raad";
+              rd.textContent = "Do Raad";
+              meta.appendChild(rd);
+            } else if (d.fonte) {
+              var rf = document.createElement("span");
+              rf.className = "pg-ref";
+              rf.textContent = "Referência";
+              meta.appendChild(rf);
+            }
+            cell.appendChild(b);
+            cell.appendChild(meta);
+            pgGrid.appendChild(cell);
+          });
+          sfCount.innerHTML = "<strong>" + shown + " modelos</strong> em preto e branco — toque num desenho pra ver aplicado no corpo.";
+        }
+        sfFilters.addEventListener("click", function (e) {
+          var b = e.target.closest("button");
+          if (!b) return;
+          SF.filtro = b.getAttribute("data-filtro");
+          sfFilters.querySelectorAll("button").forEach(function (x) {
+            x.setAttribute("aria-pressed", x === b ? "true" : "false");
+          });
+          renderCatalog();
+          sfCatalog.scrollTop = 0;
+        });
+
+        /* ---------- Aplicações do desenho ---------- */
+        function buildViews(d) {
+          var vs = [];
+          if (d.aplicada) vs.push({ tipo: "foto", img: d.aplicada, label: d.aplicadaLabel, parte: d.aplicadaParte });
+          if (d.real) vs.push({ tipo: "real", img: "assets/real-" + d.real + ".jpg", label: "Foto real do Raad", parte: d.aplicadaParte || d.partes[0] });
+          (d.partes || []).forEach(function (p) {
+            ["homem", "mulher"].forEach(function (m) {
+              var b = BASES[m][p];
+              if (!b) return;
+              vs.push({ tipo: "comp", img: b.img, label: (m === "homem" ? "Homem" : "Mulher") + " · " + PARTES[p], parte: p, modelo: m, base: b });
+            });
+          });
+          return vs;
+        }
+        function tattooGeom(v) {
+          var b = v.base;
+          return {
+            left: clamp(b.x + SF.dx, 2, 98),
+            top: clamp(b.y + SF.dy, 2, 98),
+            w: Math.min(96, b.w * (SF.design.tam || 1) * (SF.tamanho / 15)),
+            rot: b.r + SF.rot
+          };
+        }
+        function renderApps() {
+          sfApps.innerHTML = "";
+          SF.views.forEach(function (v, idx) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "sf-app";
+            b.setAttribute("aria-pressed", idx === SF.viewIdx ? "true" : "false");
+            b.setAttribute("aria-label", "Ver aplicação: " + v.label);
+            var th = document.createElement("span");
+            th.className = "athumb";
+            var im = document.createElement("img");
+            im.src = v.img;
+            im.alt = "";
+            im.loading = "lazy";
+            th.appendChild(im);
+            if (v.tipo === "comp") {
+              var g = tattooGeom(v);
+              var mini = document.createElement("span");
+              mini.className = "amini";
+              mini.style.left = g.left + "%";
+              mini.style.top = g.top + "%";
+              mini.style.width = g.w + "%";
+              mini.style.transform = "translate(-50%,-50%) rotate(" + g.rot + "deg)";
+              mini.innerHTML = artHTML(SF.design, true);
+              th.appendChild(mini);
+            }
+            var lb = document.createElement("span");
+            lb.className = "alabel";
+            lb.textContent = v.label;
+            b.appendChild(th);
+            b.appendChild(lb);
+            b.addEventListener("click", function () { selectView(idx); });
+            sfApps.appendChild(b);
+          });
+        }
+        function fitView() {
+          var r = sfStage.getBoundingClientRect();
+          if (r.width < 10 || r.height < 10) return;
+          var nw = sfViewImg.naturalWidth, nh = sfViewImg.naturalHeight;
+          if (!nw || !nh) return;
+          var ar = nw / nh;
+          var w = Math.min(r.width, r.height * ar);
+          var h = w / ar;
+          if (h > r.height) { h = r.height; w = h * ar; }
+          boxW = w; boxH = h;
+          sfViewBox.style.width = w + "px";
+          sfViewBox.style.height = h + "px";
+          sfViewBox.style.left = ((r.width - w) / 2) + "px";
+          sfViewBox.style.top = ((r.height - h) / 2) + "px";
+        }
+        function renderView() {
+          var v = currentView();
+          if (!v || !SF.design) return;
+          var isComp = v.tipo === "comp";
+          if (sfViewImg.getAttribute("src") !== v.img) sfViewImg.src = v.img;
+          sfViewImg.alt = "Modelo com o desenho " + SF.design.nome + " aplicado — " + v.label;
+          sfTattoo.hidden = !isComp;
+          sfCtls.style.display = isComp ? "" : "none";
+          if (isComp) {
+            sfTattoo.innerHTML = artHTML(SF.design, false);
+            var g = tattooGeom(v);
+            sfTattoo.style.left = g.left + "%";
+            sfTattoo.style.top = g.top + "%";
+            sfTattoo.style.width = g.w + "%";
+            sfTattoo.style.transform = "translate(-50%,-50%) rotate(" + g.rot + "deg)";
+            sfTattoo.style.opacity = SF.opac / 100;
+          }
+          sfTag.textContent = SF.design.nome + " · " + v.label;
+          sfHint.textContent = isComp
+            ? "Arraste a arte sobre a foto pra ajustar a posição."
+            : (v.tipo === "real"
+              ? "Foto real desse trabalho do Raad — toque nas miniaturas pra ver o desenho em outras partes do corpo."
+              : "Foto de referência com o desenho aplicado — toque nas miniaturas pra ver em outras partes do corpo.");
+          sfSizeVal.textContent = "± " + SF.tamanho + " cm";
+          sfRotVal.textContent = SF.rot + "°";
+          sfOpVal.textContent = SF.opac + "%";
+          fitView();
+          renderSummary();
+        }
+        function renderSummary() {
+          var d = SF.design, v = currentView();
+          if (!d || !v) { sfSummary.innerHTML = ""; return; }
+          var tamTxt = v.tipo === "comp" ? "com cerca de <strong>" + SF.tamanho + " cm</strong>" : "tamanho definido na conversa com o Raad";
+          sfSummary.innerHTML =
+            "Sua ideia: <strong>" + d.nome + "</strong> (" + d.estilo + (d.raad ? ", trabalho do Raad" : "") + "), aplicação em <strong>" +
+            v.label.toLowerCase() + "</strong>, " + tamTxt + ".";
+          if (d.post) { sfRealWrap.hidden = false; sfRealLink.href = d.post; } else { sfRealWrap.hidden = true; }
+          var msg =
+            "Oi, Raad! Montei minha simulação no site:\n" +
+            "• Desenho: " + d.nome + " (" + d.estilo + (d.raad ? ", do seu catálogo de trabalhos" : "") + ")\n" +
+            "• Aplicação: " + v.label + "\n" +
+            (v.tipo === "comp" ? "• Tamanho: ±" + SF.tamanho + " cm\n" : "") +
+            "Vou anexar aqui na conversa a imagem da minha simulação (baixei pelo site). Pode me passar o orçamento?";
+          sfCta.href = WA + "?text=" + encodeURIComponent(msg);
+        }
+        function selectView(idx) {
+          SF.viewIdx = idx;
+          SF.dx = 0; SF.dy = 0;
+          renderApps();
+          renderView();
+        }
+        function selectDesign(i) {
+          SF.design = CATALOGO[i];
+          SF.views = buildViews(SF.design);
+          SF.viewIdx = 0;
+          SF.tamanho = 15; SF.rot = 0; SF.opac = 90; SF.dx = 0; SF.dy = 0;
+          sfSize.value = "15"; sfRot.value = "0"; sfOp.value = "90";
+          sfDesignName.textContent = SF.design.nome;
+          sfDesignSub.textContent = SF.design.estilo + (SF.design.raad ? " · desenho de um trabalho real do Raad" : " · modelo de referência · Fonte: " + (SF.design.fonte || "acervo livre")) +
+            ". Veja o desenho aplicado em fotos de modelos e nas partes do corpo onde ele combina:";
+          renderApps();
+          goStep(2);
+          renderView();
+          if (sfViewImg.complete && sfViewImg.naturalWidth) fitView();
+        }
+
+        /* ---------- Passos ---------- */
+        function goStep(n) {
+          if (n === 2 && !SF.design) return;
+          SF.step = n;
+          sfSteps.querySelectorAll("button").forEach(function (b) {
+            var s = parseInt(b.getAttribute("data-step"), 10);
+            if (s === SF.step) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
+            b.classList.toggle("done", s < SF.step);
+            b.disabled = (s === 2 && !SF.design);
+          });
+          document.querySelectorAll(".sf-pane").forEach(function (p) {
+            p.hidden = parseInt(p.getAttribute("data-pane"), 10) !== SF.step;
+          });
+          sfCatalog.hidden = SF.step !== 1;
+          sfViewWrap.hidden = SF.step !== 2;
+          sfBack.disabled = SF.step <= 1;
+          if (SF.step === 2) window.requestAnimationFrame(function () { fitView(); });
+          var panel = document.getElementById("sfPanel");
+          if (panel) panel.scrollTop = 0;
+        }
+        sfSteps.addEventListener("click", function (e) {
+          var b = e.target.closest("button");
+          if (!b) return;
+          goStep(parseInt(b.getAttribute("data-step"), 10));
+        });
+        sfBack.addEventListener("click", function () { if (SF.step > 1) goStep(1); });
+
+        /* ---------- Sliders e arrastar ---------- */
+        sfSize.addEventListener("input", function () { SF.tamanho = parseInt(sfSize.value, 10); renderView(); renderApps(); });
+        sfRot.addEventListener("input", function () { SF.rot = parseInt(sfRot.value, 10); renderView(); renderApps(); });
+        sfOp.addEventListener("input", function () { SF.opac = parseInt(sfOp.value, 10); renderView(); });
+        var drag = null;
+        sfTattoo.addEventListener("pointerdown", function (e) {
+          drag = { x: e.clientX, y: e.clientY, dx: SF.dx, dy: SF.dy };
+          try { sfTattoo.setPointerCapture(e.pointerId); } catch (err) {}
+          sfTattoo.classList.add("dragging");
+          e.preventDefault();
+        });
+        sfTattoo.addEventListener("pointermove", function (e) {
+          if (!drag || !boxW || !boxH) return;
+          SF.dx = drag.dx + ((e.clientX - drag.x) / boxW) * 100;
+          SF.dy = drag.dy + ((e.clientY - drag.y) / boxH) * 100;
+          renderView();
+        });
+        function endDrag() { drag = null; sfTattoo.classList.remove("dragging"); }
+        sfTattoo.addEventListener("pointerup", endDrag);
+        sfTattoo.addEventListener("pointercancel", endDrag);
+        sfViewImg.addEventListener("load", fitView);
+
+        /* ---------- Baixar a imagem da simulação ---------- */
+        function loadImg(src) {
+          return new Promise(function (res, rej) {
+            var i = new Image();
+            i.onload = function () { res(i); };
+            i.onerror = rej;
+            i.src = src;
+          });
+        }
+        function svgToImage(svgStr) {
+          return new Promise(function (res, rej) {
+            var sized = svgStr.replace("<svg ", '<svg width="600" height="600" ');
+            var url = URL.createObjectURL(new Blob([sized], { type: "image/svg+xml;charset=utf-8" }));
+            var i = new Image();
+            i.onload = function () { res(i); };
+            i.onerror = function (e) { URL.revokeObjectURL(url); rej(e); };
+            i.src = url;
+          });
+        }
+        var sfDownload = document.getElementById("sfDownload");
+        sfDownload.addEventListener("click", function () {
+          var v = currentView();
+          if (!SF.design || !v) return;
+          var oldLabel = sfDownload.textContent;
+          sfDownload.disabled = true;
+          sfDownload.textContent = "Gerando imagem…";
+          (async function () {
+            try {
+              var W = 1080, H = 1350, m = 40, bandH = 150;
+              var cv = document.createElement("canvas");
+              cv.width = W; cv.height = H;
+              var ctx = cv.getContext("2d");
+              ctx.fillStyle = "#0a0a0a";
+              ctx.fillRect(0, 0, W, H);
+              var ix = m, iy = m, iw = W - 2 * m, ih = H - 2 * m - bandH;
+              var baseImg = await loadImg(v.img);
+              var ar = baseImg.naturalWidth / baseImg.naturalHeight;
+              var sw = Math.min(iw, ih * ar), sh = sw / ar;
+              if (sh > ih) { sh = ih; sw = sh * ar; }
+              var ox = ix + (iw - sw) / 2, oy = iy + (ih - sh) / 2;
+              ctx.save();
+              ctx.beginPath();
+              ctx.rect(ix, iy, iw, ih);
+              ctx.clip();
+              ctx.fillStyle = "#111110";
+              ctx.fillRect(ix, iy, iw, ih);
+              ctx.drawImage(baseImg, ox, oy, sw, sh);
+              if (v.tipo === "comp") {
+                var g = tattooGeom(v);
+                var tImg = SF.design.svg ? await svgToImage(SF.design.svg) : await loadImg(SF.design.img);
+                var tw = g.w / 100 * sw, th = tw * (tImg.naturalHeight / tImg.naturalWidth || 1);
+                ctx.save();
+                ctx.translate(ox + g.left / 100 * sw, oy + g.top / 100 * sh);
+                ctx.rotate(g.rot * Math.PI / 180);
+                ctx.globalAlpha = SF.opac / 100;
+                ctx.globalCompositeOperation = "multiply";
+                try { ctx.filter = "blur(1px) contrast(1.05)"; } catch (e) {}
+                ctx.drawImage(tImg, -tw / 2, -th / 2, tw, th);
+                ctx.restore();
+              }
+              ctx.restore();
+              ctx.strokeStyle = "rgba(244,239,230,0.35)";
+              ctx.lineWidth = 2;
+              ctx.strokeRect(ix, iy, iw, ih);
+              var by = iy + ih;
+              ctx.fillStyle = "#c8402f";
+              ctx.fillRect(ix, by + 26, 54, 5);
+              ctx.fillStyle = "#f4efe6";
+              ctx.font = '58px Anton, "Arial Narrow", sans-serif';
+              ctx.fillText("RAAD.INK", ix, by + 92);
+              ctx.font = "500 25px Inter, sans-serif";
+              ctx.fillStyle = "rgba(244,239,230,0.66)";
+              ctx.fillText(SF.design.nome + " · " + v.label + (v.tipo === "comp" ? " · ±" + SF.tamanho + " cm" : ""), ix, by + 130);
+              cv.toBlob(function (blob) {
+                if (!blob) return;
+                var a = document.createElement("a");
+                a.href = URL.createObjectURL(blob);
+                a.download = "minha-simulacao-raad-ink.png";
+                document.body.appendChild(a);
+                a.click();
+                window.setTimeout(function () {
+                  URL.revokeObjectURL(a.href);
+                  if (a.parentNode) a.parentNode.removeChild(a);
+                }, 800);
+              }, "image/png");
+            } catch (e) {}
+            sfDownload.disabled = false;
+            sfDownload.textContent = oldLabel;
+          })();
+        });
+        document.getElementById("sfBudgetLink").addEventListener("click", function () { closeSim(); });
+
+        /* ---------- Abrir / fechar ---------- */
+        var lastFocus = null;
+        function openSim() {
+          lastFocus = document.activeElement;
+          simFull.hidden = false;
+          document.body.classList.add("sim-open");
+          simClose.focus();
+        }
+        function closeSim() {
+          simFull.hidden = true;
+          document.body.classList.remove("sim-open");
+          if (lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+        document.querySelectorAll("[data-open-sim]").forEach(function (b) {
+          b.addEventListener("click", function (e) { e.preventDefault(); openSim(); });
+        });
+        simClose.addEventListener("click", closeSim);
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && !simFull.hidden) closeSim();
+        });
+        window.addEventListener("resize", function () { if (!simFull.hidden && SF.step === 2) fitView(); });
+
+        renderCatalog();
+        goStep(1);
+
+        /* ---------- Contador de visitas (API pública gratuita) ---------- */
+        var visitWrap = document.getElementById("visitWrap");
+        var visitCount = document.getElementById("visitCount");
+        function showVisits(n) {
+          if (typeof n !== "number" || !isFinite(n) || !visitWrap) return;
+          visitCount.textContent = n.toLocaleString("pt-BR");
+          visitWrap.hidden = false;
+        }
+        if (window.fetch && visitWrap) {
+          fetch("https://abacus.jasoncameron.dev/hit/raad-ink-pvh/visitas", { cache: "no-store" })
+            .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error("abacus")); })
+            .then(function (j) { showVisits(j.value); })
+            .catch(function () {
+              fetch("https://api.counterapi.dev/v1/raad-ink-pvh/visitas/up", { cache: "no-store" })
+                .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error("counterapi")); })
+                .then(function (j) { showVisits(j.count); })
+                .catch(function () {});
+            });
+        }
+
+        /* ---------- Formulário de orçamento ---------- */
+        var form = document.getElementById("budgetForm");
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var nome = document.getElementById("f-nome").value.trim();
+          var whats = document.getElementById("f-whats").value.trim();
+          var ideia = document.getElementById("f-ideia").value.trim();
+          var regiao = document.getElementById("f-regiao").value;
+          var tamanho = document.getElementById("f-tamanho").value.trim();
+          var estilo = document.getElementById("f-estilo").value;
+          var obs = document.getElementById("f-obs").value.trim();
+          var lines = [
+            "Oi, Raad! Quero pedir um orçamento de tatuagem:",
+            "• Nome: " + nome,
+            "• Meu WhatsApp: " + whats,
+            "• Ideia: " + ideia,
+            "• Região do corpo: " + regiao
+          ];
+          if (tamanho) lines.push("• Tamanho aproximado: " + tamanho);
+          lines.push("• Estilo desejado: " + estilo);
+          if (obs) lines.push("• Observações: " + obs);
+          window.open(WA + "?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
+        });
+
+        /* ---------- Revelação ao rolar + parallax sutil ---------- */
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var revealEls = document.querySelectorAll(".reveal");
+        if ("IntersectionObserver" in window && !reduced) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+              if (en.isIntersecting) {
+                en.target.classList.add("in");
+                io.unobserve(en.target);
+              }
+            });
+          }, { threshold: 0.12 });
+          revealEls.forEach(function (el) { io.observe(el); });
+        } else {
+          revealEls.forEach(function (el) { el.classList.add("in"); });
+        }
+
+        if (!reduced && "requestAnimationFrame" in window) {
+          var pxImgs = document.querySelectorAll("[data-px]");
+          var ticking = false;
+          function pxUpdate() {
+            ticking = false;
+            var vh = window.innerHeight || 800;
+            pxImgs.forEach(function (img) {
+              var host = img.parentElement;
+              if (!host) return;
+              var r = host.getBoundingClientRect();
+              if (r.bottom < -80 || r.top > vh + 80) return;
+              var off = (r.top + r.height / 2 - vh / 2) * -0.045;
+              img.style.transform = "translateY(" + off.toFixed(1) + "px) scale(1.14)";
+            });
+          }
+          window.addEventListener("scroll", function () {
+            if (!ticking) { ticking = true; window.requestAnimationFrame(pxUpdate); }
+          }, { passive: true });
+          window.addEventListener("resize", pxUpdate);
+          pxUpdate();
+        }
+      })();
+    </script>
+  </body>
+</html>
