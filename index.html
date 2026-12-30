@@ -393,241 +393,100 @@
         flex-direction: column;
       }
       @media (min-width: 900px) { .simfull-body { flex-direction: row; } }
-      .sf-main {
-        flex: 1 1 auto;
-        min-height: 0;
-        display: flex;
-        flex-direction: column;
-        padding: 0.8rem clamp(0.8rem, 3vw, 1.6rem) 0.4rem;
+      .sim-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+      /* ---------- Simulador Opção 1 (upload de foto + warp) ---------- */
+      #simFull{
+        --preto:#0b0b0b;
+        --preto2:#171717;
+        --branco:#ffffff;
+        --cinza-bg:#f4f4f2;
+        --cinza-linha:#e3e3de;
+        --cinza-txt:#5c5c58;
+        --vermelho:#e10600;
+        --raio:14px;
       }
-
-      /* Passo 1 — catálogo de desenhos */
-      .sf-catalog { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 0.2rem 0.2rem 1rem; }
-      .sf-catalog[hidden] { display: none; }
-      .sf-filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-      .sf-filters button {
-        min-height: 44px;
-        padding: 0.55rem 1rem;
-        border: 1px solid var(--line);
-        font-size: 0.8rem;
-        font-weight: 600;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: var(--paper-dim);
-        transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+      #simFull *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+      #simFull .sim-scroll{
+        font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+        background:var(--cinza-bg);
+        color:var(--preto);
+        padding-bottom:40px;
       }
-      .sf-filters button:hover { border-color: var(--paper-faint); color: var(--paper); }
-      .sf-filters button[aria-pressed="true"] { background: var(--paper); border-color: var(--paper); color: var(--ink); }
-      .sf-count { margin-top: 0.8rem; font-size: 0.85rem; color: var(--paper-faint); }
-      .sf-count strong { color: var(--paper); font-weight: 600; }
-
-      /* Pergaminhos (catálogo de desenhos) */
-      .pg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin-top: 1rem; }
-      @media (max-width: 400px) { .pg-grid { grid-template-columns: repeat(2, 1fr); } }
-      .catalog-grid { grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); gap: 0.7rem; }
-      @media (min-width: 900px) { .catalog-grid { grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); } }
-      .pg-cell { display: flex; flex-direction: column; gap: 0.3rem; }
-      .pg-card {
-        position: relative;
-        border: 1px solid #a68d54;
-        background-color: #e7d6ac;
-        background-image:
-          url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.23 0 0 0 0 0.16 0 0 0 0.05 0 0 0 0.06 0'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>"),
-          radial-gradient(ellipse 70% 50% at 18% 8%, rgba(146, 110, 52, 0.22), transparent 55%),
-          radial-gradient(ellipse 60% 45% at 88% 94%, rgba(120, 84, 30, 0.2), transparent 55%),
-          radial-gradient(ellipse 40% 30% at 78% 22%, rgba(120, 84, 30, 0.12), transparent 60%),
-          linear-gradient(155deg, #f0e3c0 0%, #e7d5a9 52%, #dbc48d 100%);
-        box-shadow: inset 0 0 22px rgba(120, 84, 30, 0.28), inset 0 0 3px rgba(90, 62, 20, 0.5), 0 2px 8px rgba(0, 0, 0, 0.35);
-        padding: 0.55rem 0.5rem 0.5rem;
-        min-height: 118px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 0.4rem;
-        transition: box-shadow 0.25s ease, transform 0.15s ease;
+      #simFull main{max-width:560px; margin:0 auto; padding:14px 12px 0;}
+      #simFull .palco{
+        background:var(--preto2);
+        border-radius:var(--raio);
+        overflow:hidden;
+        box-shadow:0 6px 24px rgba(0,0,0,.18);
       }
-      .pg-card:active { transform: scale(0.97); }
-      .pg-card svg { width: 100%; max-width: 84px; height: auto; display: block; }
-      .pg-card img { width: 100%; max-width: 96px; max-height: 118px; object-fit: contain; display: block; }
-      .pg-meta .pg-ref { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--paper-faint); white-space: nowrap; }
-      .pg-card .pg-name {
-        font-size: 0.62rem;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: #2c2313;
-        text-align: center;
-        line-height: 1.3;
+      #simFull canvas#palco{
+        display:block; width:100%; height:auto; touch-action:none; cursor:grab;
       }
-      .pg-card[aria-pressed="true"] {
-        box-shadow: inset 0 0 0 2px var(--red), inset 0 0 22px rgba(120, 84, 30, 0.28), 0 2px 8px rgba(0, 0, 0, 0.35);
+      #simFull canvas#palco:active{cursor:grabbing;}
+      #simFull .dica{
+        font-size:12.5px; color:var(--cinza-txt); line-height:1.45;
+        margin:10px 2px 0;
       }
-      .pg-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.1rem 0.4rem; padding: 0 0.1rem; }
-      .pg-meta .pg-style { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--paper-faint); }
-      .pg-meta .pg-raad { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red-soft); white-space: nowrap; }
-
-      /* Passo 2 — aplicação no modelo */
-      .sf-viewwrap { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
-      .sf-viewwrap[hidden] { display: none; }
-      .sf-stage {
-        position: relative;
-        flex: 1 1 auto;
-        min-height: 0;
-        overflow: hidden;
-        border: 1px solid var(--line);
-        background:
-          radial-gradient(ellipse 80% 60% at 50% 0%, rgba(244, 239, 230, 0.06), transparent 60%),
-          var(--ink-2);
+      #simFull .dica b{color:var(--preto);}
+      #simFull section.painel{
+        background:var(--branco);
+        border:1px solid var(--cinza-linha);
+        border-radius:var(--raio);
+        padding:14px;
+        margin-top:14px;
       }
-      .sf-viewbox { position: absolute; }
-      .sf-viewbox img.base {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: fill;
-        user-select: none;
-        -webkit-user-drag: none;
+      #simFull section.painel h2{
+        margin:0 0 10px; font-size:13px; letter-spacing:1.5px; text-transform:uppercase;
+        display:flex; align-items:center; gap:8px;
       }
-      .sf-tattoo {
-        position: absolute;
-        z-index: 2;
-        transform: translate(-50%, -50%);
-        mix-blend-mode: multiply;
-        filter: url(#skin-warp) blur(0.7px) contrast(1.05) saturate(0.92);
-        cursor: grab;
-        touch-action: none;
-        transition: width 0.25s ease, left 0.3s ease, top 0.3s ease, opacity 0.25s ease;
+      #simFull section.painel h2 .num{
+        background:var(--preto); color:#fff; width:20px; height:20px; border-radius:50%;
+        display:inline-flex; align-items:center; justify-content:center; font-size:11px; letter-spacing:0;
       }
-      .sf-tattoo.dragging { transition: none; cursor: grabbing; }
-      .sf-tattoo svg { width: 100%; height: auto; display: block; }
-      .sf-tattoo img { width: 100%; height: auto; display: block; }
-      .sf-tag {
-        position: absolute;
-        left: 0.9rem;
-        bottom: 0.9rem;
-        z-index: 3;
-        font-size: 0.68rem;
-        font-weight: 600;
-        letter-spacing: 0.24em;
-        text-transform: uppercase;
-        color: var(--paper);
-        background: rgba(10, 10, 10, 0.72);
-        padding: 0.45rem 0.7rem;
-        backdrop-filter: blur(4px);
-        pointer-events: none;
-        max-width: calc(100% - 1.8rem);
+      #simFull .linha-botoes{display:flex; gap:8px; flex-wrap:wrap;}
+      #simFull .btn{
+        appearance:none; border:1px solid var(--preto); background:var(--preto); color:#fff;
+        font-size:14px; font-weight:600; padding:11px 14px; border-radius:10px; cursor:pointer;
+        flex:1 1 auto; text-align:center;
       }
-      .sf-hint {
-        flex: 0 0 auto;
-        padding: 0.55rem 0.2rem 0.5rem;
-        font-size: 0.85rem;
-        color: var(--paper-faint);
+      #simFull .btn.ghost{background:#fff; color:var(--preto);}
+      #simFull .btn.vermelho{background:var(--vermelho); border-color:var(--vermelho);}
+      #simFull .btn.ativo{background:var(--vermelho); border-color:var(--vermelho); color:#fff;}
+      #simFull .btn:active{transform:scale(.98);}
+      #simFull .grade-desenhos{
+        display:grid; grid-template-columns:repeat(3,1fr); gap:8px;
       }
-
-      /* Painel lateral */
-      .sf-panel {
-        flex: 0 0 auto;
-        max-height: 48%;
-        overflow-y: auto;
-        border-top: 1px solid var(--line);
-        background: var(--ink-2);
-        padding: 1rem clamp(1rem, 4vw, 1.6rem) calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 1rem);
-        display: flex;
-        flex-direction: column;
-        gap: 1.1rem;
+      #simFull .desenho{
+        appearance:none; background:#fafafa; border:2px solid var(--cinza-linha); border-radius:12px;
+        padding:8px 6px 6px; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:4px;
       }
-      @media (min-width: 900px) {
-        .sf-panel {
-          flex: 0 0 400px;
-          max-height: none;
-          border-top: none;
-          border-left: 1px solid var(--line);
-        }
+      #simFull .desenho svg{width:56px; height:56px;}
+      #simFull .desenho small{font-size:11px; color:var(--cinza-txt); font-weight:600;}
+      #simFull .desenho.sel{border-color:var(--preto); background:#fff;}
+      #simFull .ctl{margin-top:12px;}
+      #simFull .ctl:first-of-type{margin-top:2px;}
+      #simFull .ctl label{
+        display:flex; justify-content:space-between; font-size:13px; font-weight:600; margin-bottom:6px;
       }
-      .sf-steps { list-style: none; display: flex; gap: 0.4rem; flex-wrap: wrap; }
-      .sf-steps li { flex: 1 1 0; min-width: 4.6rem; }
-      .sf-steps button {
-        width: 100%;
-        min-height: 44px;
-        padding: 0.45rem 0.3rem;
-        border: 1px solid var(--line);
-        font-size: 0.64rem;
-        font-weight: 700;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        color: var(--paper-faint);
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 0.15rem;
-        transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+      #simFull .ctl label output{color:var(--vermelho); font-variant-numeric:tabular-nums;}
+      #simFull input[type=range]{width:100%; accent-color:var(--vermelho); height:28px; margin:0;}
+      #simFull .escala{
+        display:flex; align-items:center; gap:8px; margin-top:12px; font-size:13px; flex-wrap:wrap;
       }
-      .sf-steps button .n { font-family: var(--display); font-size: 1rem; letter-spacing: 0.05em; }
-      .sf-steps button[aria-current="step"] { background: var(--paper); border-color: var(--paper); color: var(--ink); }
-      .sf-steps button.done { color: var(--paper); border-color: var(--paper-faint); }
-      .sf-steps button:disabled { opacity: 0.35; cursor: not-allowed; }
-      .sf-pane h3 {
-        font-family: var(--display);
-        font-weight: 400;
-        text-transform: uppercase;
-        font-size: 1.45rem;
-        letter-spacing: 0.03em;
-        line-height: 1.1;
+      #simFull .escala input[type=number]{
+        width:74px; padding:8px; font-size:15px; border:1px solid var(--cinza-linha); border-radius:8px;
       }
-      .sf-pane .pane-sub { margin-top: 0.35rem; font-size: 0.92rem; color: var(--paper-dim); }
-      .sf-pane[hidden] { display: none; }
-
-      /* Miniaturas das aplicações */
-      .sf-apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 0.55rem; margin-top: 1rem; }
-      .sf-app {
-        border: 1px solid var(--line);
-        background: var(--ink-3);
-        padding: 0;
-        text-align: left;
-        transition: border-color 0.25s ease, transform 0.15s ease;
+      #simFull .medida{
+        margin-top:10px; background:#fafafa; border:1px dashed var(--cinza-linha); border-radius:10px;
+        padding:10px 12px; font-size:14px;
       }
-      .sf-app:active { transform: scale(0.97); }
-      .sf-app .athumb { position: relative; display: block; aspect-ratio: 4 / 4.6; overflow: hidden; background: var(--ink-2); }
-      .sf-app .athumb > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-      .sf-app .athumb .amini {
-        position: absolute;
-        transform: translate(-50%, -50%);
-        mix-blend-mode: multiply;
-        filter: blur(0.4px) contrast(1.05) saturate(0.92);
-        pointer-events: none;
+      #simFull .medida b{color:var(--vermelho);}
+      #simFull .btn-baixar{width:100%; font-size:16px; padding:15px; margin-top:4px;}
+      #simFull footer{
+        max-width:560px; margin:18px auto 0; padding:0 14px;
+        font-size:12px; color:var(--cinza-txt); line-height:1.5; text-align:center;
       }
-      .sf-app .athumb .amini svg { width: 100%; height: auto; display: block; }
-      .sf-app .athumb .amini img { width: 100%; height: auto; display: block; }
-      .sf-app .alabel {
-        display: block;
-        padding: 0.4rem 0.45rem 0.45rem;
-        font-size: 0.6rem;
-        font-weight: 700;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        color: var(--paper-dim);
-        line-height: 1.35;
-      }
-      .sf-app[aria-pressed="true"] { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
-      .sf-app[aria-pressed="true"] .alabel { color: var(--paper); }
-
-      /* Resultado */
-      .sf-result-actions { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 0.4rem; }
-      .sf-result-actions .btn-red, .sf-result-actions .btn-ghost { width: 100%; }
-      .sim-summary { font-size: 0.92rem; color: var(--paper-dim); border-top: 1px solid var(--line); padding-top: 1rem; }
-      .sim-summary strong { color: var(--paper); font-weight: 600; }
-      .sf-real-link { font-size: 0.85rem; color: var(--red-soft); text-decoration: none; font-weight: 600; }
-      .sf-real-link:hover { text-decoration: underline; }
-      .sf-ctl-group { display: flex; flex-direction: column; gap: 0.4rem; }
-      .sf-nav { display: flex; gap: 0.6rem; margin-top: auto; padding-top: 0.4rem; }
-      .sf-nav .btn-ghost, .sf-nav .btn-red { flex: 1 1 0; min-height: 52px; padding-left: 0.8rem; padding-right: 0.8rem; }
-      .sf-nav button:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
-      @media (prefers-reduced-motion: reduce) {
-        .sf-tattoo { transition: none; }
-      }
-
+      #simFull input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;}
       /* Contador de visitas (rodapé) */
       footer .f-count {
         margin-top: 0.55rem;
@@ -1232,78 +1091,78 @@
             <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
           </button>
         </div>
+        <div class="sim-scroll">
+<main>
+  <div class="palco">
+    <canvas id="palco" width="900" height="1100"></canvas>
+  </div>
+  <p class="dica" id="dica">
+    <b>Arraste</b> o desenho pra posicionar · <b>pinça</b> ou roda do mouse pra ajustar o tamanho ·
+    no modo <b>Deformar</b>, arraste os pontos pra curvar o desenho no corpo.
+  </p>
 
-        <div class="simfull-body">
-          <div class="sf-main">
-            <div class="sf-catalog" id="sfCatalog">
-              <div class="sf-filters" id="sfFilters" role="group" aria-label="Filtrar desenhos por estilo">
-                <button type="button" data-filtro="todos" aria-pressed="true">Todos</button>
-                <button type="button" data-filtro="raad" aria-pressed="false">Do Raad</button>
-                <button type="button" data-filtro="Blackwork" aria-pressed="false">Blackwork</button>
-                <button type="button" data-filtro="Tribal" aria-pressed="false">Tribal</button>
-                <button type="button" data-filtro="Freehand" aria-pressed="false">Freehand</button>
-                <button type="button" data-filtro="Tradicional" aria-pressed="false">Tradicional</button>
-              </div>
-              <p class="sf-count" id="sfCount"></p>
-              <div class="pg-grid catalog-grid" id="pgGrid" role="group" aria-label="Modelos de tatuagem"></div>
-            </div>
+  <section class="painel">
+    <h2><span class="num">1</span> Sua foto</h2>
+    <div class="linha-botoes">
+      <button class="btn" id="btnFoto">📷 Enviar foto do corpo</button>
+      <button class="btn ghost" id="btnExemplo">Fundo de exemplo</button>
+    </div>
+    <input type="file" id="arqFoto" accept="image/*">
+  </section>
 
-            <div class="sf-viewwrap" id="sfViewWrap" hidden>
-              <div class="sf-stage" id="sfStage">
-                <div class="sf-viewbox" id="sfViewBox">
-                  <img class="base" id="sfViewImg" alt="" draggable="false" />
-                  <div class="sf-tattoo" id="sfTattoo" role="img" aria-label="Prévia da tatuagem aplicada no modelo. Arraste para reposicionar." hidden></div>
-                </div>
-                <span class="sf-tag" id="sfTag"></span>
-              </div>
-              <p class="sf-hint" id="sfHint"></p>
-            </div>
-          </div>
+  <section class="painel">
+    <h2><span class="num">2</span> Desenho</h2>
+    <div class="grade-desenhos" id="gradeDesenhos"></div>
+    <div class="linha-botoes" style="margin-top:10px;">
+      <button class="btn ghost" id="btnDesenho">✎ Enviar meu desenho</button>
+    </div>
+    <input type="file" id="arqDesenho" accept="image/*">
+    <p class="dica">Desenho em fundo branco? A gente <b>remove o fundo automaticamente</b> — só a tinta fica.</p>
+  </section>
 
-          <aside class="sf-panel" id="sfPanel">
-            <ol class="sf-steps" id="sfSteps">
-              <li><button type="button" data-step="1" aria-current="step"><span class="n">01</span>Desenho</button></li>
-              <li><button type="button" data-step="2" disabled><span class="n">02</span>Aplicação</button></li>
-            </ol>
+  <section class="painel">
+    <h2><span class="num">3</span> Ajustes</h2>
 
-            <div class="sf-pane" data-pane="1">
-              <h3>Escolha o desenho</h3>
-              <p class="pane-sub">79 modelos em preto e branco: blackwork, tribal, freehand e flash tradicional. Os marcados como “Do Raad” são desenhos dos trabalhos reais dele; os demais são desenhos de tatuagem de verdade, vindos de acervos livres (domínio público e licenças abertas) — flash clássico de museus e motivos tribais tradicionais, marcados como “Referência”. Toque num desenho pra ver como ele fica aplicado no corpo.</p>
-            </div>
+    <div class="ctl">
+      <label>Tamanho <output id="outTamanho">—</output></label>
+      <input type="range" id="rgTamanho" min="40" max="1200" value="320">
+    </div>
+    <div class="ctl">
+      <label>Intensidade da tinta <output id="outIntensidade">85%</output></label>
+      <input type="range" id="rgIntensidade" min="30" max="100" value="85">
+    </div>
+    <div class="ctl">
+      <label>Rotação <output id="outRotacao">0°</output></label>
+      <input type="range" id="rgRotacao" min="-180" max="180" value="0">
+    </div>
+    <div class="ctl">
+      <label>Curvatura (abraçar o corpo) <output id="outCurvatura">0</output></label>
+      <input type="range" id="rgCurvatura" min="-100" max="100" value="0">
+    </div>
 
-            <div class="sf-pane" data-pane="2" hidden>
-              <h3 id="sfDesignName">Desenho</h3>
-              <p class="pane-sub" id="sfDesignSub"></p>
-              <div class="sf-apps" id="sfApps" role="group" aria-label="Aplicações desse desenho no corpo"></div>
+    <div class="linha-botoes" style="margin-top:12px;">
+      <button class="btn ghost" id="btnEspelhar">⇋ Espelhar</button>
+      <button class="btn ghost" id="btnDeformar">⊹ Modo deformar</button>
+      <button class="btn ghost" id="btnZerar">↺ Restaurar</button>
+    </div>
 
-              <div class="sf-ctl-group" id="sfCtls" style="margin-top:1rem">
-                <div>
-                  <p class="ctl-label">Tamanho <span class="val" id="sfSizeVal">± 15 cm</span></p>
-                  <input type="range" id="sfSize" min="6" max="30" step="1" value="15" aria-label="Tamanho da tatuagem em centímetros" />
-                </div>
-                <div>
-                  <p class="ctl-label">Rotação <span class="val" id="sfRotVal">0°</span></p>
-                  <input type="range" id="sfRot" min="-90" max="90" step="1" value="0" aria-label="Rotação da tatuagem em graus" />
-                </div>
-                <div>
-                  <p class="ctl-label">Intensidade da tinta <span class="val" id="sfOpVal">90%</span></p>
-                  <input type="range" id="sfOp" min="30" max="100" step="1" value="90" aria-label="Intensidade da tinta em porcentagem" />
-                </div>
-              </div>
+    <div class="escala">
+      <span>A largura desta foto equivale a</span>
+      <input type="number" id="inpRefCm" value="30" min="5" max="200" step="1">
+      <span>cm no corpo</span>
+    </div>
+    <div class="medida">Tamanho aproximado do desenho: <b id="txtMedida">—</b></div>
+  </section>
 
-              <p class="sim-summary" id="sfSummary"></p>
-              <p id="sfRealWrap" hidden><a class="sf-real-link" id="sfRealLink" href="#" target="_blank" rel="noopener noreferrer">Ver a foto real desse trabalho no Instagram</a></p>
-              <div class="sf-result-actions">
-                <button type="button" class="btn-ghost" id="sfDownload">Baixar minha simulação</button>
-                <a class="btn-red" id="sfCta" href="#" target="_blank" rel="noopener noreferrer">Pedir orçamento no WhatsApp</a>
-                <a class="btn-ghost" href="#orcamento" id="sfBudgetLink">Formulário de orçamento</a>
-              </div>
-            </div>
-
-            <div class="sf-nav">
-              <button type="button" class="btn-ghost" id="sfBack" disabled>Voltar</button>
-            </div>
-          </aside>
+  <section class="painel">
+    <h2><span class="num">4</span> Resultado</h2>
+    <button class="btn vermelho btn-baixar" id="btnBaixar">⬇ Baixar prévia</button>
+    <p class="dica">Gostou? Baixe a prévia e mande pro Raad no WhatsApp pra fechar o orçamento.</p>
+  </section>
+</main>
+<footer>
+Sua foto <b>não sai do seu aparelho</b>: todo o processamento acontece aqui, no navegador.
+</footer>
         </div>
       </div>
 
@@ -1523,660 +1382,9 @@
         var INK = "#141311";
         var WA = "https://wa.me/5569993718170";
 
-        /* ---------- Simulador: catálogo de desenhos + aplicação em modelos reais ---------- */
-        function svgWrap(inner) {
-          return '<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' + inner + "</svg>";
-        }
-        function artHTML(d, lazy) {
-          if (d.svg) return d.svg;
-          return '<img src="' + d.img + '" alt="" draggable="false"' + (lazy ? ' loading="lazy"' : "") + " />";
-        }
-        function rotGroup(inner, angles, cx, cy) {
-          return angles.map(function (a) {
-            return '<g transform="rotate(' + a + " " + cx + " " + cy + ')">' + inner + "</g>";
-          }).join("");
-        }
-        function blossom(cx, cy, r) {
-          var s = "";
-          for (var i = 0; i < 5; i++) {
-            var a = (i * 72 - 90) * Math.PI / 180;
-            s += '<circle cx="' + (cx + Math.cos(a) * r * 0.95).toFixed(1) + '" cy="' + (cy + Math.sin(a) * r * 0.95).toFixed(1) + '" r="' + r + '" fill="' + INK + '"/>';
-          }
-          return s + '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r * 0.48) + '" fill="#fff"/>';
-        }
-        function F(n) { return Math.round(n * 10) / 10; }
-        function anglesN(n) { var a = []; for (var i = 0; i < n; i++) a.push(Math.round(i * 360 / n)); return a; }
-        function star4(cx, cy, r) {
-          return '<path d="M' + cx + ' ' + F(cy - r) + ' Q' + F(cx + r * 0.16) + ' ' + F(cy - r * 0.16) + ' ' + F(cx + r) + ' ' + cy +
-                 ' Q' + F(cx + r * 0.16) + ' ' + F(cy + r * 0.16) + ' ' + cx + ' ' + F(cy + r) +
-                 ' Q' + F(cx - r * 0.16) + ' ' + F(cy + r * 0.16) + ' ' + F(cx - r) + ' ' + cy +
-                 ' Q' + F(cx - r * 0.16) + ' ' + F(cy - r * 0.16) + ' ' + cx + ' ' + F(cy - r) + ' Z" fill="' + INK + '"/>';
-        }
-        function crescent(cx, cy, r, off) {
-          var r2 = r * 0.84;
-          return '<path fill-rule="evenodd" fill="' + INK + '" d="M' + F(cx - r) + ' ' + cy + ' a' + r + ' ' + r + ' 0 1 0 ' + F(2 * r) + ' 0 a' + r + ' ' + r + ' 0 1 0 ' + F(-2 * r) + ' 0 Z M' +
-                 F(cx + off - r2) + ' ' + F(cy - r * 0.16) + ' a' + F(r2) + ' ' + F(r2) + ' 0 1 0 ' + F(2 * r2) + ' 0 a' + F(r2) + ' ' + F(r2) + ' 0 1 0 ' + F(-2 * r2) + ' 0 Z"/>';
-        }
-        function petalPath(rad, w) {
-          return "M100 100 C " + F(100 - w) + " " + F(100 - rad * 0.55) + ", " + F(100 - w * 0.42) + " " + F(100 - rad * 0.82) + ", 100 " + F(100 - rad) +
-                 " C " + F(100 + w * 0.42) + " " + F(100 - rad * 0.82) + ", " + F(100 + w) + " " + F(100 - rad * 0.55) + ", 100 100 Z";
-        }
-        function mirrorX(inner) {
-          return inner + '<g transform="translate(200 0) scale(-1 1)">' + inner + "</g>";
-        }
-
-
-        var DESENHOS = [
-          {
-            id: "dragao", nome: "Dragão", estilo: "Blackwork", post: "https://www.instagram.com/p/DgTECytkeBo/",
-            svg: svgWrap(
-              '<path d="M100 178C58 178 34 148 34 112 34 74 62 48 96 48 124 48 146 66 150 90" stroke="' + INK + '" stroke-width="19" fill="none" stroke-linecap="round"/>' +
-              '<path d="M100 163C68 163 50 141 50 114M54 92C60 70 76 61 96 62" stroke="#fff" stroke-width="3" fill="none" opacity="0.75"/>' +
-              '<path d="M138 66C112 44 82 40 58 54 78 58 90 68 94 82 108 68 122 64 138 66Z" fill="' + INK + '"/>' +
-              '<path d="M150 90 178 72 173 91 188 96 171 107C175 119 167 129 155 127L146 108Z" fill="' + INK + '"/>' +
-              '<circle cx="161" cy="98" r="3.2" fill="#fff"/>' +
-              '<path d="M148 84 136 60 156 74Z" fill="' + INK + '"/>' +
-              '<path d="M30 98 18 78 42 76Z" fill="' + INK + '"/>' +
-              '<path d="M46 60 40 38 63 45Z" fill="' + INK + '"/>' +
-              '<path d="M93 38 100 16 113 33Z" fill="' + INK + '"/>'
-            )
-          },
-          {
-            id: "aranha", nome: "Aranha com caveira", estilo: "Blackwork", post: "https://www.instagram.com/p/Dgp4SdhkQCv/",
-            svg: svgWrap(
-              '<g stroke="' + INK + '" stroke-width="7" fill="none" stroke-linecap="round">' +
-              '<path d="M78 92C56 78 40 78 26 88"/><path d="M74 108C50 104 34 110 24 124"/>' +
-              '<path d="M76 124C54 128 42 140 36 154"/><path d="M84 138C68 148 60 160 56 172"/>' +
-              '<path d="M122 92C144 78 160 78 174 88"/><path d="M126 108C150 104 166 110 176 124"/>' +
-              '<path d="M124 124C146 128 158 140 164 154"/><path d="M116 138C132 148 140 160 144 172"/></g>' +
-              '<circle cx="100" cy="82" r="15" fill="' + INK + '"/>' +
-              '<circle cx="94" cy="79" r="2.6" fill="#fff"/><circle cx="106" cy="79" r="2.6" fill="#fff"/>' +
-              '<circle cx="100" cy="118" r="30" fill="' + INK + '"/>' +
-              '<ellipse cx="88" cy="112" rx="6" ry="8" fill="#fff"/><ellipse cx="112" cy="112" rx="6" ry="8" fill="#fff"/>' +
-              '<path d="M100 121l-4 8h8z" fill="#fff"/>' +
-              '<path d="M91 133v8M100 134v8M109 133v8" stroke="#fff" stroke-width="2.6"/>'
-            )
-          },
-          {
-            id: "bode", nome: "Bode de chifres", estilo: "Blackwork", post: "https://www.instagram.com/p/Dfv0D22RXPO/",
-            svg: svgWrap(
-              '<path d="M80 58C52 56 32 40 28 12 44 30 60 38 82 40Z" fill="' + INK + '"/>' +
-              '<path d="M120 58C148 56 168 40 172 12 156 30 140 38 118 40Z" fill="' + INK + '"/>' +
-              '<path d="M70 82C52 74 34 78 24 90 38 98 56 96 68 90Z" fill="' + INK + '"/>' +
-              '<path d="M130 82C148 74 166 78 176 90 162 98 144 96 132 90Z" fill="' + INK + '"/>' +
-              '<path d="M74 58C74 42 86 32 100 32 114 32 126 42 126 58L122 116C120 136 111 148 100 148 89 148 80 136 78 116Z" fill="' + INK + '"/>' +
-              '<path d="M90 148 100 176 110 148Z" fill="' + INK + '"/>' +
-              '<path d="M83 82 95 86M117 82 105 86" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>' +
-              '<path d="M100 52l6 8-6 8-6-8z" fill="#fff"/>' +
-              '<circle cx="94" cy="120" r="1.9" fill="#fff"/><circle cx="106" cy="120" r="1.9" fill="#fff"/>' +
-              '<path d="M93 129h14" stroke="#fff" stroke-width="3" stroke-linecap="round"/>' +
-              '<path d="M100 153v15" stroke="#fff" stroke-width="2" opacity="0.7"/>'
-            )
-          },
-          {
-            id: "floral-olho", nome: "Floral com olho", estilo: "Blackwork", post: "https://www.instagram.com/p/Dfmru92oMsf/",
-            svg: svgWrap(
-              '<g transform="translate(100 100) scale(0.62) translate(-100 -100)">' +
-              rotGroup('<path d="M100 100c-20-16-24-40-12-58 14 10 20 34 12 58z" fill="' + INK + '"/>', [0, 45, 90, 135, 180, 225, 270, 315], 100, 100) +
-              "</g>" +
-              '<path d="M62 100c14-17 24-24 38-24s24 7 38 24c-14 17-24 24-38 24s-24-7-38-24z" fill="#fff" stroke="' + INK + '" stroke-width="5"/>' +
-              '<circle cx="100" cy="100" r="14" fill="' + INK + '"/>' +
-              '<circle cx="100" cy="100" r="5.5" fill="#fff"/>' +
-              '<path d="M76 77l-7-9M100 73V62M124 77l7-9" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"/>' +
-              '<circle cx="100" cy="154" r="3.5" fill="' + INK + '"/><circle cx="77" cy="147" r="2.6" fill="' + INK + '"/><circle cx="123" cy="147" r="2.6" fill="' + INK + '"/>'
-            )
-          },
-          {
-            id: "estrela-caveira", nome: "Estrela com caveira", estilo: "Blackwork", post: "https://www.instagram.com/p/DgfKyLyEdEK/",
-            svg: svgWrap(
-              '<g fill="none" stroke="' + INK + '" stroke-width="5"><rect x="60" y="60" width="80" height="80"/><rect x="60" y="60" width="80" height="80" transform="rotate(45 100 100)"/></g>' +
-              '<path d="M100 68c15 0 24 10 24 24 0 8-3 13-6 16v10H82v-10c-3-3-6-8-6-16 0-14 9-24 24-24z" fill="' + INK + '"/>' +
-              '<ellipse cx="89" cy="94" rx="5.5" ry="7" fill="#fff"/><ellipse cx="111" cy="94" rx="5.5" ry="7" fill="#fff"/>' +
-              '<path d="M100 102l-3.5 7h7z" fill="#fff"/>' +
-              '<path d="M92 112v7M100 113v7M108 112v7" stroke="#fff" stroke-width="2.2"/>'
-            )
-          },
-          {
-            id: "oroboros", nome: "Ouroboros de esqueleto", estilo: "Blackwork", post: "https://www.instagram.com/p/DgwAsoMkZ4w/",
-            svg: svgWrap(
-              '<circle cx="100" cy="108" r="58" fill="none" stroke="' + INK + '" stroke-width="16"/>' +
-              '<circle cx="100" cy="108" r="58" fill="none" stroke="#fff" stroke-width="16" stroke-dasharray="3.5 7.9" opacity="0.85"/>' +
-              '<path d="M80 38c0-13 10-22 24-22s24 9 24 22c0 8-3 13-7 16v10H87V54c-4-3-7-8-7-16z" fill="' + INK + '"/>' +
-              '<ellipse cx="95" cy="38" rx="5" ry="6.5" fill="#fff"/><ellipse cx="115" cy="38" rx="5" ry="6.5" fill="#fff"/>' +
-              '<path d="M105 46l-3 6h6z" fill="#fff"/>' +
-              '<path d="M96 56v6M105 57v6M114 56v6" stroke="#fff" stroke-width="2"/>' +
-              '<path d="M100 168l-9 15h18z" fill="' + INK + '"/>'
-            )
-          },
-          {
-            id: "cerejeira", nome: "Cerejeira", estilo: "Blackwork", post: "https://www.instagram.com/p/DhT-60dICgZ/",
-            svg: svgWrap(
-              '<g stroke="' + INK + '" fill="none" stroke-linecap="round">' +
-              '<path d="M28 174C60 132 84 118 108 84 122 64 140 48 166 35" stroke-width="6"/>' +
-              '<path d="M84 118C96 100 116 92 136 90" stroke-width="4"/>' +
-              '<path d="M108 84C124 77 140 77 152 83" stroke-width="4"/>' +
-              '<path d="M60 132C74 124 84 110 88 95" stroke-width="4"/></g>' +
-              blossom(168, 33, 8) + blossom(148, 58, 6) + blossom(136, 90, 6.5) + blossom(154, 83, 5.5) +
-              blossom(106, 68, 5.5) + blossom(70, 122, 5) + blossom(88, 95, 5) +
-              '<ellipse cx="150" cy="128" rx="5" ry="3" fill="' + INK + '" transform="rotate(35 150 128)"/>' +
-              '<ellipse cx="118" cy="152" rx="5" ry="3" fill="' + INK + '" transform="rotate(-20 118 152)"/>' +
-              '<ellipse cx="178" cy="98" rx="4.4" ry="2.7" fill="' + INK + '" transform="rotate(60 178 98)"/>'
-            )
-          },
-          {
-            id: "chamas", nome: "Chamas em freehand", estilo: "Freehand", post: "https://www.instagram.com/p/DgO52LLEUA9/",
-            svg: svgWrap(
-              '<path d="M100 14C112 40 128 56 128 88 128 112 116 126 100 126 84 126 72 112 72 88 72 66 84 52 90 38 92 46 96 50 100 52 98 38 98 26 100 14Z" fill="' + INK + '"/>' +
-              '<path d="M58 66C68 84 76 94 76 112 76 130 66 142 54 142 42 142 34 130 34 114 34 96 44 84 50 74 51 80 54 84 58 86 56 78 56 71 58 66Z" fill="' + INK + '"/>' +
-              '<path d="M142 66C132 84 124 94 124 112 124 130 134 142 146 142 158 142 166 130 166 114 166 96 156 84 150 74 149 80 146 84 142 86 144 78 144 71 142 66Z" fill="' + INK + '"/>' +
-              '<path d="M100 62C108 76 114 85 114 98 114 110 108 118 100 118 92 118 86 110 86 98 86 86 92 76 96 68 97 74 98 78 100 80 99 72 99 66 100 62Z" fill="#fff"/>' +
-              '<path d="M36 158C66 146 134 146 164 158 134 171 66 171 36 158Z" fill="' + INK + '"/>'
-            )
-          }
-        ];
-
-        /* Aplicações prontas (foto realista) e partes do corpo dos desenhos-base */
-        var META = {
-          "dragao": { tam: 1.15, partes: ["costas", "ombro", "braco"], aplicada: "assets/aplicada-dragao.webp", aplicadaLabel: "Homem · Ombro", aplicadaParte: "ombro", real: "dragao" },
-          "aranha": { tam: 0.8, partes: ["antebraco", "braco", "ombro"], aplicada: "assets/aplicada-aranha.webp", aplicadaLabel: "Mão e punho", aplicadaParte: "antebraco", real: "aranha" },
-          "bode": { tam: 1.0, partes: ["panturrilha", "coxa", "antebraco"], aplicada: "assets/aplicada-bode.webp", aplicadaLabel: "Perna", aplicadaParte: "panturrilha", real: "bode" },
-          "floral-olho": { tam: 1.05, partes: ["coxa", "costas", "ombro"], aplicada: "assets/aplicada-floral-olho.webp", aplicadaLabel: "Mulher · Coxa", aplicadaParte: "coxa", real: "floral-olho" },
-          "estrela-caveira": { tam: 1.0, partes: ["ombro", "peitoral", "costas"], aplicada: "assets/aplicada-estrela-caveira.webp", aplicadaLabel: "Homem · Ombro", aplicadaParte: "ombro", real: "estrela-caveira" },
-          "oroboros": { tam: 0.95, partes: ["ombro", "braco", "costas"], aplicada: "assets/aplicada-dinossauro.webp", aplicadaLabel: "Ombro", aplicadaParte: "ombro", real: "dinossauro" },
-          "cerejeira": { tam: 0.9, partes: ["costas", "braco", "antebraco", "coxa"], real: "cerejeira" },
-          "chamas": { tam: 1.0, partes: ["antebraco", "braco", "costas"], aplicada: "assets/aplicada-freehand-chamas.webp", aplicadaLabel: "Antebraço", aplicadaParte: "antebraco", real: "freehand-chamas" }
-        };
-        DESENHOS.forEach(function (d) {
-          var m = META[d.id];
-          if (!m) return;
-          d.tam = m.tam; d.partes = m.partes;
-          d.aplicada = m.aplicada || null; d.aplicadaLabel = m.aplicadaLabel || null; d.aplicadaParte = m.aplicadaParte || null;
-          d.real = m.real || null; d.post = d.post || null;
-          d.raad = !!m.real;
-        });
-
-        /* ---------- Modelos de referência: desenhos de tatuagem reais, de acervos livres
-           (domínio público e licenças abertas: Met Museum CC0, Smithsonian CC0,
-           museus holandeses, Wellcome CC BY e Wikimedia Commons) ---------- */
-        var REFERENCIAS = [
-          { id: "ref-memorial", nome: "Memorial do marinheiro", estilo: "Tradicional", img: "assets/ref-memorial.webp", fonte: "Clark & Sellers · Met Museum — CC0", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-borboleta-classica", nome: "Borboleta tradicional", estilo: "Tradicional", img: "assets/ref-borboleta-classica.webp", fonte: "Clark & Sellers · Met Museum — CC0", partes: ["costas", "peitoral", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-borboleta-florida", nome: "Borboleta florida", estilo: "Tradicional", img: "assets/ref-borboleta-florida.webp", fonte: "Clark & Sellers · Met Museum — CC0", partes: ["costas", "peitoral", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-columbia", nome: "Columbia em traço", estilo: "Tradicional", img: "assets/ref-columbia.webp", fonte: "Clark & Sellers · Met Museum — CC0", partes: ["costas", "braco", "coxa", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-dancarina", nome: "Dançarina de cabaré", estilo: "Tradicional", img: "assets/ref-dancarina.webp", fonte: "Clark & Sellers · Met Museum — CC0", partes: ["costas", "braco", "coxa", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-enfermeira", nome: "Perfil de enfermeira", estilo: "Tradicional", img: "assets/ref-enfermeira.webp", fonte: "Clark & Sellers · Met Museum — CC0", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-soldado-bandeira", nome: "Soldado com bandeira", estilo: "Tradicional", img: "assets/ref-soldado-bandeira.webp", fonte: "Clark & Sellers · Met Museum — CC0", partes: ["costas", "braco", "coxa", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-madona", nome: "Madona com criança", estilo: "Tradicional", img: "assets/ref-madona.webp", fonte: "Clark & Sellers · Met Museum — CC0", partes: ["costas", "braco", "coxa", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-perfil-cabelos", nome: "Perfil de cabelos longos", estilo: "Tradicional", img: "assets/ref-perfil-cabelos.webp", fonte: "Clark & Sellers · Met Museum — CC0", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-dragao-serpente", nome: "Dragão e serpente", estilo: "Tradicional", img: "assets/ref-dragao-serpente.webp", fonte: "Clark & Sellers · Met Museum — CC0", partes: ["costas", "braco", "coxa", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-aguia-naval", nome: "Águia naval", estilo: "Tradicional", img: "assets/ref-aguia-naval.webp", fonte: "Clark & Sellers · Met Museum — CC0", partes: ["costas", "peitoral", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-veleiro-met", nome: "Veleiro clássico", estilo: "Tradicional", img: "assets/ref-veleiro-met.webp", fonte: "Clark & Sellers · Met Museum — CC0", partes: ["costas", "braco", "coxa", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-coracao-ancora", nome: "Coração, âncora e rosas", estilo: "Tradicional", img: "assets/ref-coracao-ancora.webp", fonte: "Clark & Sellers · Met Museum — CC0", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-marinheira-ancora", nome: "Marinheira na âncora", estilo: "Tradicional", img: "assets/ref-marinheira-ancora.webp", fonte: "Smithsonian American Art Museum — CC0", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-adaga-lua", nome: "Adaga, lua e estrela", estilo: "Tradicional", img: "assets/ref-adaga-lua.webp", fonte: "Smithsonian American Art Museum — CC0", partes: ["antebraco", "ombro", "panturrilha", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-borboleta-bandeira", nome: "Borboleta listrada", estilo: "Tradicional", img: "assets/ref-borboleta-bandeira.webp", fonte: "Smithsonian American Art Museum — CC0", partes: ["costas", "peitoral", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-veleiro-saam", nome: "Veleiro de três mastros", estilo: "Tradicional", img: "assets/ref-veleiro-saam.webp", fonte: "Smithsonian American Art Museum — CC0", partes: ["costas", "braco", "coxa", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-aguia-ancora", nome: "Águia na âncora", estilo: "Tradicional", img: "assets/ref-aguia-ancora.webp", fonte: "Smithsonian American Art Museum — CC0", partes: ["costas", "braco", "coxa", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-caveira-perfil", nome: "Caveira de perfil", estilo: "Tradicional", img: "assets/ref-caveira-perfil.webp", fonte: "Smithsonian American Art Museum — CC0", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-marinheirinho", nome: "Marinheirinho", estilo: "Tradicional", img: "assets/ref-marinheirinho.webp", fonte: "Smithsonian American Art Museum — CC0", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-mulher-borboleta", nome: "Mulher e borboleta", estilo: "Tradicional", img: "assets/ref-mulher-borboleta.webp", fonte: "Smithsonian American Art Museum — CC0", partes: ["costas", "braco", "coxa", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-cartas-sorte", nome: "Cartas da sorte", estilo: "Tradicional", img: "assets/ref-cartas-sorte.webp", fonte: "Smithsonian American Art Museum — CC0", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-caveira-boina", nome: "Caveira de boina", estilo: "Tradicional", img: "assets/ref-caveira-boina.webp", fonte: "Smithsonian American Art Museum — CC0", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-navio-boia", nome: "Navio e boia salva-vidas", estilo: "Tradicional", img: "assets/ref-navio-boia.webp", fonte: "Museu de Culturas do Mundo (NL) — domínio público", partes: ["costas", "braco", "coxa", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-navio-ancora-nl", nome: "Navio sobre âncora", estilo: "Tradicional", img: "assets/ref-navio-ancora-nl.webp", fonte: "Museu de Culturas do Mundo (NL) — domínio público", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-flor-ancora", nome: "Flor e âncora", estilo: "Tradicional", img: "assets/ref-flor-ancora.webp", fonte: "Museu de Culturas do Mundo (NL) — domínio público", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-navio-faixa", nome: "Navio com faixa e âncora", estilo: "Tradicional", img: "assets/ref-navio-faixa.webp", fonte: "Museu de Culturas do Mundo (NL) — domínio público", partes: ["costas", "braco", "coxa", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-coracao-maria", nome: "Coração com faixa", estilo: "Tradicional", img: "assets/ref-coracao-maria.webp", fonte: "Museu de Culturas do Mundo (NL) — domínio público", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-coracao-adaga", nome: "Coração e adaga", estilo: "Tradicional", img: "assets/ref-coracao-adaga.webp", fonte: "Museu de Culturas do Mundo (NL) — domínio público", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-aguia-navio", nome: "Águia, navio e bandeiras", estilo: "Tradicional", img: "assets/ref-aguia-navio.webp", fonte: "Museu de Culturas do Mundo (NL) — domínio público", partes: ["costas", "peitoral", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-caveira-adaga-coracao", nome: "Caveira, adaga e coração", estilo: "Tradicional", img: "assets/ref-caveira-adaga-coracao.webp", fonte: "Museu de Culturas do Mundo (NL) — domínio público", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-aperto-de-maos", nome: "Navio e aperto de mãos", estilo: "Tradicional", img: "assets/ref-aperto-de-maos.webp", fonte: "Museu de Culturas do Mundo (NL) — domínio público", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-coracao-navio", nome: "Coração com navio", estilo: "Tradicional", img: "assets/ref-coracao-navio.webp", fonte: "Museu de Culturas do Mundo (NL) — domínio público", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-navio-faixa-nl", nome: "Navio com faixa", estilo: "Tradicional", img: "assets/ref-navio-faixa-nl.webp", fonte: "Museu de Culturas do Mundo (NL) — domínio público", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-veleiro-grande", nome: "Grande veleiro", estilo: "Tradicional", img: "assets/ref-veleiro-grande.webp", fonte: "Museu de Culturas do Mundo (NL) — domínio público", partes: ["costas", "braco", "coxa", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-adaga-faixa", nome: "Adaga com faixa e flores", estilo: "Tradicional", img: "assets/ref-adaga-faixa.webp", fonte: "Museu de Culturas do Mundo (NL) — domínio público", partes: ["costas", "braco", "coxa", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-peixe-espinhoso", nome: "Peixe espinhoso", estilo: "Tradicional", img: "assets/ref-peixe-espinhoso.webp", fonte: "Museu de Culturas do Mundo (NL) — domínio público", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-navio-medalhao", nome: "Navio em medalhão", estilo: "Tradicional", img: "assets/ref-navio-medalhao.webp", fonte: "Museu de Culturas do Mundo (NL) — domínio público", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-ancora-love", nome: "Âncora e coração", estilo: "Tradicional", img: "assets/ref-ancora-love.webp", fonte: "Museu de Culturas do Mundo (NL) — domínio público", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-ancora-marinheiro", nome: "Âncora do marinheiro", estilo: "Tradicional", img: "assets/ref-ancora-marinheiro.webp", fonte: "Museu de Culturas do Mundo (NL) — domínio público", partes: ["costas", "braco", "coxa", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-marinheiro-navio", nome: "Marinheiro e navio", estilo: "Tradicional", img: "assets/ref-marinheiro-navio.webp", fonte: "Museu de Culturas do Mundo (NL) — domínio público", partes: ["costas", "braco", "coxa", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-ultimo-porto", nome: "Navio, o último porto", estilo: "Tradicional", img: "assets/ref-ultimo-porto.webp", fonte: "Museu de Culturas do Mundo (NL) — domínio público", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-dragao-alado", nome: "Dragão alado", estilo: "Blackwork", img: "assets/ref-dragao-alado.webp", fonte: "Tato Jack, 1949 · Arquivo Nacional (NL) — CC0", partes: ["costas", "braco", "coxa", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-dragao-garras", nome: "Dragão e pássaro", estilo: "Blackwork", img: "assets/ref-dragao-garras.webp", fonte: "Tato Jack, 1949 · Arquivo Nacional (NL) — CC0", partes: ["costas", "braco", "coxa", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-peixe-sol", nome: "Peixe-sol", estilo: "Blackwork", img: "assets/ref-peixe-sol.webp", fonte: "Tato Jack, 1949 · Arquivo Nacional (NL) — CC0", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-serpente-tj", nome: "Serpente enrolada", estilo: "Blackwork", img: "assets/ref-serpente-tj.webp", fonte: "Tato Jack, 1949 · Arquivo Nacional (NL) — CC0", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-passaro-galho", nome: "Pássaro no galho", estilo: "Blackwork", img: "assets/ref-passaro-galho.webp", fonte: "Tato Jack, 1949 · Arquivo Nacional (NL) — CC0", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-gueixa", nome: "Gueixa com auréola", estilo: "Blackwork", img: "assets/ref-gueixa.webp", fonte: "Tato Jack, 1949 · Arquivo Nacional (NL) — CC0", partes: ["costas", "braco", "coxa", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-aguia-serpente", nome: "Águia e serpente", estilo: "Blackwork", img: "assets/ref-aguia-serpente.webp", fonte: "Tato Jack, 1949 · Arquivo Nacional (NL) — CC0", partes: ["costas", "braco", "coxa", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-borboleta-tj", nome: "Borboleta de asas abertas", estilo: "Blackwork", img: "assets/ref-borboleta-tj.webp", fonte: "Tato Jack, 1949 · Arquivo Nacional (NL) — CC0", partes: ["antebraco", "ombro", "panturrilha", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-pirata", nome: "Pirata", estilo: "Tradicional", img: "assets/ref-pirata.webp", fonte: "Folha de Sailor Pancho — CC BY 2.0 (Wikimedia Commons)", partes: ["costas", "braco", "coxa", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-andorinhas", nome: "Andorinhas e corações", estilo: "Tradicional", img: "assets/ref-andorinhas.webp", fonte: "Folha de Sailor Pancho — CC BY 2.0 (Wikimedia Commons)", partes: ["costas", "peitoral", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-aguia-rosa", nome: "Águia e rosa", estilo: "Tradicional", img: "assets/ref-aguia-rosa.webp", fonte: "Folha de Sailor Pancho — CC BY 2.0 (Wikimedia Commons)", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-andorinha", nome: "Andorinha com faixa", estilo: "Tradicional", img: "assets/ref-andorinha.webp", fonte: "Folha de Sailor Pancho — CC BY 2.0 (Wikimedia Commons)", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-dancarina-havaiana", nome: "Dançarina de saia de palha", estilo: "Tradicional", img: "assets/ref-dancarina-havaiana.webp", fonte: "Folha de Sailor Pancho — CC BY 2.0 (Wikimedia Commons)", partes: ["costas", "braco", "coxa", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-rosa-adaga-hist", nome: "Rosa e adaga", estilo: "Tradicional", img: "assets/ref-rosa-adaga-hist.webp", fonte: "Folha de Sailor Pancho — CC BY 2.0 (Wikimedia Commons)", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-faixa-tribal-cheia", nome: "Faixa tribal larga", estilo: "Tribal", img: "assets/ref-faixa-tribal-cheia.webp", fonte: "Wikimedia Commons — domínio público", partes: ["braco", "antebraco", "panturrilha"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-bubu", nome: "Losango Bubu", estilo: "Tribal", img: "assets/ref-bubu.webp", fonte: "Wellcome Collection — CC BY 4.0", partes: ["antebraco", "ombro", "panturrilha", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-dodo", nome: "Cruz Dodo", estilo: "Tribal", img: "assets/ref-dodo.webp", fonte: "Wellcome Collection — CC BY 4.0", partes: ["antebraco", "ombro", "panturrilha", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-mulavapuli", nome: "Faixa Mulavapuli", estilo: "Tribal", img: "assets/ref-mulavapuli.webp", fonte: "Wellcome Collection — CC BY 4.0", partes: ["braco", "antebraco", "panturrilha"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-faixa-espinha", nome: "Faixa espinha de Palau", estilo: "Tribal", img: "assets/ref-faixa-espinha.webp", fonte: "Wikimedia Commons — domínio público", partes: ["braco", "antebraco", "panturrilha"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-faixa-zigzag", nome: "Faixa zigue-zague de Palau", estilo: "Tribal", img: "assets/ref-faixa-zigzag.webp", fonte: "Wikimedia Commons — domínio público", partes: ["braco", "antebraco", "panturrilha"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-faixa-triangulos", nome: "Faixa de triângulos de Palau", estilo: "Tribal", img: "assets/ref-faixa-triangulos.webp", fonte: "Wikimedia Commons — domínio público", partes: ["braco", "antebraco", "panturrilha"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-faixa-chevrons", nome: "Faixa de chevrons de Palau", estilo: "Tribal", img: "assets/ref-faixa-chevrons.webp", fonte: "Wikimedia Commons — domínio público", partes: ["braco", "antebraco", "panturrilha"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-sol-bugojno", nome: "Sol de Bugojno", estilo: "Tribal", img: "assets/ref-sol-bugojno.webp", fonte: "Wikimedia Commons — domínio público", partes: ["antebraco", "ombro", "panturrilha", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-circulo-bugojno", nome: "Círculo pontilhado", estilo: "Tribal", img: "assets/ref-circulo-bugojno.webp", fonte: "Wikimedia Commons — domínio público", partes: ["antebraco", "ombro", "panturrilha", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-alualu", nome: "Composição 'alu'alu", estilo: "Tribal", img: "assets/ref-alualu.webp", fonte: "Wikimedia Commons — domínio público", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-vaeali", nome: "Painel vae'ali", estilo: "Tribal", img: "assets/ref-vaeali.webp", fonte: "Wikimedia Commons — domínio público", partes: ["braco", "antebraco", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-padrao-samoa", nome: "Padrão tatau samoano", estilo: "Tribal", img: "assets/ref-padrao-samoa.webp", fonte: "Wikimedia Commons — CC0", partes: ["costas", "peitoral", "ombro", "coxa"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-estrela-albania", nome: "Estrela tradicional albanesa", estilo: "Tribal", img: "assets/ref-estrela-albania.webp", fonte: "Wikimedia Commons — CC0", partes: ["antebraco", "ombro", "panturrilha", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false },
-          { id: "ref-sol-albania", nome: "Sol tradicional albanês", estilo: "Tribal", img: "assets/ref-sol-albania.webp", fonte: "Wikimedia Commons — CC0", partes: ["antebraco", "ombro", "panturrilha", "peitoral"], tam: 1, post: null, aplicada: null, aplicadaLabel: null, aplicadaParte: null, real: null, raad: false }
-        ];
-
-        var CATALOGO = DESENHOS.concat(REFERENCIAS);
-
-        /* Fotos-base realistas (pele limpa) e posição da arte em cada uma:
-           [x%, y%, largura-base% a 15 cm, rotação-base°] */
-        var PARTES = {
-          antebraco: "Antebraço", braco: "Braço", ombro: "Ombro", peitoral: "Peitoral",
-          costas: "Costas", coxa: "Coxa", panturrilha: "Panturrilha"
-        };
-        var BASES = {
-          homem: {
-            peitoral: { img: "assets/homem-peito.jpg", x: 50, y: 45, w: 30, r: 0 },
-            ombro: { img: "assets/homem-ombro.webp", x: 46, y: 50, w: 24, r: 0 },
-            braco: { img: "assets/homem-braco.jpg", x: 46, y: 50, w: 32, r: -6 },
-            antebraco: { img: "assets/homem-antebraco.jpg", x: 47, y: 42, w: 22, r: 0 },
-            costas: { img: "assets/base-costas-homem.webp", x: 50, y: 46, w: 36, r: 0 },
-            coxa: { img: "assets/homem-coxa.jpg", x: 79, y: 32, w: 19, r: 10 },
-            panturrilha: { img: "assets/homem-canela.webp", x: 66, y: 38, w: 16, r: 0 }
-          },
-          mulher: {
-            peitoral: { img: "assets/mulher-peito.jpg", x: 50, y: 74, w: 21, r: 0 },
-            ombro: { img: "assets/mulher-ombro.webp", x: 37, y: 40, w: 19, r: 0 },
-            braco: { img: "assets/mulher-braco.jpg", x: 71, y: 47, w: 16, r: 0 },
-            antebraco: { img: "assets/mulher-antebraco.webp", x: 35, y: 58, w: 24, r: -14 },
-            costas: { img: "assets/mulher-ombro.webp", x: 56, y: 48, w: 28, r: 0 },
-            coxa: { img: "assets/mulher-coxa.jpg", x: 54, y: 58, w: 28, r: 0 },
-            panturrilha: { img: "assets/mulher-canela.jpg", x: 35, y: 36, w: 14, r: 0 }
-          }
-        };
-
-        var SF = { step: 1, filtro: "todos", design: null, views: [], viewIdx: 0, tamanho: 15, rot: 0, opac: 90, dx: 0, dy: 0 };
-        var boxW = 0, boxH = 0;
-
+        /* ---------- Simulador: abrir / fechar ---------- */
         var simFull = document.getElementById("simFull");
         var simClose = document.getElementById("simClose");
-        var sfCatalog = document.getElementById("sfCatalog");
-        var sfFilters = document.getElementById("sfFilters");
-        var sfCount = document.getElementById("sfCount");
-        var pgGrid = document.getElementById("pgGrid");
-        var sfViewWrap = document.getElementById("sfViewWrap");
-        var sfStage = document.getElementById("sfStage");
-        var sfViewBox = document.getElementById("sfViewBox");
-        var sfViewImg = document.getElementById("sfViewImg");
-        var sfTattoo = document.getElementById("sfTattoo");
-        var sfTag = document.getElementById("sfTag");
-        var sfHint = document.getElementById("sfHint");
-        var sfSteps = document.getElementById("sfSteps");
-        var sfBack = document.getElementById("sfBack");
-        var sfDesignName = document.getElementById("sfDesignName");
-        var sfDesignSub = document.getElementById("sfDesignSub");
-        var sfApps = document.getElementById("sfApps");
-        var sfCtls = document.getElementById("sfCtls");
-        var sfSummary = document.getElementById("sfSummary");
-        var sfCta = document.getElementById("sfCta");
-        var sfRealWrap = document.getElementById("sfRealWrap");
-        var sfRealLink = document.getElementById("sfRealLink");
-        var sfSize = document.getElementById("sfSize");
-        var sfSizeVal = document.getElementById("sfSizeVal");
-        var sfRot = document.getElementById("sfRot");
-        var sfRotVal = document.getElementById("sfRotVal");
-        var sfOp = document.getElementById("sfOp");
-        var sfOpVal = document.getElementById("sfOpVal");
-
-        function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
-        function currentView() { return SF.views[SF.viewIdx] || null; }
-
-        /* ---------- Catálogo ---------- */
-        function designMatches(d) {
-          if (SF.filtro === "todos") return true;
-          if (SF.filtro === "raad") return !!d.raad;
-          return d.estilo === SF.filtro;
-        }
-        function renderCatalog() {
-          var shown = 0;
-          pgGrid.innerHTML = "";
-          CATALOGO.forEach(function (d, i) {
-            if (!designMatches(d)) return;
-            shown++;
-            var cell = document.createElement("div");
-            cell.className = "pg-cell";
-            var b = document.createElement("button");
-            b.type = "button";
-            b.className = "pg-card";
-            b.setAttribute("aria-pressed", (SF.design === d) ? "true" : "false");
-            b.setAttribute("aria-label", "Desenho " + d.nome + ", " + d.estilo + ". Ver aplicado no corpo.");
-            b.innerHTML = artHTML(d, true);
-            var nm = document.createElement("span");
-            nm.className = "pg-name";
-            nm.textContent = d.nome;
-            b.appendChild(nm);
-            b.addEventListener("click", function () { selectDesign(i); });
-            var meta = document.createElement("div");
-            meta.className = "pg-meta";
-            var st = document.createElement("span");
-            st.className = "pg-style";
-            st.textContent = d.estilo;
-            meta.appendChild(st);
-            if (d.raad) {
-              var rd = document.createElement("span");
-              rd.className = "pg-raad";
-              rd.textContent = "Do Raad";
-              meta.appendChild(rd);
-            } else if (d.fonte) {
-              var rf = document.createElement("span");
-              rf.className = "pg-ref";
-              rf.textContent = "Referência";
-              meta.appendChild(rf);
-            }
-            cell.appendChild(b);
-            cell.appendChild(meta);
-            pgGrid.appendChild(cell);
-          });
-          sfCount.innerHTML = "<strong>" + shown + " modelos</strong> em preto e branco — toque num desenho pra ver aplicado no corpo.";
-        }
-        sfFilters.addEventListener("click", function (e) {
-          var b = e.target.closest("button");
-          if (!b) return;
-          SF.filtro = b.getAttribute("data-filtro");
-          sfFilters.querySelectorAll("button").forEach(function (x) {
-            x.setAttribute("aria-pressed", x === b ? "true" : "false");
-          });
-          renderCatalog();
-          sfCatalog.scrollTop = 0;
-        });
-
-        /* ---------- Aplicações do desenho ---------- */
-        function buildViews(d) {
-          var vs = [];
-          if (d.aplicada) vs.push({ tipo: "foto", img: d.aplicada, label: d.aplicadaLabel, parte: d.aplicadaParte });
-          if (d.real) vs.push({ tipo: "real", img: "assets/real-" + d.real + ".jpg", label: "Foto real do Raad", parte: d.aplicadaParte || d.partes[0] });
-          (d.partes || []).forEach(function (p) {
-            ["homem", "mulher"].forEach(function (m) {
-              var b = BASES[m][p];
-              if (!b) return;
-              vs.push({ tipo: "comp", img: b.img, label: (m === "homem" ? "Homem" : "Mulher") + " · " + PARTES[p], parte: p, modelo: m, base: b });
-            });
-          });
-          return vs;
-        }
-        function tattooGeom(v) {
-          var b = v.base;
-          return {
-            left: clamp(b.x + SF.dx, 2, 98),
-            top: clamp(b.y + SF.dy, 2, 98),
-            w: Math.min(96, b.w * (SF.design.tam || 1) * (SF.tamanho / 15)),
-            rot: b.r + SF.rot
-          };
-        }
-        function renderApps() {
-          sfApps.innerHTML = "";
-          SF.views.forEach(function (v, idx) {
-            var b = document.createElement("button");
-            b.type = "button";
-            b.className = "sf-app";
-            b.setAttribute("aria-pressed", idx === SF.viewIdx ? "true" : "false");
-            b.setAttribute("aria-label", "Ver aplicação: " + v.label);
-            var th = document.createElement("span");
-            th.className = "athumb";
-            var im = document.createElement("img");
-            im.src = v.img;
-            im.alt = "";
-            im.loading = "lazy";
-            th.appendChild(im);
-            if (v.tipo === "comp") {
-              var g = tattooGeom(v);
-              var mini = document.createElement("span");
-              mini.className = "amini";
-              mini.style.left = g.left + "%";
-              mini.style.top = g.top + "%";
-              mini.style.width = g.w + "%";
-              mini.style.transform = "translate(-50%,-50%) rotate(" + g.rot + "deg)";
-              mini.innerHTML = artHTML(SF.design, true);
-              th.appendChild(mini);
-            }
-            var lb = document.createElement("span");
-            lb.className = "alabel";
-            lb.textContent = v.label;
-            b.appendChild(th);
-            b.appendChild(lb);
-            b.addEventListener("click", function () { selectView(idx); });
-            sfApps.appendChild(b);
-          });
-        }
-        function fitView() {
-          var r = sfStage.getBoundingClientRect();
-          if (r.width < 10 || r.height < 10) return;
-          var nw = sfViewImg.naturalWidth, nh = sfViewImg.naturalHeight;
-          if (!nw || !nh) return;
-          var ar = nw / nh;
-          var w = Math.min(r.width, r.height * ar);
-          var h = w / ar;
-          if (h > r.height) { h = r.height; w = h * ar; }
-          boxW = w; boxH = h;
-          sfViewBox.style.width = w + "px";
-          sfViewBox.style.height = h + "px";
-          sfViewBox.style.left = ((r.width - w) / 2) + "px";
-          sfViewBox.style.top = ((r.height - h) / 2) + "px";
-        }
-        function renderView() {
-          var v = currentView();
-          if (!v || !SF.design) return;
-          var isComp = v.tipo === "comp";
-          if (sfViewImg.getAttribute("src") !== v.img) sfViewImg.src = v.img;
-          sfViewImg.alt = "Modelo com o desenho " + SF.design.nome + " aplicado — " + v.label;
-          sfTattoo.hidden = !isComp;
-          sfCtls.style.display = isComp ? "" : "none";
-          if (isComp) {
-            sfTattoo.innerHTML = artHTML(SF.design, false);
-            var g = tattooGeom(v);
-            sfTattoo.style.left = g.left + "%";
-            sfTattoo.style.top = g.top + "%";
-            sfTattoo.style.width = g.w + "%";
-            sfTattoo.style.transform = "translate(-50%,-50%) rotate(" + g.rot + "deg)";
-            sfTattoo.style.opacity = SF.opac / 100;
-          }
-          sfTag.textContent = SF.design.nome + " · " + v.label;
-          sfHint.textContent = isComp
-            ? "Arraste a arte sobre a foto pra ajustar a posição."
-            : (v.tipo === "real"
-              ? "Foto real desse trabalho do Raad — toque nas miniaturas pra ver o desenho em outras partes do corpo."
-              : "Foto de referência com o desenho aplicado — toque nas miniaturas pra ver em outras partes do corpo.");
-          sfSizeVal.textContent = "± " + SF.tamanho + " cm";
-          sfRotVal.textContent = SF.rot + "°";
-          sfOpVal.textContent = SF.opac + "%";
-          fitView();
-          renderSummary();
-        }
-        function renderSummary() {
-          var d = SF.design, v = currentView();
-          if (!d || !v) { sfSummary.innerHTML = ""; return; }
-          var tamTxt = v.tipo === "comp" ? "com cerca de <strong>" + SF.tamanho + " cm</strong>" : "tamanho definido na conversa com o Raad";
-          sfSummary.innerHTML =
-            "Sua ideia: <strong>" + d.nome + "</strong> (" + d.estilo + (d.raad ? ", trabalho do Raad" : "") + "), aplicação em <strong>" +
-            v.label.toLowerCase() + "</strong>, " + tamTxt + ".";
-          if (d.post) { sfRealWrap.hidden = false; sfRealLink.href = d.post; } else { sfRealWrap.hidden = true; }
-          var msg =
-            "Oi, Raad! Montei minha simulação no site:\n" +
-            "• Desenho: " + d.nome + " (" + d.estilo + (d.raad ? ", do seu catálogo de trabalhos" : "") + ")\n" +
-            "• Aplicação: " + v.label + "\n" +
-            (v.tipo === "comp" ? "• Tamanho: ±" + SF.tamanho + " cm\n" : "") +
-            "Vou anexar aqui na conversa a imagem da minha simulação (baixei pelo site). Pode me passar o orçamento?";
-          sfCta.href = WA + "?text=" + encodeURIComponent(msg);
-        }
-        function selectView(idx) {
-          SF.viewIdx = idx;
-          SF.dx = 0; SF.dy = 0;
-          renderApps();
-          renderView();
-        }
-        function selectDesign(i) {
-          SF.design = CATALOGO[i];
-          SF.views = buildViews(SF.design);
-          SF.viewIdx = 0;
-          SF.tamanho = 15; SF.rot = 0; SF.opac = 90; SF.dx = 0; SF.dy = 0;
-          sfSize.value = "15"; sfRot.value = "0"; sfOp.value = "90";
-          sfDesignName.textContent = SF.design.nome;
-          sfDesignSub.textContent = SF.design.estilo + (SF.design.raad ? " · desenho de um trabalho real do Raad" : " · modelo de referência · Fonte: " + (SF.design.fonte || "acervo livre")) +
-            ". Veja o desenho aplicado em fotos de modelos e nas partes do corpo onde ele combina:";
-          renderApps();
-          goStep(2);
-          renderView();
-          if (sfViewImg.complete && sfViewImg.naturalWidth) fitView();
-        }
-
-        /* ---------- Passos ---------- */
-        function goStep(n) {
-          if (n === 2 && !SF.design) return;
-          SF.step = n;
-          sfSteps.querySelectorAll("button").forEach(function (b) {
-            var s = parseInt(b.getAttribute("data-step"), 10);
-            if (s === SF.step) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
-            b.classList.toggle("done", s < SF.step);
-            b.disabled = (s === 2 && !SF.design);
-          });
-          document.querySelectorAll(".sf-pane").forEach(function (p) {
-            p.hidden = parseInt(p.getAttribute("data-pane"), 10) !== SF.step;
-          });
-          sfCatalog.hidden = SF.step !== 1;
-          sfViewWrap.hidden = SF.step !== 2;
-          sfBack.disabled = SF.step <= 1;
-          if (SF.step === 2) window.requestAnimationFrame(function () { fitView(); });
-          var panel = document.getElementById("sfPanel");
-          if (panel) panel.scrollTop = 0;
-        }
-        sfSteps.addEventListener("click", function (e) {
-          var b = e.target.closest("button");
-          if (!b) return;
-          goStep(parseInt(b.getAttribute("data-step"), 10));
-        });
-        sfBack.addEventListener("click", function () { if (SF.step > 1) goStep(1); });
-
-        /* ---------- Sliders e arrastar ---------- */
-        sfSize.addEventListener("input", function () { SF.tamanho = parseInt(sfSize.value, 10); renderView(); renderApps(); });
-        sfRot.addEventListener("input", function () { SF.rot = parseInt(sfRot.value, 10); renderView(); renderApps(); });
-        sfOp.addEventListener("input", function () { SF.opac = parseInt(sfOp.value, 10); renderView(); });
-        var drag = null;
-        sfTattoo.addEventListener("pointerdown", function (e) {
-          drag = { x: e.clientX, y: e.clientY, dx: SF.dx, dy: SF.dy };
-          try { sfTattoo.setPointerCapture(e.pointerId); } catch (err) {}
-          sfTattoo.classList.add("dragging");
-          e.preventDefault();
-        });
-        sfTattoo.addEventListener("pointermove", function (e) {
-          if (!drag || !boxW || !boxH) return;
-          SF.dx = drag.dx + ((e.clientX - drag.x) / boxW) * 100;
-          SF.dy = drag.dy + ((e.clientY - drag.y) / boxH) * 100;
-          renderView();
-        });
-        function endDrag() { drag = null; sfTattoo.classList.remove("dragging"); }
-        sfTattoo.addEventListener("pointerup", endDrag);
-        sfTattoo.addEventListener("pointercancel", endDrag);
-        sfViewImg.addEventListener("load", fitView);
-
-        /* ---------- Baixar a imagem da simulação ---------- */
-        function loadImg(src) {
-          return new Promise(function (res, rej) {
-            var i = new Image();
-            i.onload = function () { res(i); };
-            i.onerror = rej;
-            i.src = src;
-          });
-        }
-        function svgToImage(svgStr) {
-          return new Promise(function (res, rej) {
-            var sized = svgStr.replace("<svg ", '<svg width="600" height="600" ');
-            var url = URL.createObjectURL(new Blob([sized], { type: "image/svg+xml;charset=utf-8" }));
-            var i = new Image();
-            i.onload = function () { res(i); };
-            i.onerror = function (e) { URL.revokeObjectURL(url); rej(e); };
-            i.src = url;
-          });
-        }
-        var sfDownload = document.getElementById("sfDownload");
-        sfDownload.addEventListener("click", function () {
-          var v = currentView();
-          if (!SF.design || !v) return;
-          var oldLabel = sfDownload.textContent;
-          sfDownload.disabled = true;
-          sfDownload.textContent = "Gerando imagem…";
-          (async function () {
-            try {
-              var W = 1080, H = 1350, m = 40, bandH = 150;
-              var cv = document.createElement("canvas");
-              cv.width = W; cv.height = H;
-              var ctx = cv.getContext("2d");
-              ctx.fillStyle = "#0a0a0a";
-              ctx.fillRect(0, 0, W, H);
-              var ix = m, iy = m, iw = W - 2 * m, ih = H - 2 * m - bandH;
-              var baseImg = await loadImg(v.img);
-              var ar = baseImg.naturalWidth / baseImg.naturalHeight;
-              var sw = Math.min(iw, ih * ar), sh = sw / ar;
-              if (sh > ih) { sh = ih; sw = sh * ar; }
-              var ox = ix + (iw - sw) / 2, oy = iy + (ih - sh) / 2;
-              ctx.save();
-              ctx.beginPath();
-              ctx.rect(ix, iy, iw, ih);
-              ctx.clip();
-              ctx.fillStyle = "#111110";
-              ctx.fillRect(ix, iy, iw, ih);
-              ctx.drawImage(baseImg, ox, oy, sw, sh);
-              if (v.tipo === "comp") {
-                var g = tattooGeom(v);
-                var tImg = SF.design.svg ? await svgToImage(SF.design.svg) : await loadImg(SF.design.img);
-                var tw = g.w / 100 * sw, th = tw * (tImg.naturalHeight / tImg.naturalWidth || 1);
-                ctx.save();
-                ctx.translate(ox + g.left / 100 * sw, oy + g.top / 100 * sh);
-                ctx.rotate(g.rot * Math.PI / 180);
-                ctx.globalAlpha = SF.opac / 100;
-                ctx.globalCompositeOperation = "multiply";
-                try { ctx.filter = "blur(1px) contrast(1.05)"; } catch (e) {}
-                ctx.drawImage(tImg, -tw / 2, -th / 2, tw, th);
-                ctx.restore();
-              }
-              ctx.restore();
-              ctx.strokeStyle = "rgba(244,239,230,0.35)";
-              ctx.lineWidth = 2;
-              ctx.strokeRect(ix, iy, iw, ih);
-              var by = iy + ih;
-              ctx.fillStyle = "#c8402f";
-              ctx.fillRect(ix, by + 26, 54, 5);
-              ctx.fillStyle = "#f4efe6";
-              ctx.font = '58px Anton, "Arial Narrow", sans-serif';
-              ctx.fillText("RAAD.INK", ix, by + 92);
-              ctx.font = "500 25px Inter, sans-serif";
-              ctx.fillStyle = "rgba(244,239,230,0.66)";
-              ctx.fillText(SF.design.nome + " · " + v.label + (v.tipo === "comp" ? " · ±" + SF.tamanho + " cm" : ""), ix, by + 130);
-              cv.toBlob(function (blob) {
-                if (!blob) return;
-                var a = document.createElement("a");
-                a.href = URL.createObjectURL(blob);
-                a.download = "minha-simulacao-raad-ink.png";
-                document.body.appendChild(a);
-                a.click();
-                window.setTimeout(function () {
-                  URL.revokeObjectURL(a.href);
-                  if (a.parentNode) a.parentNode.removeChild(a);
-                }, 800);
-              }, "image/png");
-            } catch (e) {}
-            sfDownload.disabled = false;
-            sfDownload.textContent = oldLabel;
-          })();
-        });
-        document.getElementById("sfBudgetLink").addEventListener("click", function () { closeSim(); });
-
-        /* ---------- Abrir / fechar ---------- */
         var lastFocus = null;
         function openSim() {
           lastFocus = document.activeElement;
@@ -2196,10 +1404,6 @@
         document.addEventListener("keydown", function (e) {
           if (e.key === "Escape" && !simFull.hidden) closeSim();
         });
-        window.addEventListener("resize", function () { if (!simFull.hidden && SF.step === 2) fitView(); });
-
-        renderCatalog();
-        goStep(1);
 
         /* ---------- Contador de visitas (API pública gratuita) ---------- */
         var visitWrap = document.getElementById("visitWrap");
@@ -2311,5 +1515,464 @@
         window.setTimeout(openModal, 2100);
       })();
     </script>
+<script>
+"use strict";
+/* ============================================================
+   RAAD.INK — Simulador Opção 1 (web puro / Canvas)
+   Receita: multiply + intensidade + warp por malha (patch 3x3)
+   ============================================================ */
+
+/* ---------- Desenhos de exemplo (SVG de linha, arte própria) ---------- */
+const SVG_ABERTURA = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="720" height="720" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">';
+const DESENHOS = [
+  { nome:"Âncora", corpo:
+    '<circle cx="100" cy="34" r="13"/>' +
+    '<path d="M100 47 V158"/>' +
+    '<path d="M64 78 H136"/>' +
+    '<path d="M46 116 C46 150 70 168 100 168 C130 168 154 150 154 116"/>' +
+    '<path d="M46 116 L35 131 M46 116 L61 125 M154 116 L165 131 M154 116 L139 125"/>' },
+  { nome:"Rosa", corpo:
+    '<path d="M100 96 C86 96 76 86 76 74 C76 63 85 55 95 55 C104 55 110 61 110 69 C110 76 105 80 100 80 C96 80 93 77 93 73"/>' +
+    '<path d="M76 72 C61 77 53 91 57 103 C61 116 75 121 85 115"/>' +
+    '<path d="M122 57 C137 63 144 77 140 90"/>' +
+    '<path d="M100 118 C100 140 98 156 100 178"/>' +
+    '<path d="M100 148 C86 138 72 140 64 150 C74 160 90 160 100 148 Z"/>' +
+    '<path d="M100 160 C112 150 126 152 134 160 C126 170 110 170 100 160 Z"/>' },
+  { nome:"Caveira", corpo:
+    '<path d="M100 26 C62 26 48 56 48 88 C48 110 56 124 66 132 L66 156 C66 164 71 168 78 168 L122 168 C129 168 134 164 134 156 L134 132 C144 124 152 110 152 88 C152 56 138 26 100 26 Z"/>' +
+    '<ellipse cx="77" cy="94" rx="12" ry="14" fill="#111" stroke="none"/>' +
+    '<ellipse cx="123" cy="94" rx="12" ry="14" fill="#111" stroke="none"/>' +
+    '<path d="M100 108 L91 128 L109 128 Z" fill="#111" stroke="none"/>' +
+    '<path d="M70 146 H130"/>' +
+    '<path d="M84 146 V163 M100 148 V165 M116 146 V163"/>' },
+  { nome:"Tribal", corpo:
+    '<path fill="#111" stroke="none" d="M100 14 C128 44 156 58 151 94 C147 121 121 133 105 119 C119 109 119 89 105 82 C119 71 113 44 100 28 C87 44 81 71 95 82 C81 89 81 109 95 119 C79 133 53 121 49 94 C44 58 72 44 100 14 Z"/>' +
+    '<circle cx="100" cy="148" r="6" fill="#111" stroke="none"/>' +
+    '<path fill="#111" stroke="none" d="M100 160 L108 174 L100 186 L92 174 Z"/>' },
+  { nome:"Coração", corpo:
+    '<path d="M100 168 C58 138 44 114 44 86 C44 63 61 50 77 50 C89 50 97 57 100 66 C103 57 111 50 123 50 C139 50 156 63 156 86 C156 114 142 138 100 168 Z"/>' +
+    '<path d="M95 22 h10 v30 h-10 Z"/>' +
+    '<circle cx="100" cy="14" r="6"/>' +
+    '<path d="M93 52 L100 128 L107 52 Z"/>' },
+  { nome:"Lua", corpo:
+    '<path fill="#111" stroke="none" d="M100 20 A80 80 0 1 0 100 180 A95 95 0 0 1 100 20 Z"/>' +
+    '<path fill="#111" stroke="none" d="M148 40 L153 53 L166 58 L153 63 L148 76 L143 63 L130 58 L143 53 Z"/>' +
+    '<circle cx="126" cy="118" r="4" fill="#111" stroke="none"/>' +
+    '<circle cx="142" cy="142" r="3" fill="#111" stroke="none"/>' }
+];
+function svgDoDesenho(d){ return SVG_ABERTURA + d.corpo + "</svg>"; }
+</script>
+
+<script>
+"use strict";
+/* ---------- Estado ---------- */
+const MAXLADO = 1400;           // teto de resolução interna do palco
+const N = 12;                   // subdivisões da malha de warp
+const palco = document.getElementById("palco");
+const ctx = palco.getContext("2d");
+const camada = document.createElement("canvas");   // desenho deformado (antes do blend)
+const cctx = camada.getContext("2d");
+const composto = document.createElement("canvas"); // foto + tatuagem (sem alças) p/ download
+const xctx = composto.getContext("2d");
+
+const S = {
+  foto: null,                 // CanvasImageSource da foto de fundo
+  tattoo: null,               // canvas do desenho já sem fundo
+  tattooAR: 1,                // altura/largura do desenho
+  cx: 0, cy: 0,               // centro do desenho (coords do palco)
+  baseW: 320,                 // largura do desenho em px do palco
+  rot: 0,                     // graus
+  flip: false,
+  intensidade: 0.85,
+  curva: 0,                   // -1..1
+  ctrl: [],                   // offsets 3x3 do warp {dx,dy} em coords locais
+  deformar: false,
+  refCm: 30
+};
+function zerarCtrl(){
+  S.ctrl = [];
+  for (let a = 0; a < 3; a++){ S.ctrl.push([]); for (let b = 0; b < 3; b++) S.ctrl[a].push({dx:0, dy:0}); }
+}
+zerarCtrl();
+
+let precisaRender = true;
+function pedirRender(){ precisaRender = true; }
+function laco(){
+  if (precisaRender){ precisaRender = false; render(); }
+  requestAnimationFrame(laco);
+}
+requestAnimationFrame(laco);
+
+/* ---------- Utilidades de imagem ---------- */
+function limitar(imgW, imgH){
+  const esc = Math.min(1, MAXLADO / Math.max(imgW, imgH));
+  return { w: Math.max(2, Math.round(imgW * esc)), h: Math.max(2, Math.round(imgH * esc)) };
+}
+function definirFoto(src, w, h){
+  const d = limitar(w, h);
+  palco.width = d.w; palco.height = d.h;
+  camada.width = d.w; camada.height = d.h;
+  composto.width = d.w; composto.height = d.h;
+  S.foto = src;
+  // recentraliza o desenho e ajusta a régua de tamanho
+  S.cx = d.w / 2; S.cy = d.h / 2;
+  const rg = document.getElementById("rgTamanho");
+  rg.min = Math.round(d.w * 0.05); rg.max = Math.round(d.w * 1.2);
+  if (!S.tattoo) S.baseW = d.w * 0.36; else S.baseW = Math.min(S.baseW, d.w * 1.2);
+  rg.value = Math.round(S.baseW);
+  pedirRender(); atualizarMedida();
+}
+function fundoExemplo(){
+  const c = document.createElement("canvas"); c.width = 900; c.height = 1100;
+  const g = c.getContext("2d");
+  const grad = g.createLinearGradient(0, 0, 900, 1100);
+  grad.addColorStop(0, "#d9a37e"); grad.addColorStop(0.5, "#c68e63"); grad.addColorStop(1, "#a9744c");
+  g.fillStyle = grad; g.fillRect(0, 0, 900, 1100);
+  const luz = g.createRadialGradient(380, 420, 60, 380, 420, 720);
+  luz.addColorStop(0, "rgba(255,235,210,0.35)"); luz.addColorStop(1, "rgba(60,30,10,0.28)");
+  g.fillStyle = luz; g.fillRect(0, 0, 900, 1100);
+  // textura leve de pele (pontinhos)
+  g.fillStyle = "rgba(90,50,20,0.10)";
+  for (let i = 0; i < 900; i++){
+    const x = Math.random() * 900, y = Math.random() * 1100;
+    g.beginPath(); g.arc(x, y, Math.random() * 1.6 + 0.4, 0, 7); g.fill();
+  }
+  g.fillStyle = "rgba(255,255,255,0.85)";
+  g.font = "600 30px sans-serif"; g.textAlign = "center";
+  g.fillText("FUNDO DE EXEMPLO", 450, 90);
+  g.font = "22px sans-serif"; g.fillStyle = "rgba(255,255,255,0.65)";
+  g.fillText("envie sua foto pra testar de verdade", 450, 126);
+  definirFoto(c, 900, 1100);
+}
+/* Remove o fundo branco: branco vira transparente, tinta vira preto com alfa pela luminância */
+function removerFundo(srcCanvas){
+  const w = srcCanvas.width, h = srcCanvas.height;
+  const out = document.createElement("canvas"); out.width = w; out.height = h;
+  const o = out.getContext("2d");
+  o.drawImage(srcCanvas, 0, 0);
+  const img = o.getImageData(0, 0, w, h), px = img.data;
+  for (let i = 0; i < px.length; i += 4){
+    const a = px[i + 3];
+    if (a === 0) continue;
+    const lum = 0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2];
+    px[i] = 12; px[i + 1] = 10; px[i + 2] = 10;              // tinta quase-preta
+    px[i + 3] = Math.round(a * (255 - lum) / 255);
+  }
+  o.putImageData(img, 0, 0);
+  return out;
+}
+function definirDesenho(srcCanvas){
+  S.tattoo = srcCanvas;
+  S.tattooAR = srcCanvas.height / srcCanvas.width;
+  zerarCtrl();
+  if (S.foto){
+    S.baseW = palco.width * 0.36;
+    S.cx = palco.width / 2; S.cy = palco.height / 2;
+    const rg = document.getElementById("rgTamanho"); rg.value = Math.round(S.baseW);
+  }
+  S.rot = 0; document.getElementById("rgRotacao").value = 0;
+  document.getElementById("outRotacao").textContent = "0°";
+  S.curva = 0; document.getElementById("rgCurvatura").value = 0;
+  document.getElementById("outCurvatura").textContent = "0";
+  pedirRender(); atualizarMedida();
+}
+function carregarDesenhoSVG(d){
+  const img = new Image();
+  img.onload = () => {
+    const c = document.createElement("canvas"); c.width = 720; c.height = 720;
+    c.getContext("2d").drawImage(img, 0, 0, 720, 720);
+    definirDesenho(removerFundo(c));
+  };
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgDoDesenho(d));
+}
+async function arquivoParaImagem(file){
+  try { return await createImageBitmap(file, { imageOrientation: "from-image" }); }
+  catch (e) {
+    return new Promise((res, rej) => {
+      const img = new Image();
+      img.onload = () => res(img);
+      img.onerror = rej;
+      img.src = URL.createObjectURL(file);
+    });
+  }
+}
+
+/* ---------- Warp: patch quadrático 3x3 + curvatura ---------- */
+function bernstein(t){ return [(1 - t) * (1 - t), 2 * (1 - t) * t, t * t]; }
+function pontoLocal(u, v){
+  const W = S.baseW, H = S.baseW * S.tattooAR;
+  const bu = bernstein(u), bv = bernstein(v);
+  let x = 0, y = 0;
+  for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++){
+    const px = (a - 1) * (W / 2) + S.ctrl[a][b].dx;
+    const py = (b - 1) * (H / 2) + S.ctrl[a][b].dy;
+    const w = bu[a] * bv[b];
+    x += px * w; y += py * w;
+  }
+  // curvatura: o meio "abraça" pra fora, as bordas recolhem (cilindro)
+  y += S.curva * (1 - Math.pow(2 * u - 1, 2)) * H * 0.35;
+  return { x, y };
+}
+function vertice(u, v){
+  const p = pontoLocal(u, v);
+  let x = S.flip ? -p.x : p.x, y = p.y;
+  const r = S.rot * Math.PI / 180, cos = Math.cos(r), sin = Math.sin(r);
+  return { x: S.cx + x * cos - y * sin, y: S.cy + x * sin + y * cos };
+}
+function triAffine(c, s0, s1, s2, d0, d1, d2){
+  const sx1 = s1.x - s0.x, sy1 = s1.y - s0.y, sx2 = s2.x - s0.x, sy2 = s2.y - s0.y;
+  const dx1 = d1.x - d0.x, dy1 = d1.y - d0.y, dx2 = d2.x - d0.x, dy2 = d2.y - d0.y;
+  const det = sx1 * sy2 - sx2 * sy1;
+  if (Math.abs(det) < 1e-6) return;
+  const m11 = (dx1 * sy2 - dx2 * sy1) / det, m12 = (dx2 * sx1 - dx1 * sx2) / det;
+  const m21 = (dy1 * sy2 - dy2 * sy1) / det, m22 = (dy2 * sx1 - dy1 * sx2) / det;
+  const tx = d0.x - (m11 * s0.x + m12 * s0.y), ty = d0.y - (m21 * s0.x + m22 * s0.y);
+  c.save();
+  c.beginPath(); c.moveTo(d0.x, d0.y); c.lineTo(d1.x, d1.y); c.lineTo(d2.x, d2.y); c.closePath();
+  c.clip();
+  c.setTransform(m11, m21, m12, m22, tx, ty);
+  c.drawImage(S.tattoo, 0, 0);
+  c.restore();
+}
+function desenharWarp(c){
+  const sw = S.tattoo.width, sh = S.tattoo.height;
+  const dest = [], src = [];
+  for (let j = 0; j <= N; j++){
+    dest.push([]); src.push([]);
+    for (let i = 0; i <= N; i++){
+      dest[j].push(vertice(i / N, j / N));
+      src[j].push({ x: (i / N) * sw, y: (j / N) * sh });
+    }
+  }
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++){
+    triAffine(c, src[j][i], src[j][i + 1], src[j + 1][i], dest[j][i], dest[j][i + 1], dest[j + 1][i]);
+    triAffine(c, src[j][i + 1], src[j + 1][i + 1], src[j + 1][i], dest[j][i + 1], dest[j + 1][i + 1], dest[j + 1][i]);
+  }
+}
+
+/* ---------- Render ---------- */
+function render(){
+  const W = palco.width, H = palco.height;
+  xctx.clearRect(0, 0, W, H);
+  if (S.foto) xctx.drawImage(S.foto, 0, 0, W, H);
+  if (S.foto && S.tattoo){
+    cctx.clearRect(0, 0, W, H);
+    cctx.setTransform(1, 0, 0, 1, 0, 0);
+    desenharWarp(cctx);
+    xctx.save();
+    xctx.globalCompositeOperation = "multiply";
+    xctx.globalAlpha = S.intensidade;
+    xctx.drawImage(camada, 0, 0);
+    xctx.restore();
+  }
+  ctx.clearRect(0, 0, W, H);
+  ctx.drawImage(composto, 0, 0);
+  desenharAlcas();
+}
+function desenharAlcas(){
+  if (!S.tattoo || !S.foto) return;
+  const cantos = [vertice(0, 0), vertice(1, 0), vertice(1, 1), vertice(0, 1)];
+  ctx.save();
+  ctx.strokeStyle = "rgba(255,255,255,0.9)";
+  ctx.lineWidth = Math.max(1.5, palco.width / 500);
+  ctx.setLineDash([8, 6]);
+  ctx.beginPath();
+  cantos.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
+  ctx.closePath(); ctx.stroke();
+  ctx.setLineDash([]);
+  if (S.deformar){
+    // grade 3x3
+    ctx.strokeStyle = "rgba(225,6,0,0.45)";
+    ctx.lineWidth = Math.max(1, palco.width / 700);
+    for (let k = 0; k < 3; k++){
+      ctx.beginPath();
+      for (let i = 0; i <= N; i++){ const p = vertice(i / N, k / 2); i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y); }
+      ctx.stroke();
+      ctx.beginPath();
+      for (let i = 0; i <= N; i++){ const p = vertice(k / 2, i / N); i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y); }
+      ctx.stroke();
+    }
+    const r = Math.max(9, palco.width / 60);
+    for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++){
+      const p = vertice(a / 2, b / 2);
+      ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 7);
+      ctx.fillStyle = "#fff"; ctx.fill();
+      ctx.lineWidth = Math.max(2, palco.width / 350); ctx.strokeStyle = "#e10600"; ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
+/* ---------- Medida em centímetros ---------- */
+function atualizarMedida(){
+  const el = document.getElementById("txtMedida");
+  if (!S.tattoo || !S.foto){ el.textContent = "—"; return; }
+  const largCm = S.baseW / palco.width * S.refCm;
+  const altCm = largCm * S.tattooAR;
+  el.textContent = "≈ " + largCm.toFixed(1).replace(".", ",") + " cm de largura × " +
+                   altCm.toFixed(1).replace(".", ",") + " cm de altura";
+  document.getElementById("outTamanho").textContent =
+    largCm.toFixed(1).replace(".", ",") + " cm";
+}
+
+/* ---------- Interação: arrastar, pinça, roda ---------- */
+const ponteiros = new Map();
+let arrasto = null;   // {tipo:'mover'} | {tipo:'ponto', a, b}
+let pinca = null;     // {dist, ang}
+function posPalco(e){
+  const r = palco.getBoundingClientRect();
+  return { x: (e.clientX - r.left) * palco.width / r.width, y: (e.clientY - r.top) * palco.height / r.height };
+}
+function pesoNo(a, b, u, v){ const bu = bernstein(u), bv = bernstein(v); return bu[a] * bv[b]; }
+palco.addEventListener("pointerdown", e => {
+  if (!S.tattoo) return;
+  try { palco.setPointerCapture(e.pointerId); } catch (err) { /* ponteiro já liberado */ }
+  const p = posPalco(e);
+  ponteiros.set(e.pointerId, p);
+  if (ponteiros.size === 2){
+    const [p1, p2] = [...ponteiros.values()];
+    pinca = { dist: Math.hypot(p2.x - p1.x, p2.y - p1.y), ang: Math.atan2(p2.y - p1.y, p2.x - p1.x) };
+    arrasto = null; return;
+  }
+  if (S.deformar){
+    const tol = palco.width / 18;
+    for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++){
+      const hp = vertice(a / 2, b / 2);
+      if (Math.hypot(hp.x - p.x, hp.y - p.y) <= tol){ arrasto = { tipo: "ponto", a, b }; return; }
+    }
+  }
+  arrasto = { tipo: "mover" };
+});
+palco.addEventListener("pointermove", e => {
+  if (!ponteiros.has(e.pointerId)) return;
+  const p = posPalco(e);
+  const ant = ponteiros.get(e.pointerId);
+  ponteiros.set(e.pointerId, p);
+  if (pinca && ponteiros.size === 2){
+    const [p1, p2] = [...ponteiros.values()];
+    const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+    const ang = Math.atan2(p2.y - p1.y, p2.x - p1.x);
+    if (pinca.dist > 0){
+      S.baseW = Math.max(palco.width * 0.05, Math.min(palco.width * 1.2, S.baseW * dist / pinca.dist));
+      document.getElementById("rgTamanho").value = Math.round(S.baseW);
+    }
+    S.rot += (ang - pinca.ang) * 180 / Math.PI;
+    if (S.rot > 180) S.rot -= 360; if (S.rot < -180) S.rot += 360;
+    document.getElementById("rgRotacao").value = Math.round(S.rot);
+    document.getElementById("outRotacao").textContent = Math.round(S.rot) + "°";
+    pinca = { dist, ang };
+    pedirRender(); atualizarMedida(); return;
+  }
+  if (!arrasto) return;
+  const dx = p.x - ant.x, dy = p.y - ant.y;
+  if (arrasto.tipo === "mover"){
+    S.cx += dx; S.cy += dy;
+  } else {
+    // tela -> local: desfaz rotação (e o espelho), corrige pelo peso do nó no patch
+    const r = -S.rot * Math.PI / 180, cos = Math.cos(r), sin = Math.sin(r);
+    let lx = dx * cos - dy * sin, ly = dx * sin + dy * cos;
+    if (S.flip) lx = -lx;
+    const w = Math.max(0.2, pesoNo(arrasto.a, arrasto.b, arrasto.a / 2, arrasto.b / 2));
+    const c = S.ctrl[arrasto.a][arrasto.b];
+    c.dx = Math.max(-S.baseW, Math.min(S.baseW, c.dx + lx / w));
+    c.dy = Math.max(-S.baseW, Math.min(S.baseW, c.dy + ly / w));
+  }
+  pedirRender();
+});
+function fimPonteiro(e){
+  ponteiros.delete(e.pointerId);
+  if (ponteiros.size < 2) pinca = null;
+  if (ponteiros.size === 0) arrasto = null;
+}
+palco.addEventListener("pointerup", fimPonteiro);
+palco.addEventListener("pointercancel", fimPonteiro);
+palco.addEventListener("wheel", e => {
+  if (!S.tattoo) return;
+  e.preventDefault();
+  S.baseW = Math.max(palco.width * 0.05, Math.min(palco.width * 1.2, S.baseW * Math.exp(-e.deltaY * 0.0012)));
+  document.getElementById("rgTamanho").value = Math.round(S.baseW);
+  pedirRender(); atualizarMedida();
+}, { passive: false });
+
+/* ---------- Controles ---------- */
+const $ = id => document.getElementById(id);
+$("btnFoto").onclick = () => $("arqFoto").click();
+$("btnExemplo").onclick = () => fundoExemplo();
+$("arqFoto").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  const img = await arquivoParaImagem(f);
+  definirFoto(img, img.width, img.height);
+  e.target.value = "";
+};
+$("btnDesenho").onclick = () => $("arqDesenho").click();
+$("arqDesenho").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  const img = await arquivoParaImagem(f);
+  const esc = Math.min(1, 900 / Math.max(img.width, img.height));
+  const c = document.createElement("canvas");
+  c.width = Math.round(img.width * esc); c.height = Math.round(img.height * esc);
+  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+  document.querySelectorAll(".desenho").forEach(b => b.classList.remove("sel"));
+  definirDesenho(removerFundo(c));
+  e.target.value = "";
+};
+DESENHOS.forEach((d, i) => {
+  const b = document.createElement("button");
+  b.className = "desenho" + (i === 0 ? " sel" : "");
+  b.innerHTML = svgDoDesenho(d).replace('width="720" height="720"', 'width="56" height="56"') + "<small>" + d.nome + "</small>";
+  b.onclick = () => {
+    document.querySelectorAll(".desenho").forEach(x => x.classList.remove("sel"));
+    b.classList.add("sel");
+    carregarDesenhoSVG(d);
+  };
+  $("gradeDesenhos").appendChild(b);
+});
+$("rgTamanho").oninput = e => { S.baseW = +e.target.value; pedirRender(); atualizarMedida(); };
+$("rgIntensidade").oninput = e => {
+  S.intensidade = +e.target.value / 100;
+  $("outIntensidade").textContent = e.target.value + "%";
+  pedirRender();
+};
+$("rgRotacao").oninput = e => {
+  S.rot = +e.target.value;
+  $("outRotacao").textContent = e.target.value + "°";
+  pedirRender();
+};
+$("rgCurvatura").oninput = e => {
+  S.curva = +e.target.value / 100;
+  $("outCurvatura").textContent = e.target.value;
+  pedirRender();
+};
+$("btnEspelhar").onclick = () => { S.flip = !S.flip; pedirRender(); };
+$("btnDeformar").onclick = () => {
+  S.deformar = !S.deformar;
+  $("btnDeformar").classList.toggle("ativo", S.deformar);
+  $("dica").innerHTML = S.deformar
+    ? "<b>Modo deformar:</b> arraste os pontos vermelhos pra dobrar o desenho na curva do corpo. Toque em <b>Modo deformar</b> de novo pra voltar a mover."
+    : "<b>Arraste</b> o desenho pra posicionar · <b>pinça</b> ou roda do mouse pra ajustar o tamanho · no modo <b>Deformar</b>, arraste os pontos pra curvar o desenho no corpo.";
+  pedirRender();
+};
+$("btnZerar").onclick = () => {
+  zerarCtrl(); S.rot = 0; S.curva = 0; S.flip = false;
+  $("rgRotacao").value = 0; $("outRotacao").textContent = "0°";
+  $("rgCurvatura").value = 0; $("outCurvatura").textContent = "0";
+  if (S.foto){ S.cx = palco.width / 2; S.cy = palco.height / 2; }
+  pedirRender();
+};
+$("inpRefCm").oninput = e => {
+  const v = parseFloat(e.target.value);
+  if (v > 0){ S.refCm = v; atualizarMedida(); }
+};
+$("btnBaixar").onclick = () => {
+  const a = document.createElement("a");
+  a.download = "simulacao-raad-ink.png";
+  a.href = composto.toDataURL("image/png");
+  a.click();
+};
+
+/* ---------- Início: fundo de exemplo + primeiro desenho ---------- */
+fundoExemplo();
+carregarDesenhoSVG(DESENHOS[0]);
+</script>
   </body>
 </html>
