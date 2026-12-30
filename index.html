@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
     <meta name="description" content="Raad Tattoo — Blackwork, Tribal e Freehand em Porto Velho–RO. Veja 79 modelos no simulador, aplicados em fotos de modelos, e peça o orçamento no WhatsApp." />
-<link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <title>Raad Tattoo — Blackwork, Tribal e Freehand em Porto Velho–RO</title>
@@ -999,6 +999,22 @@
       }
       .wa-float:hover, .wa-float:focus-visible { transform: translateY(-3px); }
       .wa-float svg { width: 30px; height: 30px; fill: #0b3d20; }
+
+      /* ---------- Modal de vídeo (trabalho mais recente) ---------- */
+      .vmodal { position: fixed; inset: 0; z-index: 300; display: flex; align-items: center; justify-content: center; padding: 1rem; opacity: 0; visibility: hidden; transition: opacity 0.35s ease, visibility 0.35s ease; }
+      .vmodal.open { opacity: 1; visibility: visible; }
+      .vmodal-backdrop { position: absolute; inset: 0; background: rgba(4, 4, 4, 0.82); backdrop-filter: blur(3px); }
+      .vmodal-card { position: relative; width: min(92vw, 380px); background: var(--ink-2); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65); transform: translateY(14px) scale(0.98); transition: transform 0.35s cubic-bezier(0.22, 0.8, 0.3, 1); }
+      .vmodal.open .vmodal-card { transform: none; }
+      .vmodal-head { display: flex; align-items: center; gap: 0.6rem; padding: 0.7rem 0.9rem; background: var(--ink); }
+      .vmodal-head img { width: 26px; height: 29px; object-fit: contain; }
+      .vmodal-title { font-family: var(--display); text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.95rem; flex: 1; }
+      .vmodal-title .red { color: var(--red); }
+      .vmodal-close { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); color: var(--paper); font-size: 1.05rem; line-height: 1; display: flex; align-items: center; justify-content: center; flex: none; }
+      .vmodal-close:hover, .vmodal-close:focus-visible { border-color: var(--red); color: var(--red-soft); }
+      .vmodal video { display: block; width: 100%; aspect-ratio: 9 / 16; background: #000; max-height: 68vh; object-fit: contain; }
+      .vmodal-foot { padding: 0.65rem 0.9rem 0.8rem; font-size: 0.82rem; color: var(--paper-dim); background: var(--ink); }
+      body.vmodal-lock { overflow: hidden; }
     </style>
   </head>
   <body>
@@ -1024,6 +1040,23 @@
         window.setTimeout(hide, 1800);
       })();
     </script>
+
+    <!-- Modal de vídeo: trabalho mais recente -->
+    <div class="vmodal" id="videoModal" role="dialog" aria-modal="true" aria-label="Vídeo do trabalho mais recente" hidden>
+      <div class="vmodal-backdrop" data-close-video></div>
+      <div class="vmodal-card">
+        <div class="vmodal-head">
+          <img src="assets/logo-raad-monogram.png" alt="" />
+          <span class="vmodal-title">Trabalho mais recente<span class="red">.</span></span>
+          <button class="vmodal-close" type="button" data-close-video aria-label="Fechar vídeo">&times;</button>
+        </div>
+        <video id="videoModalPlayer" controls playsinline preload="none" poster="assets/poster-video-destaque.jpg">
+          <source src="assets/video-destaque-centopeia.mp4" type="video/mp4" />
+          Seu navegador não conseguiu carregar o vídeo.
+        </video>
+        <p class="vmodal-foot">Centopeia em blackwork — peito e ombro. Toque no play pra assistir.</p>
+      </div>
+    </div>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
       <defs>
         <filter id="skin-warp" x="-5%" y="-5%" width="110%" height="110%">
@@ -2250,6 +2283,32 @@
           window.addEventListener("resize", pxUpdate);
           pxUpdate();
         }
+      })();
+    </script>
+
+    <script>
+      (function () {
+        var modal = document.getElementById("videoModal");
+        if (!modal) return;
+        var player = document.getElementById("videoModalPlayer");
+        function openModal() {
+          modal.hidden = false;
+          requestAnimationFrame(function () { modal.classList.add("open"); });
+          document.body.classList.add("vmodal-lock");
+        }
+        function closeModal() {
+          modal.classList.remove("open");
+          document.body.classList.remove("vmodal-lock");
+          if (player) { try { player.pause(); } catch (e) {} }
+          window.setTimeout(function () { modal.hidden = true; }, 380);
+        }
+        modal.querySelectorAll("[data-close-video]").forEach(function (el) {
+          el.addEventListener("click", closeModal);
+        });
+        document.addEventListener("keydown", function (ev) {
+          if (ev.key === "Escape" && !modal.hidden) closeModal();
+        });
+        window.setTimeout(openModal, 2100);
       })();
     </script>
   </body>
