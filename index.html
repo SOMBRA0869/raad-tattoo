@@ -859,6 +859,66 @@
       .wa-float:hover, .wa-float:focus-visible { transform: translateY(-3px); }
       .wa-float svg { width: 30px; height: 30px; fill: #0b3d20; }
 
+      /* ---------- Selo de agenda ---------- */
+      .agenda-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        margin-top: 1.15rem;
+        padding: 0.5rem 0.95rem;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(10, 10, 10, 0.55);
+        color: var(--paper);
+        font-size: 0.85rem;
+        font-weight: 600;
+        line-height: 1.3;
+      }
+      .agenda-badge .ab-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--red);
+        flex: none;
+      }
+      .final .agenda-badge { background: var(--ink-2); }
+
+      /* ---------- Perguntas frequentes ---------- */
+      .faq-list { margin-top: clamp(2.2rem, 6vh, 3.2rem); max-width: 48rem; border-top: 1px solid var(--line); }
+      .faq-item { border-bottom: 1px solid var(--line); }
+      .faq-item summary {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1.1rem 0;
+        cursor: pointer;
+        list-style: none;
+        font-weight: 600;
+        font-size: 1.05rem;
+        color: var(--paper);
+      }
+      .faq-item summary::-webkit-details-marker { display: none; }
+      .faq-item summary::after {
+        content: "+";
+        color: var(--red-soft);
+        font-size: 1.35rem;
+        font-weight: 400;
+        line-height: 1;
+        flex: none;
+      }
+      .faq-item[open ] summary::after { content: "–"; }
+      .faq-item p { padding: 0 0 1.25rem; color: var(--paper-dim); max-width: 40rem; }
+      .rules { margin-top: clamp(2.6rem, 7vh, 4rem); max-width: 48rem; }
+
+      /* ---------- Como o orçamento é calculado ---------- */
+      .calc-close {
+        margin-top: clamp(2rem, 5vh, 2.8rem);
+        max-width: 38rem;
+        font-size: clamp(1rem, 3.4vw, 1.15rem);
+        color: var(--paper);
+      }
+
       /* ---------- Modal de vídeo (trabalho mais recente) ---------- */
       .vmodal { position: fixed; inset: 0; z-index: 300; display: flex; align-items: center; justify-content: center; padding: 1rem; opacity: 0; visibility: hidden; transition: opacity 0.35s ease, visibility 0.35s ease; }
       .vmodal.open { opacity: 1; visibility: visible; }
@@ -943,6 +1003,7 @@
           <h1>Blackwork<br />Tribal<br />Freehand<span class="red">.</span></h1>
           <p class="hero-where">Porto Velho — RO</p>
           <p class="hero-lead">Atendimento particular, um cliente por vez, com hora marcada.</p>
+          <p class="agenda-badge"><span class="ab-dot" aria-hidden="true"></span>Agenda de janeiro/2027 aberta</p>
           <div class="hero-actions">
             <a class="btn-red" href="https://wa.me/5569993718170?text=Oi%2C%20Raad!%20Vim%20pelo%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener noreferrer">Agendar no WhatsApp</a>
             <a class="btn-ghost" href="#trabalhos">Ver os trabalhos</a>
@@ -955,11 +1016,11 @@
         <div class="section-inner">
           <div class="works">
             <h3 class="works-title">Trabalhos <span class="red">do Raad</span></h3>
-            <p class="works-lead">Peças reais dele, publicadas no Instagram. Toque em um trabalho pra ver a foto no post original.</p>
+            <p class="works-lead">Peças reais dele. Toque em um trabalho pra ver no Instagram.</p>
 
             <div class="works-grid">
               <a class="wg-card" href="https://www.instagram.com/p/DgTECytkeBo/" target="_blank" rel="noopener noreferrer">
-                <img src="assets/real-dragao.jpg" alt="Foto real da tatuagem de dragão em preto e cinza nas costas" loading="lazy" />
+                <img src="assets/trabalho-12.webp" alt="Foto real da tatuagem de dragão em preto e cinza nas costas" loading="lazy" />
                 <span class="wg-body">
                   <span class="wg-title">Dragão preto e cinza</span>
                   <span class="wg-meta">Costas · Blackwork</span>
@@ -967,7 +1028,7 @@
                 </span>
               </a>
               <a class="wg-card" href="https://www.instagram.com/p/Dg1c8zCIGW0/" target="_blank" rel="noopener noreferrer">
-                <img src="assets/real-manga-scar.jpg" alt="Foto real da manga inspirada em Scar, de Fullmetal Alchemist" loading="lazy" />
+                <img src="assets/trabalho-21.webp" alt="Foto real da manga inspirada em Scar, de Fullmetal Alchemist" loading="lazy" />
                 <span class="wg-body">
                   <span class="wg-title">Manga inspirada em Scar (Fullmetal Alchemist)</span>
                   <span class="wg-meta">Braço e antebraço · Blackwork</span>
@@ -975,7 +1036,7 @@
                 </span>
               </a>
               <a class="wg-card" href="https://www.instagram.com/p/DgwAsoMkZ4w/" target="_blank" rel="noopener noreferrer">
-                <img src="assets/real-dinossauro.jpg" alt="Foto real da tatuagem de esqueleto de dinossauro em oroboros no ombro" loading="lazy" />
+                <img src="assets/trabalho-18.webp" alt="Foto real da tatuagem de esqueleto de dinossauro em oroboros no ombro" loading="lazy" />
                 <span class="wg-body">
                   <span class="wg-title">Esqueleto de dinossauro em oroboros</span>
                   <span class="wg-meta">Ombro · Blackwork</span>
@@ -983,7 +1044,7 @@
                 </span>
               </a>
               <a class="wg-card" href="https://www.instagram.com/p/DgfKyLyEdEK/" target="_blank" rel="noopener noreferrer">
-                <img src="assets/real-estrela-caveira.jpg" alt="Foto real da tatuagem de estrela com caveira nas costas e no ombro" loading="lazy" />
+                <img src="assets/trabalho-13.webp" alt="Foto real da tatuagem de estrela com caveira nas costas e no ombro" loading="lazy" />
                 <span class="wg-body">
                   <span class="wg-title">Estrela com caveira</span>
                   <span class="wg-meta">Costas e ombro · Blackwork</span>
@@ -991,7 +1052,7 @@
                 </span>
               </a>
               <a class="wg-card" href="https://www.instagram.com/p/Dgp4SdhkQCv/" target="_blank" rel="noopener noreferrer">
-                <img src="assets/real-aranha.jpg" alt="Foto real da tatuagem de aranha com caveira na mão e no punho" loading="lazy" />
+                <img src="assets/trabalho-16.webp" alt="Foto real da tatuagem de aranha com caveira na mão e no punho" loading="lazy" />
                 <span class="wg-body">
                   <span class="wg-title">Aranha com caveira (reconstrução)</span>
                   <span class="wg-meta">Mão e punho · Blackwork</span>
@@ -999,7 +1060,7 @@
                 </span>
               </a>
               <a class="wg-card" href="https://www.instagram.com/p/DgjsVIIkYma/" target="_blank" rel="noopener noreferrer">
-                <img src="assets/real-retrato-anime.jpg" alt="Foto real do retrato de anime em preto e cinza no antebraço" loading="lazy" />
+                <img src="assets/trabalho-15.webp" alt="Foto real do retrato de anime em preto e cinza no antebraço" loading="lazy" />
                 <span class="wg-body">
                   <span class="wg-title">Retrato de anime em preto e cinza</span>
                   <span class="wg-meta">Antebraço · Blackwork (preto e cinza)</span>
@@ -1007,7 +1068,7 @@
                 </span>
               </a>
               <a class="wg-card" href="https://www.instagram.com/p/DgseycXkUXJ/" target="_blank" rel="noopener noreferrer">
-                <img src="assets/real-rostos-imperatriz.jpg" alt="Foto real dos rostos em line art com a carta A Imperatriz no braço" loading="lazy" />
+                <img src="assets/trabalho-17.webp" alt="Foto real dos rostos em line art com a carta A Imperatriz no braço" loading="lazy" />
                 <span class="wg-body">
                   <span class="wg-title">Rostos em line art + carta A Imperatriz</span>
                   <span class="wg-meta">Braço · Blackwork / fine line</span>
@@ -1015,7 +1076,7 @@
                 </span>
               </a>
               <a class="wg-card" href="https://www.instagram.com/p/DhT-60dICgZ/" target="_blank" rel="noopener noreferrer">
-                <img src="assets/real-cerejeira.jpg" alt="Foto real da tatuagem de árvore cerejeira na costela" loading="lazy" />
+                <img src="assets/trabalho-03.webp" alt="Foto real da tatuagem de árvore cerejeira na costela" loading="lazy" />
                 <span class="wg-body">
                   <span class="wg-title">Árvore cerejeira</span>
                   <span class="wg-meta">Costela / torso · Blackwork com detalhes em vermelho</span>
@@ -1023,7 +1084,7 @@
                 </span>
               </a>
               <a class="wg-card" href="https://www.instagram.com/p/DgC9tSyEeRq/" target="_blank" rel="noopener noreferrer">
-                <img src="assets/real-cabra-lua.jpg" alt="Foto real da tatuagem de cabra com lua e estrelas na perna" loading="lazy" />
+                <img src="assets/trabalho-08.webp" alt="Foto real da tatuagem de cabra com lua e estrelas na perna" loading="lazy" />
                 <span class="wg-body">
                   <span class="wg-title">Cabra com lua e estrelas</span>
                   <span class="wg-meta">Perna · Blackwork</span>
@@ -1031,7 +1092,7 @@
                 </span>
               </a>
               <a class="wg-card" href="https://www.instagram.com/p/Dfv0D22RXPO/" target="_blank" rel="noopener noreferrer">
-                <img src="assets/real-bode.jpg" alt="Foto real da tatuagem de bode de chifres na perna" loading="lazy" />
+                <img src="assets/trabalho-07.webp" alt="Foto real da tatuagem de bode de chifres na perna" loading="lazy" />
                 <span class="wg-body">
                   <span class="wg-title">Bode de chifres</span>
                   <span class="wg-meta">Perna · Blackwork</span>
@@ -1039,7 +1100,7 @@
                 </span>
               </a>
               <a class="wg-card" href="https://www.instagram.com/p/Dfmru92oMsf/" target="_blank" rel="noopener noreferrer">
-                <img src="assets/real-floral-olho.jpg" alt="Foto real da tatuagem floral com olho na coxa" loading="lazy" />
+                <img src="assets/trabalho-06.webp" alt="Foto real da tatuagem floral com olho na coxa" loading="lazy" />
                 <span class="wg-body">
                   <span class="wg-title">Floral com olho</span>
                   <span class="wg-meta">Coxa · Blackwork</span>
@@ -1047,7 +1108,7 @@
                 </span>
               </a>
               <a class="wg-card" href="https://www.instagram.com/p/Dghw0s1FXXW/" target="_blank" rel="noopener noreferrer">
-                <img src="assets/real-tribal-joelho.jpg" alt="Foto real da tatuagem tribal no joelho" loading="lazy" />
+                <img src="assets/trabalho-14.webp" alt="Foto real da tatuagem tribal no joelho" loading="lazy" />
                 <span class="wg-body">
                   <span class="wg-title">Tribal no joelho</span>
                   <span class="wg-meta">Joelho / perna · Tribal</span>
@@ -1055,7 +1116,7 @@
                 </span>
               </a>
               <a class="wg-card" href="https://www.instagram.com/p/DgO52LLEUA9/" target="_blank" rel="noopener noreferrer">
-                <img src="assets/real-freehand-chamas.jpg" alt="Foto real do freehand fluido nos dois antebraços" loading="lazy" />
+                <img src="assets/trabalho-10.webp" alt="Foto real do freehand fluido nos dois antebraços" loading="lazy" />
                 <span class="wg-body">
                   <span class="wg-title">Freehand fluido (dois antebraços)</span>
                   <span class="wg-meta">Antebraços · Freehand</span>
@@ -1063,10 +1124,74 @@
                 </span>
               </a>
               <a class="wg-card" href="https://www.instagram.com/p/DgRdoZnRxOV/" target="_blank" rel="noopener noreferrer">
-                <img src="assets/real-linework-abdomen.jpg" alt="Foto real do linework abstrato com estrelas no abdômen" loading="lazy" />
+                <img src="assets/trabalho-11.webp" alt="Foto real do linework abstrato com estrelas no abdômen" loading="lazy" />
                 <span class="wg-body">
                   <span class="wg-title">Linework abstrato com estrelas</span>
                   <span class="wg-meta">Abdômen · Freehand / fine line</span>
+                  <span class="wg-link">Ver no Instagram</span>
+                </span>
+              </a>
+              <a class="wg-card" href="https://www.instagram.com/raad.ms" target="_blank" rel="noopener noreferrer">
+                <img src="assets/trabalho-01.webp" alt="Foto real da tatuagem de centopeia com caveira no peito e no ombro" loading="lazy" />
+                <span class="wg-body">
+                  <span class="wg-title">Centopeia com caveira</span>
+                  <span class="wg-meta">Peito e ombro · Blackwork</span>
+                  <span class="wg-link">Ver no Instagram</span>
+                </span>
+              </a>
+              <a class="wg-card" href="https://www.instagram.com/raad.ms" target="_blank" rel="noopener noreferrer">
+                <img src="assets/trabalho-02.webp" alt="Foto real da tatuagem de centopeia com flor vermelha nas costas" loading="lazy" />
+                <span class="wg-body">
+                  <span class="wg-title">Centopeia com flor vermelha</span>
+                  <span class="wg-meta">Costas · Blackwork</span>
+                  <span class="wg-link">Ver no Instagram</span>
+                </span>
+              </a>
+              <a class="wg-card" href="https://www.instagram.com/raad.ms" target="_blank" rel="noopener noreferrer">
+                <img src="assets/trabalho-04.webp" alt="Foto real da tatuagem tribal blackwork no braço" loading="lazy" />
+                <span class="wg-body">
+                  <span class="wg-title">Tribal blackwork</span>
+                  <span class="wg-meta">Braço · Tribal / Blackwork</span>
+                  <span class="wg-link">Ver no Instagram</span>
+                </span>
+              </a>
+              <a class="wg-card" href="https://www.instagram.com/raad.ms" target="_blank" rel="noopener noreferrer">
+                <img src="assets/trabalho-05.webp" alt="Foto real da tatuagem de pinguim com coroa em fine line" loading="lazy" />
+                <span class="wg-body">
+                  <span class="wg-title">Pinguim com coroa</span>
+                  <span class="wg-meta">Fine line</span>
+                  <span class="wg-link">Ver no Instagram</span>
+                </span>
+              </a>
+              <a class="wg-card" href="https://www.instagram.com/raad.ms" target="_blank" rel="noopener noreferrer">
+                <img src="assets/trabalho-09.webp" alt="Foto real da tatuagem de revólver antigo no antebraço" loading="lazy" />
+                <span class="wg-body">
+                  <span class="wg-title">Revólver antigo</span>
+                  <span class="wg-meta">Antebraço · Blackwork</span>
+                  <span class="wg-link">Ver no Instagram</span>
+                </span>
+              </a>
+              <a class="wg-card" href="https://www.instagram.com/raad.ms" target="_blank" rel="noopener noreferrer">
+                <img src="assets/trabalho-19.webp" alt="Foto real da tatuagem de cabeça de águia em pontilhismo no peito e na costela" loading="lazy" />
+                <span class="wg-body">
+                  <span class="wg-title">Cabeça de águia em pontilhismo</span>
+                  <span class="wg-meta">Peito e costela · Blackwork</span>
+                  <span class="wg-link">Ver no Instagram</span>
+                </span>
+              </a>
+              <a class="wg-card" href="https://www.instagram.com/raad.ms" target="_blank" rel="noopener noreferrer">
+                <img src="assets/trabalho-20.webp" alt="Foto real da tatuagem de dois dragões simétricos na lombar" loading="lazy" />
+                <span class="wg-body">
+                  <span class="wg-title">Dois dragões simétricos</span>
+                  <span class="wg-meta">Lombar · Blackwork</span>
+                  <span class="wg-link">Ver no Instagram</span>
+                </span>
+              </a>
+              <a class="wg-card" href="https://www.instagram.com/raad.ms" target="_blank" rel="noopener noreferrer">
+                <img src="assets/trabalho-22.webp" alt="Foto real da tatuagem de lettering em script nos dois antebraços" loading="lazy" />
+                <span class="wg-body">
+                  <span class="wg-title">Lettering em script</span>
+                  <span class="wg-meta">Antebraços · Lettering</span>
                   <span class="wg-link">Ver no Instagram</span>
                 </span>
               </a>
@@ -1182,7 +1307,7 @@ Sua foto <b>não sai do seu aparelho</b>: todo o processamento acontece aqui, no
             </p>
           </div>
           <figure class="artista-photo px reveal">
-            <img data-px src="assets/real-dinossauro.jpg" alt="Tatuagem de esqueleto de dinossauro em oroboros no ombro, trabalho real do Raad" loading="lazy" />
+            <img data-px src="assets/trabalho-18.webp" alt="Tatuagem de esqueleto de dinossauro em oroboros no ombro, trabalho real do Raad" loading="lazy" />
           </figure>
         </div>
       </section>
@@ -1199,9 +1324,9 @@ Sua foto <b>não sai do seu aparelho</b>: todo o processamento acontece aqui, no
               <p>Preto sólido, contraste alto e desenho que se lê de longe. Floral sombrio, insetos, geometria pontilhada.</p>
             </div>
             <div class="ed-imgs">
-              <figure class="f1 px"><img data-px src="assets/real-dragao.jpg" alt="Tatuagem de dragão em preto e cinza nas costas, trabalho real do Raad" loading="lazy" /></figure>
-              <figure class="f2 px"><img data-px src="assets/real-floral-olho.jpg" alt="Tatuagem floral com olho em blackwork na coxa, trabalho real do Raad" loading="lazy" /></figure>
-              <figure class="f3 px"><img data-px src="assets/real-bode.jpg" alt="Tatuagem de bode de chifres em blackwork na perna, trabalho real do Raad" loading="lazy" /></figure>
+              <figure class="f1 px"><img data-px src="assets/trabalho-12.webp" alt="Tatuagem de dragão em preto e cinza nas costas, trabalho real do Raad" loading="lazy" /></figure>
+              <figure class="f2 px"><img data-px src="assets/trabalho-06.webp" alt="Tatuagem floral com olho em blackwork na coxa, trabalho real do Raad" loading="lazy" /></figure>
+              <figure class="f3 px"><img data-px src="assets/trabalho-07.webp" alt="Tatuagem de bode de chifres em blackwork na perna, trabalho real do Raad" loading="lazy" /></figure>
             </div>
           </div>
 
@@ -1211,9 +1336,9 @@ Sua foto <b>não sai do seu aparelho</b>: todo o processamento acontece aqui, no
               <p>Formas pontiagudas e simétricas que acompanham o músculo e o movimento do corpo.</p>
             </div>
             <div class="ed-imgs">
-              <figure class="f1 px"><img data-px src="assets/real-tribal-joelho.jpg" alt="Tatuagem tribal no joelho, trabalho real do Raad" loading="lazy" /></figure>
-              <figure class="f2 px"><img data-px src="assets/real-manga-scar.jpg" alt="Manga em preto e cinza inspirada em Scar, de Fullmetal Alchemist, trabalho real do Raad" loading="lazy" /></figure>
-              <figure class="f3 px"><img data-px src="assets/real-estrela-caveira.jpg" alt="Tatuagem de estrela com caveira nas costas e no ombro, trabalho real do Raad" loading="lazy" /></figure>
+              <figure class="f1 px"><img data-px src="assets/trabalho-14.webp" alt="Tatuagem tribal no joelho, trabalho real do Raad" loading="lazy" /></figure>
+              <figure class="f2 px"><img data-px src="assets/trabalho-21.webp" alt="Manga em preto e cinza inspirada em Scar, de Fullmetal Alchemist, trabalho real do Raad" loading="lazy" /></figure>
+              <figure class="f3 px"><img data-px src="assets/trabalho-13.webp" alt="Tatuagem de estrela com caveira nas costas e no ombro, trabalho real do Raad" loading="lazy" /></figure>
             </div>
           </div>
 
@@ -1223,9 +1348,9 @@ Sua foto <b>não sai do seu aparelho</b>: todo o processamento acontece aqui, no
               <p>Ele desenha direto na sua pele, sem decalque pronto. A peça nasce no seu corpo — e só existe nele.</p>
             </div>
             <div class="ed-imgs">
-              <figure class="f1 px"><img data-px src="assets/real-freehand-chamas.jpg" alt="Freehand fluido desenhado à mão livre nos dois antebraços, trabalho real do Raad" loading="lazy" /></figure>
-              <figure class="f2 px"><img data-px src="assets/real-linework-abdomen.jpg" alt="Linework abstrato com estrelas no abdômen, trabalho real do Raad" loading="lazy" /></figure>
-              <figure class="f3 px"><img data-px src="assets/real-rostos-imperatriz.jpg" alt="Rostos em line art com a carta A Imperatriz no braço, trabalho real do Raad" loading="lazy" /></figure>
+              <figure class="f1 px"><img data-px src="assets/trabalho-10.webp" alt="Freehand fluido desenhado à mão livre nos dois antebraços, trabalho real do Raad" loading="lazy" /></figure>
+              <figure class="f2 px"><img data-px src="assets/trabalho-11.webp" alt="Linework abstrato com estrelas no abdômen, trabalho real do Raad" loading="lazy" /></figure>
+              <figure class="f3 px"><img data-px src="assets/trabalho-17.webp" alt="Rostos em line art com a carta A Imperatriz no braço, trabalho real do Raad" loading="lazy" /></figure>
             </div>
           </div>
 
@@ -1303,57 +1428,104 @@ Sua foto <b>não sai do seu aparelho</b>: todo o processamento acontece aqui, no
         </div>
       </section>
 
+      <!-- 5b · PERGUNTAS FREQUENTES -->
+      <section class="section" id="faq">
+        <div class="section-inner">
+          <h2 class="sec-title reveal">Perguntas <span class="red">frequentes</span></h2>
+          <div class="faq-list reveal">
+            <details class="faq-item">
+              <summary>Como agendo um horário?</summary>
+              <p>Chame no WhatsApp pelo botão aqui do site e conte sua ideia. O atendimento é particular, um cliente por vez e só com hora marcada, em Porto Velho–RO.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Preciso pagar sinal pra reservar?</summary>
+              <p>As condições de agendamento e reserva são confirmadas pelo WhatsApp, direto com o Raad, antes da sua sessão.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Posso levar uma referência ou uma ideia minha?</summary>
+              <p>Pode — e deve. Mande fotos de referência e conte sua ideia no orçamento pelo WhatsApp. A arte final é criada ou adaptada pelo Raad no estilo dele (blackwork, tribal ou freehand), sempre exclusiva pra você.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Menor de idade pode tatuar?</summary>
+              <p>Não. O Raad só tatua maiores de 18 anos.</p>
+            </details>
+            <details class="faq-item">
+              <summary>E se eu precisar remarcar?</summary>
+              <p>Imprevistos acontecem. As condições de remarcação são confirmadas pelo WhatsApp no momento do agendamento.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Quais cuidados depois da tatuagem?</summary>
+              <p>Você sai da sessão com todas as orientações. No geral: mantenha a área limpa, siga a orientação de pomada e proteção passada na sessão, e evite sol, piscina e mar enquanto cicatriza. A seção Biossegurança e cuidados aqui do site detalha o passo a passo.</p>
+            </details>
+          </div>
+          <div class="care rules reveal">
+            <h3>Regras da casa</h3>
+            <ul>
+              <li>Somente maiores de 18 anos.</li>
+              <li>Atendimento particular, um cliente por vez, só com hora marcada.</li>
+              <li>Estúdio particular em Porto Velho–RO — o endereço é passado na confirmação do agendamento.</li>
+              <li>Condições de sinal e remarcação confirmadas no WhatsApp.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5c · COMO O ORÇAMENTO É CALCULADO -->
+      <section class="section how" id="como-e-calculado">
+        <div class="section-inner">
+          <h2 class="sec-title reveal">Como o <span class="red">orçamento</span> é calculado</h2>
+          <p class="sec-lead reveal">Não há tabela fixa: cada peça é exclusiva, criada pra uma pessoa e pra um corpo. Por isso o valor é montado caso a caso, a partir de quatro fatores:</p>
+          <div class="care-grid">
+            <div class="care reveal">
+              <h3>Os 4 fatores</h3>
+              <ul>
+                <li><strong>Tamanho da peça</strong> — quanto maior a área tatuada, mais tempo e material a sessão pede.</li>
+                <li><strong>Local do corpo</strong> — cada região tem sua anatomia, e algumas pedem mais cuidado e tempo de aplicação.</li>
+                <li><strong>Complexidade do desenho</strong> — nível de detalhe, sombreamento e técnica que a sua arte exige.</li>
+                <li><strong>Tempo de sessão</strong> — peças maiores ou mais detalhadas podem precisar de mais de uma sessão.</li>
+              </ul>
+            </div>
+          </div>
+          <p class="calc-close reveal">Você recebe o orçamento completo pelo WhatsApp antes de reservar, sem compromisso.</p>
+        </div>
+      </section>
+
       <!-- 6 · TELA FINAL + ORÇAMENTO -->
       <section class="section final" id="orcamento">
         <div class="section-inner">
           <h2 class="reveal">Sua ideia.<br />Sua história.<br /><span class="red">Uma arte exclusiva.</span></h2>
           <p class="lead reveal">Preencha o pedido abaixo: ele chega pronto no WhatsApp do Raad, com tudo o que ele precisa pra te passar o orçamento.</p>
+          <p class="agenda-badge reveal"><span class="ab-dot" aria-hidden="true"></span>Agenda de janeiro/2027 aberta</p>
 
           <form class="budget-form reveal" id="budgetForm">
             <div class="field">
-              <label for="f-nome">Seu nome</label>
-              <input type="text" id="f-nome" name="nome" autocomplete="name" placeholder="Como ele te chama?" required />
+              <label for="f-nome">Nome</label>
+              <input type="text" id="f-nome" name="nome" autocomplete="name" placeholder="Seu nome" />
             </div>
             <div class="field">
-              <label for="f-whats">Seu WhatsApp</label>
-              <input type="tel" id="f-whats" name="whatsapp" autocomplete="tel" inputmode="tel" placeholder="(69) 9____-____" required />
-            </div>
-            <div class="field full">
-              <label for="f-ideia">Descrição da ideia</label>
-              <textarea id="f-ideia" name="ideia" placeholder="O que você quer tatuar? Descreva o desenho, o significado, referências…" required></textarea>
-            </div>
-            <div class="field">
-              <label for="f-regiao">Região do corpo</label>
-              <select id="f-regiao" name="regiao" required>
-                <option value="Antebraço">Antebraço</option>
-                <option value="Braço">Braço</option>
-                <option value="Ombro">Ombro</option>
-                <option value="Costas">Costas</option>
-                <option value="Peitoral">Peitoral</option>
-                <option value="Coxa">Coxa</option>
-                <option value="Panturrilha">Panturrilha</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="f-tamanho">Tamanho aproximado</label>
-              <input type="text" id="f-tamanho" name="tamanho" placeholder="Ex.: ± 15 cm" />
-            </div>
-            <div class="field">
-              <label for="f-estilo">Estilo desejado</label>
-              <select id="f-estilo" name="estilo" required>
+              <label for="f-estilo">Estilo</label>
+              <select id="f-estilo" name="estilo">
                 <option value="Blackwork">Blackwork</option>
                 <option value="Tribal">Tribal</option>
                 <option value="Freehand">Freehand</option>
-                <option value="Autoral">Autoral</option>
+                <option value="Outro/Não sei ainda">Outro/Não sei ainda</option>
               </select>
             </div>
             <div class="field">
-              <label for="f-obs">Observações</label>
-              <input type="text" id="f-obs" name="obs" placeholder="Opcional — cobertura, prazo, dúvida…" />
+              <label for="f-local">Local do corpo</label>
+              <input type="text" id="f-local" name="local" placeholder="Ex.: antebraço, costas, perna…" />
+            </div>
+            <div class="field">
+              <label for="f-tamanho">Tamanho aproximado</label>
+              <input type="text" id="f-tamanho" name="tamanho" placeholder="Ex.: uns 15 cm" />
+            </div>
+            <div class="field full">
+              <label for="f-ideia">Sua ideia ou referência</label>
+              <textarea id="f-ideia" name="ideia" placeholder="Conte o que você quer tatuar: o desenho, o significado, as referências…"></textarea>
             </div>
             <div class="form-submit full">
-              <button type="submit" class="btn-red">Enviar pedido no WhatsApp</button>
-              <p class="form-note">Usou o simulador? Baixe a imagem da simulação e anexe na conversa do WhatsApp pra ele ver a sua ideia aplicada.</p>
+              <button type="submit" class="btn-red">Montar meu orçamento no WhatsApp</button>
+              <p class="form-note">Prefere ir direto? <a href="https://wa.me/5569993718170?text=Oi%2C%20Raad!%20Vim%20pelo%20site%20e%20quero%20pedir%20um%20or%C3%A7amento%20de%20tatuagem." target="_blank" rel="noopener noreferrer">Chame no WhatsApp sem preencher o formulário</a>. Usou o simulador? Baixe a imagem da simulação e anexe na conversa pra ele ver a sua ideia aplicada.</p>
             </div>
           </form>
 
@@ -1430,22 +1602,16 @@ Sua foto <b>não sai do seu aparelho</b>: todo o processamento acontece aqui, no
         form.addEventListener("submit", function (e) {
           e.preventDefault();
           var nome = document.getElementById("f-nome").value.trim();
-          var whats = document.getElementById("f-whats").value.trim();
-          var ideia = document.getElementById("f-ideia").value.trim();
-          var regiao = document.getElementById("f-regiao").value;
-          var tamanho = document.getElementById("f-tamanho").value.trim();
           var estilo = document.getElementById("f-estilo").value;
-          var obs = document.getElementById("f-obs").value.trim();
-          var lines = [
-            "Oi, Raad! Quero pedir um orçamento de tatuagem:",
-            "• Nome: " + nome,
-            "• Meu WhatsApp: " + whats,
-            "• Ideia: " + ideia,
-            "• Região do corpo: " + regiao
-          ];
-          if (tamanho) lines.push("• Tamanho aproximado: " + tamanho);
-          lines.push("• Estilo desejado: " + estilo);
-          if (obs) lines.push("• Observações: " + obs);
+          var local = document.getElementById("f-local").value.trim();
+          var tamanho = document.getElementById("f-tamanho").value.trim();
+          var ideia = document.getElementById("f-ideia").value.trim();
+          var lines = ["Oi, Raad! Vim pelo site e quero um orçamento."];
+          if (nome) lines.push("Nome: " + nome);
+          if (estilo) lines.push("Estilo: " + estilo);
+          if (local) lines.push("Local do corpo: " + local);
+          if (tamanho) lines.push("Tamanho aproximado: " + tamanho);
+          if (ideia) lines.push("Minha ideia: " + ideia);
           window.open(WA + "?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
         });
 
